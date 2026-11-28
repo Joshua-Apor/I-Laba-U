@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Singapore'),
 
     /*
     |--------------------------------------------------------------------------
@@ -83,6 +83,8 @@ return [
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+
+    'seed_demo_data' => (bool) env('SEED_DEMO_DATA', env('APP_ENV', 'production') !== 'production'),
 
     /*
     |--------------------------------------------------------------------------
