@@ -15,11 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(ServiceSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        if (app()->environment('production') || ! config('app.seed_demo_data')) {
+            return;
+        }
+
+        User::query()->updateOrCreate([
+            'username' => 'manager',
+        ], [
+            'name' => 'Demo Manager',
+            'email' => 'demo.manager@example.com',
+            'password' => 'manager123',
+            'role' => 'manager',
+            'must_change_password' => true,
         ]);
     }
 }
