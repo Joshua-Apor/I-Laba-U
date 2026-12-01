@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +19,23 @@ Route::post('/login', [LoginController::class, 'store'])
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
 Route::redirect('/', '/login');
+
+Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
+    Route::post('/forgot-password/code', [PasswordResetController::class, 'sendCode'])->name('password.reset.code.send');
+    Route::post('/forgot-password/verify', [PasswordResetController::class, 'verifyCode'])->name('password.reset.code.verify');
+    Route::post('/forgot-password/reset', [PasswordResetController::class, 'resetPassword'])->name('password.reset.update');
+    Route::post('/forgot-password/cancel', [PasswordResetController::class, 'cancel'])->name('password.reset.cancel');
+});
+
+Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): void {
+  
+
+    Route::patch('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+    Route::get('/customers/{customer}/orders', [CustomerController::class, 'history'])->name('customers.orders');
+
+    Route::prefix('employee')->group(function (): void {
+
+
+        Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+    });
+});
