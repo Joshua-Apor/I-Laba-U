@@ -66,5 +66,32 @@
             <dd class="mt-1 text-lg font-bold text-slate-900">₱{{ $priceTotal }}</dd>
         </div>
     </dl>
-</x-modal>
 
+    <div class="mt-5 border-t border-sky-100 pt-5">
+        <div class="flex items-center justify-between gap-2">
+            <details class="group relative">
+                <summary class="inline-flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0878df] [&::-webkit-details-marker]:hidden">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    Edit customer
+                </summary>
+                <form method="POST" action="{{ route('customers.update', $customerId) }}" class="absolute left-0 bottom-full mb-2 w-72 z-10 space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
+                    @csrf
+                    @method('PATCH')
+                    <div>
+                        <label for="customer-name-{{ $customerId }}" class="mb-1 block text-xs font-semibold text-slate-700">Name</label>
+                        <input id="customer-name-{{ $customerId }}" name="name" value="{{ $name }}" required maxlength="255" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="customer-phone-{{ $customerId }}" class="mb-1 block text-xs font-semibold text-slate-700">Phone number</label>
+                        <input id="customer-phone-{{ $customerId }}" name="contact_number" type="tel" inputmode="numeric" autocomplete="tel" value="{{ $phone }}" required maxlength="13" data-phone-format class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="customer-email-{{ $customerId }}" class="mb-1 block text-xs font-semibold text-slate-700">Email <span class="font-normal text-slate-400">(optional)</span></label>
+                        <input id="customer-email-{{ $customerId }}" name="email" type="email" value="{{ $email }}" maxlength="255" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full rounded-lg bg-[#168cff] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0878df]">Save changes</button>
+                </form>
+            </details>
+        </div>
+    </div>
+</x-modal>

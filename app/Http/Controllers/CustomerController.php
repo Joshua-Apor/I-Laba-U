@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use Carbon\CarbonImmutable;
-
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class CustomerController extends Controller
@@ -71,27 +71,7 @@ class CustomerController extends Controller
         ]);
     }
 
-    public function history(Request $request, int $customer): View
-    {
-        abort_unless(in_array($request->user()?->role, ['manager', 'employee'], true), 403);
-        abort_unless(DB::table('customers')->where('customer_id', $customer)->exists(), 404);
-
-        $orders = Order::query()
-            ->withRecordDetails()
-            ->where('laundry_orders.customer_id', $customer)
-            ->orderByDesc('laundry_orders.order_date')
-            ->orderByDesc('laundry_orders.order_time')
-            ->orderByDesc('laundry_orders.order_id')
-            ->paginate(15)
-            ->withQueryString();
-
-        return view('components.customers.order-history', [
-            'orders' => $orders,
-            'backModalId' => 'customer-history-'.$customer,
-        ]);
-    }
-
-    public function update(Request $request, int $customer): RedirectResponse
+        public function update(Request $request, int $customer): RedirectResponse
     {
         abort_unless(in_array($request->user()?->role, ['manager', 'employee'], true), 403);
 
@@ -112,7 +92,6 @@ class CustomerController extends Controller
 
         return back()->with('success', 'Customer information updated.');
     }
-    
 
     /**
      * @param  array{date_from?: string, date_to?: string}  $dateFilters
