@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
