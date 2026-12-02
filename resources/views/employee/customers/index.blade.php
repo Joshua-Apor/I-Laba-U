@@ -32,12 +32,17 @@
             <p class="mb-2 text-xs font-medium text-slate-700">Showing {{ $customers->firstItem() ?? 0 }} to {{ $customers->lastItem() ?? 0 }} of {{ $customers->total() }} customers</p>
             <div class="grid gap-3" data-customer-list>
                 @forelse ($customers as $customer)
-                    <x-customers.customer-cont
+                    <x-customers.customer-cont-modal
                         :initial="strtoupper(substr($customer->fullname, 0, 2))"
+                        :customer-id="$customer->customer_id"
                         :name="$customer->fullname"
                         :phone="$customer->phoneNumber"
+                        :email="$customer->email"
                         :order-total="$customer->orders_count"
-                        :price-total="number_format($customer->total_spent, 2)" />
+                        :price-total="number_format($customer->total_spent, 2)"
+                        :first-order-date="$customer->first_order_date"
+                        :modal-id="'customer-details-'.$customer->customer_id"
+                        :history-url="route('customers.orders', $customer->customer_id)" />
                 @empty
                     <p class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 sm:col-span-2 xl:col-span-3">No customers with orders yet.</p>
                 @endforelse
