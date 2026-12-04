@@ -41,8 +41,30 @@
 
                     <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
                         <p class="text-xs font-semibold uppercase tracking-wide text-amber-800">Outstanding balance</p>
-                        <p class="mt-1 text-2xl font-bold text-amber-900">â‚±{{ number_format((float) $order->balance, 2) }}</p>
+                        <p class="mt-1 text-2xl font-bold text-amber-900">₱{{ number_format((float) $order->balance, 2) }}</p>
                     </div>
+
+                    <form method="POST" action="{{ route('records.payment.record', $order->order_id) }}" class="space-y-4">
+                        @csrf
+                        @method('PATCH')
+                        <fieldset class="space-y-2">
+                            <legend class="text-xs font-semibold uppercase tracking-wide text-slate-700">Payment method</legend>
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach (['Cash', 'GCash'] as $paymentMethod)
+                                    <label class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-sky-200 bg-white py-2.5 text-xs font-semibold text-slate-700 has-[:checked]:border-[#168cff] has-[:checked]:bg-[#168cff] has-[:checked]:text-white">
+                                        <input type="radio" name="payment_method" value="{{ $paymentMethod }}" @checked($paymentMethod === 'Cash') required class="hidden">
+                                        <i class="fa-solid {{ $paymentMethod === 'Cash' ? 'fa-money-bill-wave' : 'fa-mobile-screen-button' }}" aria-hidden="true"></i>
+                                        {{ $paymentMethod }}
+                                    </label>
+                                @endforeach
+                            </div>
+                        </fieldset>
+
+                        <div class="flex justify-end gap-2">
+                            <button type="button" data-modal-close class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                            <button type="submit" data-loading-button data-loading-message="Recording payment..." class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 py-2 text-xs font-bold text-white hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70"><span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span><span data-loading-text>Record full payment</span></button>
+                        </div>
+                    </form>
                 </div>
             </x-modal>
         @else
