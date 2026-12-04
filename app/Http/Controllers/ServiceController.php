@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
+
 class ServiceController extends Controller
 {
-
 
     public function store(Request $request): RedirectResponse
     {
@@ -33,5 +33,28 @@ class ServiceController extends Controller
         return redirect()->route('manager.services')->with('success', 'Service added.');
     }
 
+    public function destroy(Request $request, int $service): RedirectResponse
+    {
+        abort_unless($request->user()?->role === 'manager', 403);
 
+        $serviceRecord = DB::table('services')
+            ->where('service_id', $service)
+            ->whereNull('deleted_at')
+            ->first(['service_id', 'service_name']);
+
+        abort_if($serviceRecord === null, 404);
+        abort_if(in_array($serviceRecord->service_name, ['Drop Off', 'Self Service'], true), 403);
+        $expectedName = trim($serviceRecord->service_name);
+
+        $request->merge(['confirmation_name' => $request->string('confirmation_name')->trim()->toString()]);
+        $request->validate([
+            'confirmation_name' => ['required', 'string', Rule::in([$expectedName])],
+        ]);
+
+        DB::table('services')
+            ->where('service_id', $serviceRecord->service_id)
+            ->update(['deleted_at' => now()]);
+
+        return redirect()->route('manager.services')->with('success', 'Service deleted.');
+    }
 }
