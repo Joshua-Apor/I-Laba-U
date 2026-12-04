@@ -1,8 +1,14 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+ * The starter app's sample inspire command is not used by this system:
+ *
+ * Artisan::command('inspire', function () {
+ *     $this->comment(Inspiring::quote());
+ * })->purpose('Display an inspiring quote');
+ */
+Schedule::command('orders:accrue-storage-fees')
+    ->hourly()
+    ->withoutOverlapping(120);
