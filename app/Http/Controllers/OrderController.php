@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
+use App\Mail\OrderReadyForPickup;
 use App\Mail\PaymentReceipt;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
@@ -35,6 +36,38 @@ class OrderController extends Controller
 
         return view('employee.records.create', ['customers' => $customers, 'services' => $services]);
     }
+
+
+
+    public function statusQueue(Request $request): View
+    {
+        abort_unless($request->user()?->role === 'employee', 403);
+
+        $search = $request->string('search')->trim()->toString();
+        $orders = Order::query()
+            ->withRecordDetails()
+            ->whereIn('laundry_orders.order_status', ['Processing', 'Ready for Pickup'])
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($query) use ($search): void {
+                    $query->where('customers.name', 'like', "%{$search}%")
+                        ->orWhere('customers.contact_number', 'like', "%{$search}%")
+                        ->orWhere('laundry_orders.order_id', 'like', "%{$search}%");
+                });
+            })
+            ->orderByDesc('laundry_orders.order_date')
+            ->orderByDesc('laundry_orders.order_time')
+            ->orderByDesc('laundry_orders.order_id')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('employee.orders.status', [
+            'orders' => $orders,
+            'search' => $search,
+            'receipt' => $this->paymentReceipt($request),
+        ]);
+    }
+
+
 
     public function index(Request $request): View
     {
@@ -143,6 +176,8 @@ class OrderController extends Controller
     /**
      * @return array{order: Order, payment: object}|null
      */
+
+
     private function paymentReceipt(Request $request): ?array
     {
         $receiptIds = $request->session()->pull('payment_receipt');
@@ -164,6 +199,8 @@ class OrderController extends Controller
     /**
      * @return array{order: Order, payment: object}|null
      */
+
+
     private function paymentReceiptData(int $orderId, int $paymentId): ?array
     {
         $order = Order::query()
@@ -181,6 +218,8 @@ class OrderController extends Controller
 
         return ['order' => $order, 'payment' => $payment];
     }
+
+
 
     private function sendPaymentReceiptEmail(int $orderId, int $paymentId): ?bool
     {
@@ -203,6 +242,8 @@ class OrderController extends Controller
         return true;
     }
 
+
+
     public function show(Order $order): View
     {
         $order = Order::query()
@@ -212,6 +253,8 @@ class OrderController extends Controller
 
         return view('employee.records.show', ['order' => $order]);
     }
+
+
 
     public function store(StoreOrderRequest $request): RedirectResponse
     {
@@ -361,6 +404,74 @@ class OrderController extends Controller
         return $redirect;
     }
 
+
+
+    public function updateStatus(
+        Request $request,
+        Order $order,
+    ): RedirectResponse {
+        abort_unless($request->user()?->role === 'employee', 403);
+$currentStatus = $order->order_status;
+        $currentStatusIndex = array_search($currentStatus, Order::STATUSES, true);
+
+        abort_unless($currentStatusIndex !== false && isset(Order::STATUSES[$currentStatusIndex + 1]), 422);
+
+        $nextStatus = Order::STATUSES[$currentStatusIndex + 1];
+        $statusUpdate = DB::table('laundry_orders')
+            ->where('order_id', $order->getKey())
+            ->where('order_status', $currentStatus);
+
+        if ($nextStatus === 'Completed') {
+            $statusUpdate->where('balance', '<=', 0);
+        }
+
+        $statusValues = ['order_status' => $nextStatus];
+
+        if ($nextStatus === 'Ready for Pickup') {
+            $statusValues['ready_for_pickup_at'] = now();
+            $statusValues['storage_fee'] = 0;
+        }
+
+        $updated = $statusUpdate->update($statusValues);
+
+        if ($updated === 0) {
+            throw ValidationException::withMessages([
+                'status' => $nextStatus === 'Completed'
+                    ? 'This order must be fully paid before it can be completed.'
+                    : 'This order status has changed. Refresh the page and try again.',
+            ]);
+        }
+
+        $redirect = back()->with('success', "Order #{$order->order_id} moved to {$nextStatus}.");
+
+        if ($nextStatus === 'Ready for Pickup') {
+            $customer = DB::table('customers')
+                ->where('customer_id', $order->customer_id)
+                ->first(['name', 'email']);
+
+            if ($customer === null || blank($customer->email)) {
+                $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the customer does not have an email address.');
+            } else {
+                $remainingBalance = (float) DB::table('laundry_orders')
+                    ->where('order_id', $order->getKey())
+                    ->value('balance');
+
+                try {
+                    Mail::to($customer->email)->send(new OrderReadyForPickup(
+                        (string) $customer->name,
+                        (int) $order->getKey(),
+                        $remainingBalance,
+                    ));
+                } catch (Throwable $exception) {
+                    report($exception);
+                    $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the email could not be sent. Check the mail configuration.');
+                }
+            }
+        }
+
+        return $redirect;
+    }
+
     private function nextPaymentReference(Carbon $paymentRecordedAt): string
     {
         $date = $paymentRecordedAt->toDateString();
@@ -382,4 +493,6 @@ class OrderController extends Controller
 
         return $paymentRecordedAt->format('md-y').'-'.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
     }
+
+
 }
