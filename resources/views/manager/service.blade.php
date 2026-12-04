@@ -156,8 +156,7 @@
         </form>
     </section>
 
-    {{-- Service deletion UI is added in folder 3, commit 02 (Delete Service); listing and completion UI are added in folder 3, commit 03 (Service Listing and Completion):
-
+    {{-- Services List --}}
     <section class="card-entry-animation overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 px-4 py-3 sm:px-5">
             <h2 class="font-bold text-slate-800">
@@ -221,6 +220,5 @@
             @endforelse
         </div>
     </section>
-    --}}
 </div>
 </x-layout>
