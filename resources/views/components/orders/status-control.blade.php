@@ -1,4 +1,4 @@
-@props(['order', 'editable' => false])
+@props(['order', 'editable' => true])
 
 @php
     $statusColor = match ($order->status) {
@@ -20,5 +20,55 @@
     <span @class(['inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold', $statusColor])>
         {{ $order->status }}
     </span>
-</div>
+    @if ($editable && $nextStatus)
+        <button
+            type="button"
+            data-modal-trigger
+            data-modal-target="order-status-confirmation-{{ $order->order_id }}"
+            aria-label="Move order {{ $order->order_id }} to {{ $nextStatus }}"
+            class="inline-flex max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#168cff] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0878df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+        >
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            {{ $nextStatus }}
+        </button>
 
+        @if ($nextStatus === 'Completed' && $hasOutstandingBalance)
+            <x-modal id="order-status-confirmation-{{ $order->order_id }}" title="Outstanding balance">
+                <div class="space-y-4">
+                    <p class="text-sm leading-6 text-slate-600">
+                        Order #{{ $order->order_id }} cannot be completed until its balance is fully paid.
+                    </p>
+
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-amber-800">Outstanding balance</p>
+                        <p class="mt-1 text-2xl font-bold text-amber-900">â‚±{{ number_format((float) $order->balance, 2) }}</p>
+                    </div>
+                </div>
+            </x-modal>
+        @else
+            <x-modal id="order-status-confirmation-{{ $order->order_id }}" title="Confirm status update">
+                <p class="text-sm leading-6 text-slate-600">
+                    Are you sure you want to move order #{{ $order->order_id }} from {{ $order->status }} to {{ $nextStatus }}?
+                </p>
+                <form method="POST" action="{{ route('records.status.update', $order->order_id) }}" class="mt-5 flex justify-end gap-2">
+                    @csrf
+                    @method('PATCH')
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    >Cancel</button>
+                    <button
+                        type="submit"
+                        data-loading-button
+                        data-loading-message="Updating order..."
+                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 py-2 text-xs font-bold text-white hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                        <span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
+                        <span data-loading-text>Confirm update</span>
+                    </button>
+                </form>
+            </x-modal>
+        @endif
+    @endif
+</div>
