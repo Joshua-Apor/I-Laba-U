@@ -6,6 +6,7 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Mail\OrderReadyForPickup;
 use App\Mail\PaymentReceipt;
 use App\Models\Order;
+use App\Services\OrderStorageFeeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -37,8 +38,6 @@ class OrderController extends Controller
         return view('employee.records.create', ['customers' => $customers, 'services' => $services]);
     }
 
-
-
     public function statusQueue(Request $request): View
     {
         abort_unless($request->user()?->role === 'employee', 403);
@@ -66,8 +65,6 @@ class OrderController extends Controller
             'receipt' => $this->paymentReceipt($request),
         ]);
     }
-
-
 
     public function index(Request $request): View
     {
@@ -176,8 +173,6 @@ class OrderController extends Controller
     /**
      * @return array{order: Order, payment: object}|null
      */
-
-
     private function paymentReceipt(Request $request): ?array
     {
         $receiptIds = $request->session()->pull('payment_receipt');
@@ -199,8 +194,6 @@ class OrderController extends Controller
     /**
      * @return array{order: Order, payment: object}|null
      */
-
-
     private function paymentReceiptData(int $orderId, int $paymentId): ?array
     {
         $order = Order::query()
@@ -218,8 +211,6 @@ class OrderController extends Controller
 
         return ['order' => $order, 'payment' => $payment];
     }
-
-
 
     private function sendPaymentReceiptEmail(int $orderId, int $paymentId): ?bool
     {
@@ -242,8 +233,6 @@ class OrderController extends Controller
         return true;
     }
 
-
-
     public function show(Order $order): View
     {
         $order = Order::query()
@@ -253,8 +242,6 @@ class OrderController extends Controller
 
         return view('employee.records.show', ['order' => $order]);
     }
-
-
 
     public function store(StoreOrderRequest $request): RedirectResponse
     {
@@ -404,14 +391,19 @@ class OrderController extends Controller
         return $redirect;
     }
 
-
-
     public function updateStatus(
         Request $request,
         Order $order,
+        OrderStorageFeeService $storageFeeService,
     ): RedirectResponse {
         abort_unless($request->user()?->role === 'employee', 403);
-$currentStatus = $order->order_status;
+
+        if ($order->order_status === 'Ready for Pickup') {
+            $storageFeeService->accrueForOrder((int) $order->getKey());
+            $order->refresh();
+        }
+
+        $currentStatus = $order->order_status;
         $currentStatusIndex = array_search($currentStatus, Order::STATUSES, true);
 
         abort_unless($currentStatusIndex !== false && isset(Order::STATUSES[$currentStatusIndex + 1]), 422);
@@ -472,15 +464,15 @@ $currentStatus = $order->order_status;
         return $redirect;
     }
 
-
-
-    public function recordPayment(Request $request, Order $order): RedirectResponse
+    public function recordPayment(Request $request, Order $order, OrderStorageFeeService $storageFeeService): RedirectResponse
     {
         abort_unless(auth()->user()?->role === 'employee', 403);
 
         $validated = $request->validate([
             'payment_method' => ['required', 'string', Rule::in(['Cash', 'GCash'])],
         ]);
+
+        $storageFeeService->accrueForOrder((int) $order->getKey());
 
         $paymentRecordedAt = now();
         $paymentId = DB::transaction(function () use ($order, $validated, $paymentRecordedAt): int {
@@ -540,8 +532,6 @@ $currentStatus = $order->order_status;
 
         return $redirect;
     }
-
-
 
     private function nextPaymentReference(Carbon $paymentRecordedAt): string
     {

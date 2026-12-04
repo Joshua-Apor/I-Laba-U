@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureAccountIsActive;
@@ -39,6 +40,14 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
     Route::get('/customers/{customer}/orders', [CustomerController::class, 'history'])->name('customers.orders');
 
     Route::prefix('employee')->group(function (): void {
+        Route::get('/records', [OrderController::class, 'index'])->name('records.index');
+        Route::redirect('/orders', '/employee/records');
+        Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+        Route::get('/orders/status', [OrderController::class, 'statusQueue'])->name('employee.orders.status');
+        Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+        Route::get('/records/{order}', [OrderController::class, 'show'])->name('records.show');
+        Route::patch('/records/{order}/status', [OrderController::class, 'updateStatus'])->name('records.status.update');
+        Route::patch('/records/{order}/payment', [OrderController::class, 'recordPayment'])->name('records.payment.record');
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     });
 });
