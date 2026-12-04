@@ -3,6 +3,7 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ServiceController;
@@ -37,9 +38,17 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
     Route::get('/employee/dashboard', [DashboardController::class, 'index'])->name('employee.dashboard');
     Route::get('/manager/dashboard', [DashboardController::class, 'index'])->name('manager.dashboard');
 
+    Route::get('/manager/customer-records', [ManagerController::class, 'customerRecords'])->name('manager.customer-records');
+    Route::get('/manager/orders-payments', [ManagerController::class, 'ordersAndPayments'])->name('manager.orders-payments');
+
     Route::get('/manager/services', [ServiceController::class, 'index'])->name('manager.services');
     Route::post('/manager/services', [ServiceController::class, 'store'])->name('manager.services.store');
     Route::delete('/manager/services/{service}', [ServiceController::class, 'destroy'])->name('manager.services.destroy');
+    Route::get('/manager/employees', [ManagerController::class, 'employees'])->name('manager.employees');
+    Route::post('/manager/employees', [ManagerController::class, 'storeEmployee'])->name('manager.employees.store');
+    Route::delete('/manager/employees/{employee}', [ManagerController::class, 'destroyEmployee'])->name('manager.employees.destroy');
+    Route::patch('/manager/employees/{employee}/access', [ManagerController::class, 'updateEmployeeAccess'])->name('manager.employees.access.update');
+
     Route::patch('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
     Route::get('/customers/{customer}/orders', [CustomerController::class, 'history'])->name('customers.orders');
 
