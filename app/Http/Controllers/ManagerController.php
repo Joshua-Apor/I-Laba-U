@@ -63,7 +63,7 @@ class ManagerController extends Controller
                         ->orWhere('customers.contact_number', 'like', "%{$search}%");
                 });
             })
-            ->when($dateFrom !== null, fn ($query) => $query->whereExists(function ($orders) use ($dateFrom, $dateTo): void {
+            ->when($dateFrom !== null, fn($query) => $query->whereExists(function ($orders) use ($dateFrom, $dateTo): void {
                 $orders->selectRaw('1')->from('laundry_orders as activity_orders')
                     ->whereColumn('activity_orders.customer_id', 'customers.customer_id')
                     ->whereBetween('activity_orders.order_date', [$dateFrom, $dateTo]);
@@ -83,7 +83,116 @@ class ManagerController extends Controller
             'dateTo' => $dateFilters['date_to'] ?? $dateTo,
         ]);
     }
-    
+
+
+
+    public function ordersAndPayments(Request $request): View
+    {
+        abort_unless($request->user()?->role === 'manager', 403);
+
+        $filterInput = $request->query();
+        $validator = Validator::make($filterInput, [
+            'search' => ['nullable', 'string', 'max:255'],
+            'min_total' => ['nullable', 'numeric', 'min:0'],
+            'max_total' => ['nullable', 'numeric', 'min:0', Rule::when($request->filled('min_total'), ['gte:min_total'])],
+            'status' => ['nullable', Rule::in(Order::ALL_STATUSES)],
+            'payment_status' => ['nullable', Rule::in(['Paid', 'Partial'])],
+            'payment_method' => ['nullable', Rule::in(['Cash', 'GCash'])],
+            'date_from' => ['nullable', 'date_format:Y-m-d'],
+            'date_to' => ['nullable', 'date_format:Y-m-d', Rule::when($request->filled('date_from'), ['after_or_equal:date_from'])],
+            'date_preset' => ['nullable', Rule::in(['today', 'week', 'all', 'custom'])],
+        ]);
+        $filters = $validator->passes() ? $validator->validated() : [];
+        $formFilters = collect($filterInput)
+            ->map(fn($value) => is_scalar($value) ? $value : '')
+            ->all();
+        $searchQuery = is_string($filters['search'] ?? null) ? trim($filters['search']) : '';
+        $search = is_scalar($formFilters['search'] ?? null) ? trim((string) $formFilters['search']) : '';
+        $view = ($filterInput['view'] ?? 'active') === 'history' ? 'history' : 'active';
+        $datePreset = $filters['date_preset'] ?? ($view === 'active' ? 'today' : 'all');
+        if ($datePreset === 'today') {
+            $filters['date_from'] = now()->toDateString();
+            $filters['date_to'] = now()->toDateString();
+        } elseif ($datePreset === 'week') {
+            $filters['date_from'] = now()->startOfWeek()->toDateString();
+            $filters['date_to'] = now()->endOfWeek()->toDateString();
+        } elseif ($datePreset === 'all') {
+            unset($filters['date_from'], $filters['date_to']);
+        } elseif ($datePreset === 'custom' && empty($filters['date_from']) && empty($filters['date_to'])) {
+            $filters['date_from'] = now()->toDateString();
+            $filters['date_to'] = now()->toDateString();
+        }
+        $formFilters['date_preset'] = $datePreset;
+        $formFilters['date_from'] = $filters['date_from'] ?? '';
+        $formFilters['date_to'] = $filters['date_to'] ?? '';
+
+        $orders = Order::query()
+            ->withRecordDetails()
+            ->when($view === 'history', function ($query): void {
+                $query->whereIn('laundry_orders.order_status', Order::HISTORY_STATUSES);
+            }, function ($query): void {
+                $query->whereNotIn('laundry_orders.order_status', Order::HISTORY_STATUSES);
+            })
+            ->when($searchQuery !== '', function ($query) use ($searchQuery): void {
+                $query->where(function ($query) use ($searchQuery): void {
+                    $query->where('customers.name', 'like', "%{$searchQuery}%")
+                        ->orWhere('customers.contact_number', 'like', "%{$searchQuery}%")
+                        ->orWhere('laundry_orders.order_id', 'like', "%{$searchQuery}%")
+                        ->orWhere('laundry_orders.employee_name', 'like', "%{$searchQuery}%")
+                        ->orWhereExists(function ($paymentQuery) use ($searchQuery): void {
+                            $paymentQuery->selectRaw('1')
+                                ->from('payments')
+                                ->whereColumn('payments.order_id', 'laundry_orders.order_id')
+                                ->where('payments.reference_number', 'like', "%{$searchQuery}%");
+                        });
+                });
+            })
+            ->when(isset($filters['min_total']), fn($query) => $query->where('laundry_orders.total_amount', '>=', $filters['min_total']))
+            ->when(isset($filters['max_total']), fn($query) => $query->where('laundry_orders.total_amount', '<=', $filters['max_total']))
+            ->when(isset($filters['status']), fn($query) => $query->where('laundry_orders.order_status', $filters['status']))
+            ->when(isset($filters['date_from']), fn($query) => $query->where('laundry_orders.order_date', '>=', $filters['date_from']))
+            ->when(isset($filters['date_to']), fn($query) => $query->where('laundry_orders.order_date', '<=', $filters['date_to']))
+            ->when(isset($filters['payment_status']) || isset($filters['payment_method']), function ($query) use ($filters): void {
+                $query->whereExists(function ($paymentQuery) use ($filters): void {
+                    $paymentQuery->selectRaw('1')
+                        ->from('payments')
+                        ->whereColumn('payments.order_id', 'laundry_orders.order_id')
+                        ->whereIn('payments.payment_id', function ($latestPaymentQuery): void {
+                            $latestPaymentQuery->selectRaw('MAX(latest_payments.payment_id)')
+                                ->from('payments as latest_payments')
+                                ->whereColumn('latest_payments.order_id', 'payments.order_id');
+                        })
+                        ->when(isset($filters['payment_status']), fn($paymentQuery) => $paymentQuery->where('payments.payment_status', $filters['payment_status']))
+                        ->when(isset($filters['payment_method']), fn($paymentQuery) => $paymentQuery->where('payments.payment_method', $filters['payment_method']));
+                });
+            })
+            ->orderByDesc('laundry_orders.order_date')
+            ->orderByDesc('laundry_orders.order_time')
+            ->orderByDesc('laundry_orders.order_id')
+            ->paginate(15)
+            ->withQueryString();
+
+        $paymentsByOrder = DB::table('payments')
+            ->whereIn('order_id', $orders->getCollection()->pluck('order_id'))
+            ->orderBy('payment_id')
+            ->get(['payment_id', 'order_id', 'payment_date', 'amount', 'payment_method', 'payment_status', 'reference_number'])
+            ->groupBy('order_id');
+
+        $orders->getCollection()->each(function (Order $order) use ($paymentsByOrder): void {
+            $order->setAttribute('recordPayments', $paymentsByOrder->get($order->order_id, collect())->values());
+        });
+
+        return view('manager.orders-payments', [
+            'orders' => $orders,
+            'search' => $search,
+            'filters' => $formFilters,
+            'view' => $view,
+            'datePreset' => $datePreset,
+        ])->withErrors($validator);
+    }
+
+
+
     public function employees(Request $request): View
     {
         abort_unless($request->user()?->role === 'manager', 403);
@@ -220,6 +329,4 @@ class ManagerController extends Controller
 
         return redirect()->route('manager.employees')->with('success', $message);
     }
-
-
 }
