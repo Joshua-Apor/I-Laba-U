@@ -109,7 +109,6 @@ class DashboardController extends Controller
             ];
         };
 
-        /* Deferred to folder 5, commit 03 (Dashboard / Order Summaries):
         $recentOrders = Order::query()
             ->withRecordDetails()
             ->where('laundry_orders.order_date', $today)
@@ -121,7 +120,6 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
-        Deferred to folder 5, commit 03 (Dashboard / Order Summaries).
         $unclaimedOrders = Order::query()
             ->withRecordDetails()
             ->where('laundry_orders.order_date', '<', $today)
@@ -132,7 +130,6 @@ class DashboardController extends Controller
             ->orderBy('laundry_orders.order_id')
             ->take(4)
             ->get();
-*/
 
         return view('dashboard.data', [
             'totalOrders' => (int) $summary->total_orders,
@@ -154,14 +151,8 @@ class DashboardController extends Controller
             'totalOrdersComparison' => $formatComparison((int) $summary->total_orders, (int) $summary->yesterday_total_orders),
             'completedOrdersComparison' => $formatComparison((int) $summary->completed_orders, (int) $summary->yesterday_completed_orders),
             'readyForPickupOrdersComparison' => $formatComparison((int) $summary->ready_for_pickup_orders, (int) $summary->yesterday_ready_for_pickup_orders),
-            /*
-            * Enabled in folder 5, commit 03 (Dashboard / Order Summaries):
-            * 'recentOrders' => $recentOrders,
-            */
-                        /*
-            * Enabled in folder 5, commit 03 (Dashboard / Order Summaries):
-            * 'unclaimedOrders' => $unclaimedOrders,
-            */
+            'recentOrders' => $recentOrders,
+            'unclaimedOrders' => $unclaimedOrders,
         ]);
     }
 }
