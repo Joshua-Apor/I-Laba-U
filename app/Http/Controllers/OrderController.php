@@ -472,6 +472,77 @@ $currentStatus = $order->order_status;
         return $redirect;
     }
 
+
+
+    public function recordPayment(Request $request, Order $order): RedirectResponse
+    {
+        abort_unless(auth()->user()?->role === 'employee', 403);
+
+        $validated = $request->validate([
+            'payment_method' => ['required', 'string', Rule::in(['Cash', 'GCash'])],
+        ]);
+
+        $paymentRecordedAt = now();
+        $paymentId = DB::transaction(function () use ($order, $validated, $paymentRecordedAt): int {
+            $lockedOrder = DB::table('laundry_orders')
+                ->where('order_id', $order->getKey())
+                ->lockForUpdate()
+                ->first(['total_amount', 'amount_paid', 'order_status']);
+
+            $balance = max(round((float) $lockedOrder->total_amount - (float) $lockedOrder->amount_paid, 2), 0);
+
+            if ($balance <= 0) {
+                throw ValidationException::withMessages([
+                    'payment_method' => 'This order has no outstanding balance.',
+                ]);
+            }
+
+            DB::table('laundry_orders')
+                ->where('order_id', $order->getKey())
+                ->update([
+                    'amount_paid' => $lockedOrder->total_amount,
+                    'balance' => 0,
+                    'order_status' => $lockedOrder->order_status === 'Ready for Pickup'
+                        ? 'Completed'
+                        : $lockedOrder->order_status,
+                ]);
+
+            $receiptNumber = $this->nextPaymentReference($paymentRecordedAt);
+            $paymentId = (int) DB::table('payments')->insertGetId([
+                'order_id' => $order->getKey(),
+                'payment_date' => $paymentRecordedAt->toDateString(),
+                'amount' => $balance,
+                'payment_method' => $validated['payment_method'],
+                'payment_status' => 'Paid',
+                'reference_number' => $receiptNumber,
+            ]);
+
+            DB::table('claim_receipts')->insert([
+                'order_id' => $order->getKey(),
+                'receipt_number' => $receiptNumber,
+                'issue_date' => $paymentRecordedAt->toDateString(),
+            ]);
+
+            return $paymentId;
+        });
+
+        $emailSent = $this->sendPaymentReceiptEmail((int) $order->getKey(), $paymentId);
+        $redirect = back()
+            ->with('success', "Outstanding balance paid for order #{$order->getKey()}.")
+            ->with('payment_receipt', [
+                'order_id' => (int) $order->getKey(),
+                'payment_id' => $paymentId,
+            ]);
+
+        if ($emailSent === false) {
+            $redirect->with('receipt_email_warning', 'The payment was recorded, but the receipt email could not be sent. Check the mail configuration.');
+        }
+
+        return $redirect;
+    }
+
+
+
     private function nextPaymentReference(Carbon $paymentRecordedAt): string
     {
         $date = $paymentRecordedAt->toDateString();
@@ -493,6 +564,4 @@ $currentStatus = $order->order_status;
 
         return $paymentRecordedAt->format('md-y').'-'.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
     }
-
-
 }
