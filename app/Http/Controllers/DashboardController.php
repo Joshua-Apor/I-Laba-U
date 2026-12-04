@@ -48,15 +48,19 @@ class DashboardController extends Controller
                 COALESCE(SUM(CASE WHEN order_date = ? AND order_status = ? THEN 1 ELSE 0 END), 0) as yesterday_ready_for_pickup_orders',
                 [
                     $today,
-                    $today, 'Completed',
-                    $today, 'Ready for Pickup',
+                    $today,
+                    'Completed',
+                    $today,
+                    'Ready for Pickup',
                     $today,
                     $today,
                     $yesterday,
                     $yesterday,
                     $yesterday,
-                    $yesterday, 'Completed',
-                    $yesterday, 'Ready for Pickup',
+                    $yesterday,
+                    'Completed',
+                    $yesterday,
+                    'Ready for Pickup',
                 ],
             )
             ->first();
@@ -85,10 +89,9 @@ class DashboardController extends Controller
                 $x = 2 + ($index * 16);
                 $y = 36 - (($day['revenue'] / $maxRevenue) * 32);
 
-                return number_format($x, 1, '.', '').','.number_format($y, 1, '.', '');
+                return number_format($x, 1, '.', '') . ',' . number_format($y, 1, '.', '');
             })
             ->implode(' ');
-
 
         $formatComparison = static function (float|int $current, float|int $previous): array {
             if ((float) $previous === 0.0) {
@@ -106,6 +109,7 @@ class DashboardController extends Controller
             ];
         };
 
+        /* Deferred to folder 5, commit 03 (Dashboard / Order Summaries):
         $recentOrders = Order::query()
             ->withRecordDetails()
             ->where('laundry_orders.order_date', $today)
@@ -117,6 +121,7 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
+        Deferred to folder 5, commit 03 (Dashboard / Order Summaries).
         $unclaimedOrders = Order::query()
             ->withRecordDetails()
             ->where('laundry_orders.order_date', '<', $today)
@@ -127,7 +132,7 @@ class DashboardController extends Controller
             ->orderBy('laundry_orders.order_id')
             ->take(4)
             ->get();
-
+*/
 
         return view('dashboard.data', [
             'totalOrders' => (int) $summary->total_orders,
@@ -144,19 +149,19 @@ class DashboardController extends Controller
             ),
             'needNotificationOrders' => (int) $summary->ready_for_pickup_orders,
             'totalRevenue' => $summary->total_revenue,
-
             'revenueTrendPoints' => $revenueTrendPoints,
-
             'totalRevenueComparison' => $formatComparison((float) $summary->total_revenue, (float) $summary->yesterday_total_revenue),
             'totalOrdersComparison' => $formatComparison((int) $summary->total_orders, (int) $summary->yesterday_total_orders),
             'completedOrdersComparison' => $formatComparison((int) $summary->completed_orders, (int) $summary->yesterday_completed_orders),
             'readyForPickupOrdersComparison' => $formatComparison((int) $summary->ready_for_pickup_orders, (int) $summary->yesterday_ready_for_pickup_orders),
-
-            'recentOrders' => $recentOrders,
-
-
-            'unclaimedOrders' => $unclaimedOrders,
-
+            /*
+            * Enabled in folder 5, commit 03 (Dashboard / Order Summaries):
+            * 'recentOrders' => $recentOrders,
+            */
+                        /*
+            * Enabled in folder 5, commit 03 (Dashboard / Order Summaries):
+            * 'unclaimedOrders' => $unclaimedOrders,
+            */
         ]);
     }
 }
