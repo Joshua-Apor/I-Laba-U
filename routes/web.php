@@ -3,6 +3,7 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -29,14 +30,15 @@ Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
 });
 
 Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): void {
-  
 
+
+    Route::get('/manager/services', [ServiceController::class, 'index'])->name('manager.services');
+    Route::post('/manager/services', [ServiceController::class, 'store'])->name('manager.services.store');
+    Route::delete('/manager/services/{service}', [ServiceController::class, 'destroy'])->name('manager.services.destroy');
     Route::patch('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
     Route::get('/customers/{customer}/orders', [CustomerController::class, 'history'])->name('customers.orders');
 
     Route::prefix('employee')->group(function (): void {
-
-
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     });
 });
