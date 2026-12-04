@@ -84,8 +84,6 @@ class ManagerController extends Controller
         ]);
     }
 
-
-
     public function ordersAndPayments(Request $request): View
     {
         abort_unless($request->user()?->role === 'manager', 403);
@@ -191,8 +189,6 @@ class ManagerController extends Controller
         ])->withErrors($validator);
     }
 
-
-
     public function employees(Request $request): View
     {
         abort_unless($request->user()?->role === 'manager', 403);
@@ -232,8 +228,6 @@ class ManagerController extends Controller
             'search' => $search,
         ]);
     }
-
-
 
     public function storeEmployee(Request $request): RedirectResponse
     {
@@ -276,8 +270,6 @@ class ManagerController extends Controller
         return redirect()->route('manager.employees')->with('success', $successMessage);
     }
 
-
-
     public function destroyEmployee(Request $request, User $employee): RedirectResponse
     {
         abort_unless($request->user()?->role === 'manager', 403);
@@ -302,8 +294,6 @@ class ManagerController extends Controller
 
         return redirect()->route('manager.employees')->with('success', 'Employee deleted.');
     }
-
-
 
     public function updateEmployeeAccess(Request $request, User $employee): RedirectResponse
     {
