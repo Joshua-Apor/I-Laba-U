@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ServiceController;
@@ -31,7 +32,10 @@ Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
 });
 
 Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): void {
-
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
+    Route::get('/employee/dashboard', [DashboardController::class, 'index'])->name('employee.dashboard');
+    Route::get('/manager/dashboard', [DashboardController::class, 'index'])->name('manager.dashboard');
 
     Route::get('/manager/services', [ServiceController::class, 'index'])->name('manager.services');
     Route::post('/manager/services', [ServiceController::class, 'store'])->name('manager.services.store');
