@@ -48,11 +48,11 @@ class OrderFactory extends Factory
     public function configure(): static
     {
         return $this->afterCreating(function (Order $order): void {
-            $service = DB::table('services')->where('service_name', 'Drop Off')->first(['service_id']);
+            $service = DB::table('product_and_service')->where('available_for', 'Drop Off')->where('is_primary_service', true)->first(['item_id']);
 
             DB::table('order_services')->insert([
                 'order_id' => $order->order_id,
-                'service_id' => $service->service_id,
+                'item_id' => $service->item_id,
                 'quantity' => 1,
                 'service_fee' => $order->total_amount,
             ]);

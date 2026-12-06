@@ -1,58 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laundry Shop Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel application for managing laundry orders, customers, payments, employees, and sales reports.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3 or newer with the extensions required by Laravel and the selected database driver
+- Composer 2
+- Node.js 22 and npm
+- MySQL/MariaDB or PostgreSQL
+- `pdo_sqlite` to run the automated test suite
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Local setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Install PHP dependencies and create the local environment file:
 
-## Learning Laravel
+   ```powershell
+   composer install
+   Copy-Item .env.example .env
+   php artisan key:generate
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+2. Create a local database and set `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env`. Keep `APP_ENV=local`, `APP_DEBUG=true`, and the configured `APP_TIMEZONE` for local development.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. Apply the schema and install front-end dependencies:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+   ```powershell
+   php artisan migrate
+   npm ci
+   npm run build
+   php artisan storage:link
+   ```
 
-## Agentic Development
+4. Start the application:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```powershell
+   php artisan serve
+   ```
 
-```bash
-composer require laravel/boost --dev
+## Demo data
 
-php artisan boost:install
+Demo users and sample orders are enabled by default outside production. Set `SEED_DEMO_DATA=false` in `.env` to seed only the service catalog. Production always skips demo users and sample records, even if `SEED_DEMO_DATA=true`. Run:
+
+```powershell
+php artisan db:seed
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+The seeder deliberately skips demo users and sample records whenever `APP_ENV=production`. Demo credentials are fixed for local demonstration only; never use them on a public deployment. The service catalog can be seeded independently with `php artisan db:seed --class=ServiceSeeder`.
 
-## Contributing
+## Tests and checks
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The test configuration uses an in-memory SQLite database. Enable PHP's `pdo_sqlite` extension before running:
 
-## Code of Conduct
+```powershell
+php artisan test --compact
+vendor/bin/pint --dirty --format agent
+composer audit --locked
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Render deployment
 
-## Security Vulnerabilities
+The repository includes a Docker-based Render web service definition in `render.yaml`. Configure the PostgreSQL connection values and a secret `APP_KEY` in Render. Keep `APP_DEBUG=false` in production. The container runs migrations at startup; take a database backup before deploying schema changes.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Two production capabilities still need an explicit Render infrastructure decision:
 
-## License
+- The storage-fee command is scheduled hourly in Laravel, but `render.yaml` does not define a Render Cron Job. Fees will not accrue automatically until a scheduler is configured.
+- Profile pictures use Laravel's local public disk. Render's service filesystem is ephemeral unless persistent storage is configured, so uploaded pictures may be lost on a restart or redeploy.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Integrations
+
+- Email uses the configured Laravel mailer. Configure production mail credentials before relying on employee invitations, password reset codes, or payment receipts.
+- When an order is marked ready for pickup, the customer receives an email if their customer record has an email address. Configure the Laravel `MAIL_*` settings to deliver these notifications.

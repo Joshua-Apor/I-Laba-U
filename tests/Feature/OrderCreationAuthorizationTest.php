@@ -32,12 +32,15 @@ it('allows an employee to create an order with the maximum additional price', fu
     Mail::fake();
 
     $employee = User::factory()->create(['role' => 'employee']);
-    $serviceId = DB::table('services')->insertGetId([
-        'service_name' => 'Drop Off',
+    $serviceId = DB::table('product_and_service')->insertGetId([
+        'item_name' => 'Drop Off',
+        'item_type' => 'Service',
+        'is_primary_service' => true,
+        'available_for' => 'Drop Off',
         'description' => 'Standard laundry service',
         'base_price' => 35,
         'price_unit' => '/kg',
-    ]);
+    ], 'item_id');
 
     $this->actingAs($employee)
         ->post(route('orders.store'), [
@@ -65,12 +68,15 @@ it('allows an employee to create an order with the maximum additional price', fu
 
 it('rejects additional prices greater than 9999 before creating customer or order records', function () {
     $employee = User::factory()->create(['role' => 'employee']);
-    $serviceId = DB::table('services')->insertGetId([
-        'service_name' => 'Drop Off',
+    $serviceId = DB::table('product_and_service')->insertGetId([
+        'item_name' => 'Drop Off',
+        'item_type' => 'Service',
+        'is_primary_service' => true,
+        'available_for' => 'Drop Off',
         'description' => 'Standard laundry service',
         'base_price' => 35,
         'price_unit' => '/kg',
-    ]);
+    ], 'item_id');
 
     $this->actingAs($employee)
         ->from(route('orders.create'))

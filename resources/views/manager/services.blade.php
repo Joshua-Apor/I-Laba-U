@@ -33,7 +33,7 @@
         <form
             method="POST"
             action="{{ route('manager.services.store') }}"
-            class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_9rem_9rem_10rem_auto] xl:items-end"
+            class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:items-end"
         >
             @csrf
 
@@ -72,6 +72,15 @@
                         </p>
                     @endif
                 @enderror
+            </div>
+
+            <div>
+                <label for="item_type" class="mb-1 block text-xs font-semibold text-slate-700">Item type</label>
+                <select id="item_type" name="item_type" required class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                    <option value="Service" @selected(old('item_type', 'Service') === 'Service')>Service</option>
+                    <option value="Product" @selected(old('item_type') === 'Product')>Product</option>
+                </select>
+                @error('item_type')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
 
             {{-- Price --}}
@@ -143,6 +152,13 @@
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
+
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <input type="checkbox" name="is_primary_service" value="1" @checked(old('is_primary_service')) class="rounded text-sky-600 focus:ring-sky-500">
+                Use as a main order service (like Drop Off or Self Service)
+            </label>
+            @error('is_primary_service')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
+
             {{-- Add Button --}}
             <button
                 type="submit"
@@ -175,6 +191,9 @@
                         <p class="truncate text-sm font-semibold text-slate-800">
                             {{ $service->service_name }}
                         </p>
+                        <p class="mt-0.5 text-xs text-slate-500">
+                            {{ $service->item_type }}{{ $service->is_primary_service ? ' · Main order service' : '' }}
+                        </p>
 
                         @if ($service->description)
                             <p class="mt-0.5 text-xs text-slate-500">
@@ -188,7 +207,7 @@
                         {{ $service->price_unit }}
                         <span class="mt-1 block text-xs font-normal text-slate-500">{{ $service->available_for }}</span>
                     </p>
-                    @if (in_array($service->service_name, ['Drop Off', 'Self Service'], true))
+                    @if ($service->is_primary_service)
                         <span class="text-xs font-semibold text-slate-500">Required service</span>
                     @else
                         <button type="button" data-modal-trigger data-modal-target="service-delete-{{ $service->service_id }}" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50">
@@ -197,7 +216,7 @@
                         </button>
                     @endif
                 </div>
-                @unless (in_array($service->service_name, ['Drop Off', 'Self Service'], true))
+                @unless ($service->is_primary_service)
                     <x-modal :id="'service-delete-'.$service->service_id" title="Delete service?">
                         <p class="text-sm leading-6 text-slate-600">This action is irreversible. To confirm deletion, please type the full name <strong>{{ $service->service_name }}</strong> below. Existing order records will be preserved.</p>
                         <form method="POST" action="{{ route('manager.services.destroy', $service->service_id) }}" data-name-confirmation-form data-confirmation-name="{{ $service->service_name }}" class="mt-4 space-y-4">

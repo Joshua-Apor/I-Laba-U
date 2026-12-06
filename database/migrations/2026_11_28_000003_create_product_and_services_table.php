@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('services', function (Blueprint $table) {
-            $table->bigIncrements('service_id');
-            $table->string('service_name');
+        Schema::create('product_and_service', function (Blueprint $table) {
+            $table->bigIncrements('item_id');
+            $table->string('item_name');
+            $table->string('item_type');
+            $table->boolean('is_primary_service')->default(false);
             $table->text('description')->nullable();
             $table->decimal('base_price', 10, 2);
             $table->string('price_unit', 30)->default('/order');
@@ -27,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('services');
+        Schema::dropIfExists('product_and_service');
     }
 };
