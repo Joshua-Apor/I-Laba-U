@@ -8,6 +8,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfilePasswordResetController;
+use App\Http\Controllers\SalesReportController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
@@ -56,6 +57,9 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
     Route::get('/manager/services', [ServiceController::class, 'index'])->name('manager.services');
     Route::post('/manager/services', [ServiceController::class, 'store'])->name('manager.services.store');
     Route::delete('/manager/services/{service}', [ServiceController::class, 'destroy'])->name('manager.services.destroy');
+
+    Route::get('/manager/sales-reports', [SalesReportController::class, 'index'])->name('manager.sales-reports');
+    Route::get('/manager/sales-reports/export/{format}', [SalesReportController::class, 'export'])->name('manager.sales-reports.export');
 
     Route::get('/manager/employees', [ManagerController::class, 'employees'])->name('manager.employees');
     Route::post('/manager/employees', [ManagerController::class, 'storeEmployee'])->name('manager.employees.store');
