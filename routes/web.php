@@ -6,6 +6,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProfilePasswordResetController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +37,16 @@ Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
 Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/password/code', [ProfilePasswordResetController::class, 'sendCode'])->middleware('throttle:10,1')->name('profile.password.code.send');
+    Route::post('/profile/password/verify', [ProfilePasswordResetController::class, 'verifyCode'])->middleware('throttle:10,1')->name('profile.password.code.verify');
+    Route::post('/profile/password/reset', [ProfilePasswordResetController::class, 'resetPassword'])->middleware('throttle:10,1')->name('profile.password.reset');
+    Route::post('/profile/password/cancel', [ProfilePasswordResetController::class, 'cancel'])->name('profile.password.cancel');
+    Route::post('/password/initial', [ProfileController::class, 'updateInitialPassword'])->name('password.initial.update');
+    Route::post('/password/initial/later', [ProfileController::class, 'deferInitialPassword'])->name('password.initial.defer');
+
     Route::get('/employee/dashboard', [DashboardController::class, 'index'])->name('employee.dashboard');
     Route::get('/manager/dashboard', [DashboardController::class, 'index'])->name('manager.dashboard');
 
@@ -44,6 +56,7 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
     Route::get('/manager/services', [ServiceController::class, 'index'])->name('manager.services');
     Route::post('/manager/services', [ServiceController::class, 'store'])->name('manager.services.store');
     Route::delete('/manager/services/{service}', [ServiceController::class, 'destroy'])->name('manager.services.destroy');
+
     Route::get('/manager/employees', [ManagerController::class, 'employees'])->name('manager.employees');
     Route::post('/manager/employees', [ManagerController::class, 'storeEmployee'])->name('manager.employees.store');
     Route::delete('/manager/employees/{employee}', [ManagerController::class, 'destroyEmployee'])->name('manager.employees.destroy');
