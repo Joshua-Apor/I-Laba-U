@@ -144,7 +144,7 @@
             <div>
                 <label for="available_for" class="mb-1 block text-xs font-semibold text-slate-700">Available for</label>
                 <select id="available_for" name="available_for" required class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
-                    <option value="Both" @selected(old('available_for', 'Both') === 'Both')>Both</option>
+                    <option value="All" @selected(in_array(old('available_for', 'All'), ['All', 'Both'], true))>All</option>
                     <option value="Drop Off" @selected(old('available_for') === 'Drop Off')>Drop Off</option>
                     <option value="Self Service" @selected(old('available_for') === 'Self Service')>Self Service</option>
                 </select>
@@ -153,11 +153,7 @@
                 @enderror
             </div>
 
-            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                <input type="checkbox" name="is_primary_service" value="1" @checked(old('is_primary_service')) class="rounded text-sky-600 focus:ring-sky-500">
-                Use as a main order service (like Drop Off or Self Service)
-            </label>
-            @error('is_primary_service')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
+
 
             {{-- Add Button --}}
             <button
@@ -205,7 +201,7 @@
                     <p class="w-fit whitespace-nowrap text-right text-sm font-bold text-slate-800 sm:w-full">
                         ₱{{ number_format((float) $service->base_price, 2) }}
                         {{ $service->price_unit }}
-                        <span class="mt-1 block text-xs font-normal text-slate-500">{{ $service->available_for }}</span>
+                        <span class="mt-1 block text-xs font-normal text-slate-500">{{ $service->available_for === 'Both' ? 'All' : $service->available_for }}</span>
                     </p>
                     @if ($service->is_primary_service)
                         <span class="text-xs font-semibold text-slate-500">Required service</span>

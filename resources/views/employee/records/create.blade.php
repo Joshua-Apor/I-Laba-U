@@ -48,7 +48,7 @@
                 </div>
 
                 <fieldset data-order-addons class="mt-5 hidden space-y-3">
-                    <legend class="text-sm font-semibold text-slate-700">Additional services</legend>
+                    <legend class="text-sm font-semibold text-slate-700">Additional products/services</legend>
                     <div class="grid gap-3 sm:grid-cols-2">
                         @foreach ($services->where('is_primary_service', false) as $service)
                             <div data-order-addon-option="{{ $service->available_for }}" class="hidden rounded-xl border border-sky-200 p-3">
@@ -107,9 +107,9 @@
 
                     <div class="space-y-4">
 
-                        {{-- Full Name --}}
+                        {{-- Name --}}
                         <label class="block space-y-1 text-xs font-semibold text-slate-700">
-                            Full Name
+                            Name
                             <span class="text-rose-500">*</span>
 
                             <span class="relative block">

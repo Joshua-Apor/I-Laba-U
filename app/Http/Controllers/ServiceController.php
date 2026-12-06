@@ -6,7 +6,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -32,32 +31,19 @@ class ServiceController extends Controller
             'item_type' => ['required', Rule::in(['Product', 'Service'])],
             'base_price' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
             'price_unit' => ['required', 'string', 'max:30'],
-            'available_for' => ['required', Rule::in(['Drop Off', 'Self Service', 'Both'])],
-            'is_primary_service' => ['sometimes', 'boolean'],
+            'available_for' => ['required', Rule::in(['All', 'Both', 'Drop Off', 'Self Service'])],
         ]);
 
-        $isPrimaryService = (bool) ($validated['is_primary_service'] ?? false);
-
-        if ($isPrimaryService && $validated['available_for'] === 'Both') {
-            throw ValidationException::withMessages([
-                'is_primary_service' => 'A main service must be assigned to Drop Off or Self Service.',
-            ]);
-        }
-
-        if ($isPrimaryService && DB::table('product_and_service')->where('is_primary_service', true)->where('available_for', $validated['available_for'])->whereNull('deleted_at')->exists()) {
-            throw ValidationException::withMessages([
-                'is_primary_service' => 'A main service is already set for this order type.',
-            ]);
-        }
+        $availableFor = $validated['available_for'] === 'Both' ? 'All' : $validated['available_for'];
 
         DB::table('product_and_service')->insert([
             'item_name' => $validated['service_name'],
             'item_type' => $validated['item_type'],
-            'is_primary_service' => $isPrimaryService,
+            'is_primary_service' => false,
             'description' => null,
             'base_price' => $validated['base_price'],
             'price_unit' => $validated['price_unit'],
-            'available_for' => $validated['available_for'],
+            'available_for' => $availableFor,
         ]);
 
         return redirect()->route('manager.services')->with('success', 'Service added.');
