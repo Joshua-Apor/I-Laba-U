@@ -157,16 +157,19 @@ it('groups orders by date and renders numbered pagination links', function () {
 it('returns a customer order history in descending order with the order details', function () {
     $user = User::factory()->create(['role' => 'manager']);
     $customerId = createOrderManagementCustomer();
-    $serviceId = DB::table('services')->insertGetId([
-        'service_name' => 'Drop Off',
+    $serviceId = DB::table('product_and_service')->insertGetId([
+        'item_name' => 'Drop Off',
+        'item_type' => 'Service',
+        'is_primary_service' => true,
+        'available_for' => 'Drop Off',
         'description' => 'Standard service',
         'base_price' => 175,
-    ]);
+    ], 'item_id');
     $olderOrderId = createOrderManagementFixture($customerId, (int) $user->getKey(), 'Completed', '2026-10-11', '09:00:00');
     $newerOrderId = createOrderManagementFixture($customerId, (int) $user->getKey(), 'Cancelled', '2026-10-12', '11:00:00');
     DB::table('order_services')->insert([
         'order_id' => $newerOrderId,
-        'service_id' => $serviceId,
+        'item_id' => $serviceId,
         'quantity' => 1,
         'service_fee' => 175,
     ]);

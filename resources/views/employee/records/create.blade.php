@@ -19,19 +19,19 @@
 
             <section data-order-phase="1" class="card-entry-animation mb-5 rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Choose a laundry service</h2>
-                <p class="mt-1 text-sm text-slate-500">Choose Drop Off or Self Service first. Prices and quantities follow each service’s price unit.</p>
+                <p class="mt-1 text-sm text-slate-500">Choose the main order service first. Prices and quantities follow each service’s price unit.</p>
 
                 <div class="mt-5 grid gap-3 sm:grid-cols-2">
                     @foreach (['Drop Off', 'Self Service'] as $orderType)
-                        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-sky-200 p-4 font-semibold text-slate-800 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
-                            <input type="radio" name="order_type" value="{{ $orderType }}" data-order-type-choice @checked(old('order_type') === $orderType) required class="text-sky-600 focus:ring-sky-500">
-                            <span>{{ $orderType }}
-                                @foreach ($services->where('service_name', $orderType) as $service)
+                        @foreach ($services->where('is_primary_service', true)->where('available_for', $orderType) as $service)
+                            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-sky-200 p-4 font-semibold text-slate-800 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
+                                <input type="radio" name="order_type" value="{{ $orderType }}" data-order-type-choice @checked(old('order_type') === $orderType) required class="text-sky-600 focus:ring-sky-500">
+                                <span>{{ $service->service_name }}
                                     <span class="font-normal text-slate-500">(₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }})</span>
                                     <input type="hidden" name="services[]" value="{{ $service->service_id }}" data-order-base-service="{{ $orderType }}" disabled>
-                                @endforeach
-                            </span>
-                        </label>
+                                </span>
+                            </label>
+                        @endforeach
                     @endforeach
                 </div>
 
@@ -50,7 +50,7 @@
                 <fieldset data-order-addons class="mt-5 hidden space-y-3">
                     <legend class="text-sm font-semibold text-slate-700">Additional services</legend>
                     <div class="grid gap-3 sm:grid-cols-2">
-                        @foreach ($services->whereNotIn('service_name', ['Drop Off', 'Self Service']) as $service)
+                        @foreach ($services->where('is_primary_service', false) as $service)
                             <div data-order-addon-option="{{ $service->available_for }}" class="hidden rounded-xl border border-sky-200 p-3">
                                 <label class="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
                                     <input type="checkbox" name="services[]" value="{{ $service->service_id }}" @checked(in_array((string) $service->service_id, old('services', []), true)) data-order-addon disabled class="rounded text-sky-600 focus:ring-sky-500">
@@ -459,16 +459,16 @@
             <div class="space-y-5">
                 <div>
                     <h2 class="text-center text-lg font-bold text-[#5d2943]">Select services</h2>
-                    <p class="mt-1 text-sm text-slate-500">Choose Drop Off or Self Service, then select any additional services.</p>
+                    <p class="mt-1 text-sm text-slate-500">Choose a main order service, then select any additional services.</p>
                 </div>
 
                 <fieldset class="space-y-2">
                     <legend class="mb-2 text-sm font-semibold text-slate-700">Laundry service</legend>
                     <div class="grid gap-2 sm:grid-cols-2">
-                        @foreach ($services->whereIn('service_name', ['Drop Off', 'Self Service']) as $service)
+                        @foreach ($services->where('is_primary_service', true) as $service)
                             <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-sky-200 p-3 text-sm font-semibold text-slate-700 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
-                                <input type="radio" name="dialog_order_type" value="{{ $service->service_name }}" data-dialog-order-type data-service-id="{{ $service->service_id }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" @if ($service->service_name === 'Drop Off') data-service-fixed-price="175" data-service-fixed-limit="5" @endif class="text-sky-600 focus:ring-sky-500">
-                                <span>{{ $service->service_name }} <span class="font-normal text-slate-500">(@if ($service->service_name === 'Drop Off') ₱{{ number_format((float) $service->base_price, 2) }}/kilo, ₱175 up to 5 kg @else ₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }} @endif)</span></span>
+                                <input type="radio" name="dialog_order_type" value="{{ $service->available_for }}" data-dialog-order-type data-service-id="{{ $service->service_id }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" @if ($service->available_for === 'Drop Off') data-service-fixed-price="175" data-service-fixed-limit="5" @endif class="text-sky-600 focus:ring-sky-500">
+                                <span>{{ $service->service_name }} <span class="font-normal text-slate-500">(@if ($service->available_for === 'Drop Off') ₱{{ number_format((float) $service->base_price, 2) }}/kilo, ₱175 up to 5 kg @else ₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }} @endif)</span></span>
                             </label>
                         @endforeach
                     </div>
@@ -477,7 +477,7 @@
                 <fieldset data-order-modal-addons class="hidden space-y-2">
                     <legend class="mb-2 text-sm font-semibold text-slate-700">Additional services</legend>
                     <div class="grid gap-2 sm:grid-cols-2">
-                        @foreach ($services->whereNotIn('service_name', ['Drop Off', 'Self Service']) as $service)
+                        @foreach ($services->where('is_primary_service', false) as $service)
                             <label data-order-modal-addon="{{ $service->available_for }}" class="flex cursor-pointer items-center gap-2 rounded-lg border border-sky-200 p-3 text-sm text-slate-700 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
                                 <input type="checkbox" value="{{ $service->service_id }}" data-order-modal-addon-input data-service-name="{{ $service->service_name }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" class="rounded text-sky-600 focus:ring-sky-500">
                                 <span>{{ $service->service_name }} <span class="text-slate-500">(₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }})</span></span>

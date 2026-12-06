@@ -23,7 +23,7 @@ it('skips demo data in production even when explicitly enabled', function () {
 
     $this->app->make(DatabaseSeeder::class)->run();
 
-    $this->assertDatabaseCount('services', 6);
+    $this->assertDatabaseCount('product_and_service', 6);
     $this->assertDatabaseCount('users', 0);
     $this->assertDatabaseCount('customers', 0);
     $this->assertDatabaseCount('laundry_orders', 0);

@@ -61,15 +61,15 @@ class Order extends Model
         $driver = DB::connection()->getDriverName();
 
         $serviceNamesAggregation = match ($driver) {
-            'sqlite' => 'GROUP_CONCAT(DISTINCT services.service_name)',
-            'pgsql' => "string_agg(DISTINCT services.service_name, ', ' ORDER BY services.service_name)",
-            default => "GROUP_CONCAT(DISTINCT services.service_name ORDER BY services.service_name SEPARATOR ', ')",
+            'sqlite' => 'GROUP_CONCAT(DISTINCT product_and_service.item_name)',
+            'pgsql' => "string_agg(DISTINCT product_and_service.item_name, ', ' ORDER BY product_and_service.item_name)",
+            default => "GROUP_CONCAT(DISTINCT product_and_service.item_name ORDER BY product_and_service.item_name SEPARATOR ', ')",
         };
 
         $serviceDetailsAggregation = match ($driver) {
-            'sqlite' => "GROUP_CONCAT(services.service_name || ' × ' || order_services.quantity, ', ')",
-            'pgsql' => "string_agg(CONCAT(services.service_name, ' × ', order_services.quantity), ', ' ORDER BY services.service_name)",
-            default => "GROUP_CONCAT(CONCAT(services.service_name, ' × ', order_services.quantity) ORDER BY services.service_name SEPARATOR ', ')",
+            'sqlite' => "GROUP_CONCAT(product_and_service.item_name || ' × ' || order_services.quantity, ', ')",
+            'pgsql' => "string_agg(CONCAT(product_and_service.item_name, ' × ', order_services.quantity), ', ' ORDER BY product_and_service.item_name)",
+            default => "GROUP_CONCAT(CONCAT(product_and_service.item_name, ' × ', order_services.quantity) ORDER BY product_and_service.item_name SEPARATOR ', ')",
         };
 
         $query
@@ -98,14 +98,14 @@ class Order extends Model
             ])
             ->selectSub(
                 DB::table('order_services')
-                    ->join('services', 'services.service_id', '=', 'order_services.service_id')
+                    ->join('product_and_service', 'product_and_service.item_id', '=', 'order_services.item_id')
                     ->whereColumn('order_services.order_id', 'laundry_orders.order_id')
                     ->selectRaw($serviceNamesAggregation),
                 'services',
             )
             ->selectSub(
                 DB::table('order_services')
-                    ->join('services', 'services.service_id', '=', 'order_services.service_id')
+                    ->join('product_and_service', 'product_and_service.item_id', '=', 'order_services.item_id')
                     ->whereColumn('order_services.order_id', 'laundry_orders.order_id')
                     ->selectRaw($serviceDetailsAggregation),
                 'itemDetails',

@@ -13,21 +13,21 @@ class ServiceSeeder extends Seeder
     public function run(): void
     {
         $services = [
-            ['service_name' => 'Cellophane Blue', 'base_price' => 15, 'price_unit' => '/piece', 'available_for' => 'Both'],
-            ['service_name' => 'Cellophane White', 'base_price' => 10, 'price_unit' => '/piece', 'available_for' => 'Both'],
-            ['service_name' => 'Drop Off', 'base_price' => 35, 'price_unit' => '/kilo', 'available_for' => 'Drop Off'],
-            ['service_name' => 'Dry', 'base_price' => 35, 'price_unit' => '/20 Mins', 'available_for' => 'Self Service'],
-            ['service_name' => 'Sabon', 'base_price' => 10, 'price_unit' => '/piece', 'available_for' => 'Self Service'],
-            ['service_name' => 'Self Service', 'base_price' => 65, 'price_unit' => '/load', 'available_for' => 'Self Service'],
+            ['item_name' => 'Cellophane Blue', 'item_type' => 'Product', 'is_primary_service' => false, 'base_price' => 15, 'price_unit' => '/piece', 'available_for' => 'Both'],
+            ['item_name' => 'Cellophane White', 'item_type' => 'Product', 'is_primary_service' => false, 'base_price' => 10, 'price_unit' => '/piece', 'available_for' => 'Both'],
+            ['item_name' => 'Drop Off', 'item_type' => 'Service', 'is_primary_service' => true, 'base_price' => 35, 'price_unit' => '/kilo', 'available_for' => 'Drop Off'],
+            ['item_name' => 'Dry', 'item_type' => 'Service', 'is_primary_service' => false, 'base_price' => 35, 'price_unit' => '/20 Mins', 'available_for' => 'Self Service'],
+            ['item_name' => 'Sabon', 'item_type' => 'Product', 'is_primary_service' => false, 'base_price' => 10, 'price_unit' => '/piece', 'available_for' => 'Self Service'],
+            ['item_name' => 'Self Service', 'item_type' => 'Service', 'is_primary_service' => true, 'base_price' => 65, 'price_unit' => '/load', 'available_for' => 'Self Service'],
         ];
 
         foreach ($services as $service) {
-            $serviceExists = DB::table('services')
-                ->where('service_name', $service['service_name'])
+            $serviceExists = DB::table('product_and_service')
+                ->where('item_name', $service['item_name'])
                 ->exists();
 
             if (! $serviceExists) {
-                DB::table('services')->insert([
+                DB::table('product_and_service')->insert([
                     ...$service,
                     'description' => null,
                     'deleted_at' => null,

@@ -45,7 +45,7 @@ class StoreOrderRequest extends FormRequest
                 'required',
                 'integer',
                 'distinct',
-                Rule::exists('services', 'service_id')->whereNull('deleted_at'),
+                Rule::exists('product_and_service', 'item_id')->whereNull('deleted_at'),
             ],
             'service_quantities' => ['sometimes', 'array'],
             'service_quantities.*' => ['required', 'integer', 'min:1', 'max:999'],
@@ -66,21 +66,20 @@ class StoreOrderRequest extends FormRequest
             $serviceIds = $this->input('services', []);
 
             if (in_array($orderType, ['Drop Off', 'Self Service'], true) && is_array($serviceIds)) {
-                $selectedServices = DB::table('services')
-                    ->whereIn('service_id', $serviceIds)
+                $selectedServices = DB::table('product_and_service')
+                    ->whereIn('item_id', $serviceIds)
                     ->whereNull('deleted_at')
-                    ->get(['service_name', 'available_for']);
-                $selectedNames = $selectedServices->pluck('service_name')->all();
-                $hasRequiredBaseService = in_array($orderType, $selectedNames, true);
-                $hasWrongBaseService = $selectedServices->contains(fn (object $service): bool => in_array($service->service_name, ['Drop Off', 'Self Service'], true)
-                    && $service->service_name !== $orderType
-                );
+                    ->get(['item_name', 'is_primary_service', 'available_for']);
+                $primaryServices = $selectedServices->where('is_primary_service', true);
+                $hasRequiredBaseService = $primaryServices->count() === 1
+                    && $primaryServices->first()->available_for === $orderType;
+                $hasWrongBaseService = $primaryServices->count() !== 1 || $primaryServices->first()?->available_for !== $orderType;
 
                 if (! $hasRequiredBaseService || $hasWrongBaseService) {
                     $validator->errors()->add('services', 'Please select the laundry service again.');
                 } else {
                     $hasUnavailableService = $selectedServices
-                        ->whereNotIn('service_name', ['Drop Off', 'Self Service'])
+                        ->where('is_primary_service', false)
                         ->contains(fn (object $service): bool => ! in_array($service->available_for, [$orderType, 'Both'], true));
 
                     if ($hasUnavailableService) {

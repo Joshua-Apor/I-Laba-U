@@ -30,10 +30,10 @@ class OrderController extends Controller
             ->orderBy('name')
             ->get();
 
-        $services = DB::table('services')
+        $services = DB::table('product_and_service')
             ->whereNull('deleted_at')
-            ->orderBy('service_name')
-            ->get(['service_id', 'service_name', 'base_price', 'price_unit', 'available_for']);
+            ->orderBy('item_name')
+            ->get(['item_id as service_id', 'item_name as service_name', 'item_type', 'is_primary_service', 'base_price', 'price_unit', 'available_for']);
 
         return view('employee.records.create', ['customers' => $customers, 'services' => $services]);
     }
@@ -250,20 +250,18 @@ class OrderController extends Controller
         $weight = isset($validated['weight']) ? (float) $validated['weight'] : null;
         $selfServiceLoads = $validated['self_service_loads'] ?? null;
         $serviceQuantities = $validated['service_quantities'] ?? [];
-        $selectedServices = DB::table('services')
-            ->whereIn('service_id', $validated['services'])
-            ->get(['service_id', 'service_name', 'base_price', 'price_unit', 'available_for']);
+        $selectedServices = DB::table('product_and_service')
+            ->whereIn('item_id', $validated['services'])
+            ->get(['item_id as service_id', 'item_name as service_name', 'item_type', 'is_primary_service', 'base_price', 'price_unit', 'available_for']);
         $serviceUnits = $selectedServices->mapWithKeys(function (object $service) use ($weight, $selfServiceLoads, $serviceQuantities): array {
-            $quantity = match ($service->service_name) {
-                'Drop Off' => $weight,
-                'Self Service' => (int) $selfServiceLoads,
-                default => (int) ($serviceQuantities[$service->service_id] ?? 1),
-            };
+            $quantity = $service->is_primary_service
+                ? ($service->available_for === 'Drop Off' ? $weight : (int) $selfServiceLoads)
+                : (int) ($serviceQuantities[$service->service_id] ?? 1);
 
             return [$service->service_id => $quantity];
         });
         $serviceFees = $selectedServices->mapWithKeys(function (object $service) use ($weight, $serviceUnits): array {
-            $fee = $service->service_name === 'Drop Off' && $weight !== null
+            $fee = $service->is_primary_service && $service->available_for === 'Drop Off' && $weight !== null
                 ? 175 + max((int) floor($weight) - 5, 0) * (float) $service->base_price
                 : (float) $service->base_price * $serviceUnits[$service->service_id];
 
@@ -344,8 +342,8 @@ class OrderController extends Controller
             foreach ($selectedServices as $service) {
                 DB::table('order_services')->insert([
                     'order_id' => $orderId,
-                    'service_id' => $service->service_id,
-                    'quantity' => $service->service_name === 'Drop Off' ? 1 : $serviceUnits[$service->service_id],
+                    'item_id' => $service->service_id,
+                    'quantity' => $service->is_primary_service && $service->available_for === 'Drop Off' ? 1 : $serviceUnits[$service->service_id],
                     'service_fee' => $serviceFees[$service->service_id],
                 ]);
             }

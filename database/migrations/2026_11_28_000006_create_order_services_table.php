@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('order_services', function (Blueprint $table) {
             $table->bigIncrements('order_service_id');
             $table->unsignedBigInteger('order_id');
-            $table->unsignedBigInteger('service_id');
+            $table->unsignedBigInteger('item_id');
             $table->integer('quantity');
             $table->decimal('service_fee', 10, 2);
 
@@ -23,12 +23,12 @@ return new class extends Migration
                 ->on('laundry_orders')
                 ->cascadeOnDelete();
 
-            $table->foreign('service_id')
-                ->references('service_id')
-                ->on('services')
+            $table->foreign('item_id')
+                ->references('item_id')
+                ->on('product_and_service')
                 ->cascadeOnDelete();
 
-            $table->index(['order_id', 'service_id'], 'order_services_order_service_index');
+            $table->index(['order_id', 'item_id'], 'order_services_order_item_index');
         });
     }
 
