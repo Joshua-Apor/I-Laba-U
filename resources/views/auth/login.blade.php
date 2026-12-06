@@ -1,4 +1,4 @@
-<x-layout title="I Laba U" :navigation="false" :full-width="true">
+﻿<x-layout title="I Laba U" :navigation="false" :full-width="true">
 
     <div class="grid min-h-screen lg:grid-cols-[2fr_3fr]">
 
@@ -183,7 +183,7 @@
                         for="identifier"
                     >
 
-                        Name or Email
+                        Name/Email
 
                         <input
                             id="identifier"

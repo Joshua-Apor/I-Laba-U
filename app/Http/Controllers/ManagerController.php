@@ -63,7 +63,7 @@ class ManagerController extends Controller
                         ->orWhere('customers.contact_number', 'like', "%{$search}%");
                 });
             })
-            ->when($dateFrom !== null, fn($query) => $query->whereExists(function ($orders) use ($dateFrom, $dateTo): void {
+            ->when($dateFrom !== null, fn ($query) => $query->whereExists(function ($orders) use ($dateFrom, $dateTo): void {
                 $orders->selectRaw('1')->from('laundry_orders as activity_orders')
                     ->whereColumn('activity_orders.customer_id', 'customers.customer_id')
                     ->whereBetween('activity_orders.order_date', [$dateFrom, $dateTo]);
@@ -102,7 +102,7 @@ class ManagerController extends Controller
         ]);
         $filters = $validator->passes() ? $validator->validated() : [];
         $formFilters = collect($filterInput)
-            ->map(fn($value) => is_scalar($value) ? $value : '')
+            ->map(fn ($value) => is_scalar($value) ? $value : '')
             ->all();
         $searchQuery = is_string($filters['search'] ?? null) ? trim($filters['search']) : '';
         $search = is_scalar($formFilters['search'] ?? null) ? trim((string) $formFilters['search']) : '';
@@ -145,11 +145,11 @@ class ManagerController extends Controller
                         });
                 });
             })
-            ->when(isset($filters['min_total']), fn($query) => $query->where('laundry_orders.total_amount', '>=', $filters['min_total']))
-            ->when(isset($filters['max_total']), fn($query) => $query->where('laundry_orders.total_amount', '<=', $filters['max_total']))
-            ->when(isset($filters['status']), fn($query) => $query->where('laundry_orders.order_status', $filters['status']))
-            ->when(isset($filters['date_from']), fn($query) => $query->where('laundry_orders.order_date', '>=', $filters['date_from']))
-            ->when(isset($filters['date_to']), fn($query) => $query->where('laundry_orders.order_date', '<=', $filters['date_to']))
+            ->when(isset($filters['min_total']), fn ($query) => $query->where('laundry_orders.total_amount', '>=', $filters['min_total']))
+            ->when(isset($filters['max_total']), fn ($query) => $query->where('laundry_orders.total_amount', '<=', $filters['max_total']))
+            ->when(isset($filters['status']), fn ($query) => $query->where('laundry_orders.order_status', $filters['status']))
+            ->when(isset($filters['date_from']), fn ($query) => $query->where('laundry_orders.order_date', '>=', $filters['date_from']))
+            ->when(isset($filters['date_to']), fn ($query) => $query->where('laundry_orders.order_date', '<=', $filters['date_to']))
             ->when(isset($filters['payment_status']) || isset($filters['payment_method']), function ($query) use ($filters): void {
                 $query->whereExists(function ($paymentQuery) use ($filters): void {
                     $paymentQuery->selectRaw('1')
@@ -160,8 +160,8 @@ class ManagerController extends Controller
                                 ->from('payments as latest_payments')
                                 ->whereColumn('latest_payments.order_id', 'payments.order_id');
                         })
-                        ->when(isset($filters['payment_status']), fn($paymentQuery) => $paymentQuery->where('payments.payment_status', $filters['payment_status']))
-                        ->when(isset($filters['payment_method']), fn($paymentQuery) => $paymentQuery->where('payments.payment_method', $filters['payment_method']));
+                        ->when(isset($filters['payment_status']), fn ($paymentQuery) => $paymentQuery->where('payments.payment_status', $filters['payment_status']))
+                        ->when(isset($filters['payment_method']), fn ($paymentQuery) => $paymentQuery->where('payments.payment_method', $filters['payment_method']));
                 });
             })
             ->orderByDesc('laundry_orders.order_date')

@@ -48,19 +48,15 @@ class DashboardController extends Controller
                 COALESCE(SUM(CASE WHEN order_date = ? AND order_status = ? THEN 1 ELSE 0 END), 0) as yesterday_ready_for_pickup_orders',
                 [
                     $today,
-                    $today,
-                    'Completed',
-                    $today,
-                    'Ready for Pickup',
+                    $today, 'Completed',
+                    $today, 'Ready for Pickup',
                     $today,
                     $today,
                     $yesterday,
                     $yesterday,
                     $yesterday,
-                    $yesterday,
-                    'Completed',
-                    $yesterday,
-                    'Ready for Pickup',
+                    $yesterday, 'Completed',
+                    $yesterday, 'Ready for Pickup',
                 ],
             )
             ->first();
@@ -89,7 +85,7 @@ class DashboardController extends Controller
                 $x = 2 + ($index * 16);
                 $y = 36 - (($day['revenue'] / $maxRevenue) * 32);
 
-                return number_format($x, 1, '.', '') . ',' . number_format($y, 1, '.', '');
+                return number_format($x, 1, '.', '').','.number_format($y, 1, '.', '');
             })
             ->implode(' ');
 
