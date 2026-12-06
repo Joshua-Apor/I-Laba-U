@@ -1112,7 +1112,7 @@ if (modalOrderForm) {
         modalAddons.classList.toggle('hidden', !chosenType);
         modalAddonOptions.forEach((option) => {
             const checkbox = option.querySelector('[data-order-modal-addon-input]');
-            const visible = option.dataset.orderModalAddon === 'Both' || option.dataset.orderModalAddon === chosenType;
+            const visible = ['All', 'Both'].includes(option.dataset.orderModalAddon) || option.dataset.orderModalAddon === chosenType;
 
             option.classList.toggle('hidden', !visible);
             checkbox.disabled = !visible;
@@ -1217,7 +1217,7 @@ if (orderForm && !document.querySelector('[data-order-service-dialog]')) {
         addonsFieldset.classList.toggle('hidden', orderType === '');
 
         addonOptions.forEach((option) => {
-            const isAvailable = option.dataset.orderAddonOption === 'Both' || option.dataset.orderAddonOption === orderType;
+            const isAvailable = ['All', 'Both'].includes(option.dataset.orderAddonOption) || option.dataset.orderAddonOption === orderType;
             const checkbox = option.querySelector('[data-order-addon]');
             const quantityLabel = option.querySelector('[data-order-addon-quantity-label]');
             const quantityInput = option.querySelector('[data-order-addon-quantity]');

@@ -80,7 +80,7 @@ class StoreOrderRequest extends FormRequest
                 } else {
                     $hasUnavailableService = $selectedServices
                         ->where('is_primary_service', false)
-                        ->contains(fn (object $service): bool => ! in_array($service->available_for, [$orderType, 'Both'], true));
+                        ->contains(fn (object $service): bool => ! in_array($service->available_for, [$orderType, 'All', 'Both'], true));
 
                     if ($hasUnavailableService) {
                         $validator->errors()->add('services', 'Some selected services are not available for this laundry type.');

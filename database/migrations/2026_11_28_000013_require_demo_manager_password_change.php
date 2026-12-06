@@ -10,7 +10,7 @@ return new class extends Migration
     {
         $manager = DB::table('users')
             ->where('username', 'manager')
-            ->where('email', 'demo.manager@example.com')
+            ->where('email', 'ilabaulaundryshop@gmail.com')
             ->where('role', 'manager')
             ->first(['user_id', 'password']);
 
@@ -25,7 +25,7 @@ return new class extends Migration
     {
         $manager = DB::table('users')
             ->where('username', 'manager')
-            ->where('email', 'demo.manager@example.com')
+            ->where('email', 'ilabaulaundryshop@gmail.com')
             ->where('role', 'manager')
             ->first(['user_id', 'password']);
 

@@ -7,6 +7,7 @@ use App\Mail\OrderReadyForPickup;
 use App\Mail\PaymentReceipt;
 use App\Models\Order;
 use App\Services\OrderStorageFeeService;
+use App\Services\TextBeeSmsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -87,7 +88,7 @@ class OrderController extends Controller
         $searchQuery = is_string($filters['search'] ?? null) ? trim($filters['search']) : '';
         $search = is_scalar($formFilters['search'] ?? null) ? trim((string) $formFilters['search']) : '';
         $view = ($filterInput['view'] ?? 'active') === 'history' ? 'history' : 'active';
-        $datePreset = $filters['date_preset'] ?? ($view === 'active' ? 'today' : 'all');
+        $datePreset = $filters['date_preset'] ?? 'all';
         if ($datePreset === 'today') {
             $filters['date_from'] = now()->toDateString();
             $filters['date_to'] = now()->toDateString();
@@ -393,6 +394,7 @@ class OrderController extends Controller
         Request $request,
         Order $order,
         OrderStorageFeeService $storageFeeService,
+        TextBeeSmsService $textBeeSmsService,
     ): RedirectResponse {
         abort_unless($request->user()?->role === 'employee', 403);
 
@@ -437,24 +439,45 @@ class OrderController extends Controller
         if ($nextStatus === 'Ready for Pickup') {
             $customer = DB::table('customers')
                 ->where('customer_id', $order->customer_id)
-                ->first(['name', 'email']);
+                ->first(['name', 'email', 'contact_number']);
 
-            if ($customer === null || blank($customer->email)) {
-                $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the customer does not have an email address.');
+            if ($customer === null) {
+                $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but its customer record could not be found.');
+                $redirect->with('ready_for_pickup_sms_warning', 'The order is ready for pickup, but its customer record could not be found.');
             } else {
                 $remainingBalance = (float) DB::table('laundry_orders')
                     ->where('order_id', $order->getKey())
                     ->value('balance');
 
-                try {
-                    Mail::to($customer->email)->send(new OrderReadyForPickup(
-                        (string) $customer->name,
-                        (int) $order->getKey(),
-                        $remainingBalance,
-                    ));
-                } catch (Throwable $exception) {
-                    report($exception);
-                    $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the email could not be sent. Check the mail configuration.');
+                if (blank($customer->email)) {
+                    $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the customer does not have an email address.');
+                } else {
+                    try {
+                        Mail::to($customer->email)->send(new OrderReadyForPickup(
+                            (string) $customer->name,
+                            (int) $order->getKey(),
+                            $remainingBalance,
+                        ));
+                    } catch (Throwable $exception) {
+                        report($exception);
+                        $redirect->with('ready_for_pickup_email_warning', 'The order is ready for pickup, but the email could not be sent. Check the mail configuration.');
+                    }
+                }
+
+                if (blank($customer->contact_number)) {
+                    $redirect->with('ready_for_pickup_sms_warning', 'The order is ready for pickup, but the customer does not have a phone number.');
+                } else {
+                    try {
+                        $textBeeSmsService->sendReadyForPickupNotification(
+                            (string) $customer->contact_number,
+                            (string) $customer->name,
+                            (int) $order->getKey(),
+                            $remainingBalance > 0,
+                        );
+                    } catch (Throwable $exception) {
+                        report($exception);
+                        $redirect->with('ready_for_pickup_sms_warning', 'The order is ready for pickup, but the SMS could not be sent. Check the TextBee configuration and device connection.');
+                    }
                 }
             }
         }

@@ -107,7 +107,7 @@ class ManagerController extends Controller
         $searchQuery = is_string($filters['search'] ?? null) ? trim($filters['search']) : '';
         $search = is_scalar($formFilters['search'] ?? null) ? trim((string) $formFilters['search']) : '';
         $view = ($filterInput['view'] ?? 'active') === 'history' ? 'history' : 'active';
-        $datePreset = $filters['date_preset'] ?? ($view === 'active' ? 'today' : 'all');
+        $datePreset = $filters['date_preset'] ?? 'all';
         if ($datePreset === 'today') {
             $filters['date_from'] = now()->toDateString();
             $filters['date_to'] = now()->toDateString();
