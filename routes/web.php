@@ -1,8 +1,10 @@
 <?php
 
-use App\Http\Controllers\LoginController;
+use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerSignupController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PasswordResetController;
@@ -13,6 +15,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\View;
 
 Route::get('/health', function () {
     DB::select('select 1');
@@ -26,7 +29,25 @@ Route::post('/login', [LoginController::class, 'store'])
     ->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
-Route::redirect('/', '/login');
+Route::get('/customer/login', [CustomerAuthController::class, 'create'])->name('customer.login');
+Route::post('/customer/login', [CustomerAuthController::class, 'store'])->middleware('throttle:5,1')->name('customer.login.store');
+Route::middleware('auth:customer')->group(function (): void {
+    Route::get('/customer/portal', [CustomerAuthController::class, 'portal'])->name('customer.portal');
+    Route::post('/customer/logout', [CustomerAuthController::class, 'destroy'])->name('customer.logout');
+});
+Route::get('/customer/signup', [CustomerSignupController::class, 'create'])->name('customer.signup');
+Route::post('/customer/signup', [CustomerSignupController::class, 'store'])->middleware('throttle:5,1')->name('customer.signup.store');
+
+Route::get('/', function (): View {
+    $services = DB::table('product_and_service')
+        ->whereNull('deleted_at')
+        ->where('item_type', 'Service')
+        ->orderByDesc('is_primary_service')
+        ->orderBy('item_name')
+        ->get(['item_id', 'item_name as service_name', 'description', 'base_price', 'price_unit', 'available_for']);
+
+    return view('home.landing', ['services' => $services]);
+})->name('home');
 
 Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
     Route::post('/forgot-password/code', [PasswordResetController::class, 'sendCode'])->name('password.reset.code.send');
