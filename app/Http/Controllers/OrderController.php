@@ -70,6 +70,7 @@ class OrderController extends Controller
     public function index(Request $request): View
     {
         $filterInput = $request->query();
+
         $validator = Validator::make($filterInput, [
             'search' => ['nullable', 'string', 'max:255'],
             'min_total' => ['nullable', 'numeric', 'min:0'],
@@ -81,14 +82,25 @@ class OrderController extends Controller
             'date_to' => ['nullable', 'date_format:Y-m-d', Rule::when($request->filled('date_from'), ['after_or_equal:date_from'])],
             'date_preset' => ['nullable', Rule::in(['today', 'week', 'all', 'custom'])],
         ]);
+
         $filters = $validator->passes() ? $validator->validated() : [];
+
         $formFilters = collect($filterInput)
             ->map(fn ($value) => is_scalar($value) ? $value : '')
             ->all();
+
         $searchQuery = is_string($filters['search'] ?? null) ? trim($filters['search']) : '';
         $search = is_scalar($formFilters['search'] ?? null) ? trim((string) $formFilters['search']) : '';
+
         $view = ($filterInput['view'] ?? 'active') === 'history' ? 'history' : 'active';
-        $datePreset = $filters['date_preset'] ?? 'all';
+
+        $defaultDatePreset = (
+            $request->user()?->role === 'employee'
+            && $view === 'active'
+        ) ? 'today' : 'all';
+
+        $datePreset = $filters['date_preset'] ?? $defaultDatePreset;
+
         if ($datePreset === 'today') {
             $filters['date_from'] = now()->toDateString();
             $filters['date_to'] = now()->toDateString();
@@ -101,6 +113,7 @@ class OrderController extends Controller
             $filters['date_from'] = now()->toDateString();
             $filters['date_to'] = now()->toDateString();
         }
+
         $formFilters['date_preset'] = $datePreset;
         $formFilters['date_from'] = $filters['date_from'] ?? '';
         $formFilters['date_to'] = $filters['date_to'] ?? '';
@@ -201,6 +214,7 @@ class OrderController extends Controller
             ->withRecordDetails()
             ->where('laundry_orders.order_id', $orderId)
             ->first();
+
         $payment = DB::table('payments')
             ->where('order_id', $orderId)
             ->where('payment_id', $paymentId)
@@ -251,9 +265,11 @@ class OrderController extends Controller
         $weight = isset($validated['weight']) ? (float) $validated['weight'] : null;
         $selfServiceLoads = $validated['self_service_loads'] ?? null;
         $serviceQuantities = $validated['service_quantities'] ?? [];
+
         $selectedServices = DB::table('product_and_service')
             ->whereIn('item_id', $validated['services'])
             ->get(['item_id as service_id', 'item_name as service_name', 'item_type', 'is_primary_service', 'base_price', 'price_unit', 'available_for']);
+
         $serviceUnits = $selectedServices->mapWithKeys(function (object $service) use ($weight, $selfServiceLoads, $serviceQuantities): array {
             $quantity = $service->is_primary_service
                 ? ($service->available_for === 'Drop Off' ? $weight : (int) $selfServiceLoads)
@@ -261,6 +277,7 @@ class OrderController extends Controller
 
             return [$service->service_id => $quantity];
         });
+
         $serviceFees = $selectedServices->mapWithKeys(function (object $service) use ($weight, $serviceUnits): array {
             $fee = $service->is_primary_service && $service->available_for === 'Drop Off' && $weight !== null
                 ? 175 + max((int) floor($weight) - 5, 0) * (float) $service->base_price
@@ -268,6 +285,7 @@ class OrderController extends Controller
 
             return [$service->service_id => $fee];
         });
+
         $serviceFee = (float) $serviceFees->sum();
         $specialRequest = trim((string) ($validated['special_request'] ?? ''));
         $specialRequestPrice = (float) ($validated['special_request_price'] ?? 0);
@@ -353,6 +371,7 @@ class OrderController extends Controller
 
             if ($amountPaid > 0) {
                 $receiptNumber = $this->nextPaymentReference($paymentRecordedAt);
+
                 $paymentId = DB::table('payments')->insertGetId([
                     'order_id' => $orderId,
                     'payment_date' => $paymentRecordedAt->toDateString(),
@@ -496,6 +515,7 @@ class OrderController extends Controller
         $storageFeeService->accrueForOrder((int) $order->getKey());
 
         $paymentRecordedAt = now();
+
         $paymentId = DB::transaction(function () use ($order, $validated, $paymentRecordedAt): int {
             $lockedOrder = DB::table('laundry_orders')
                 ->where('order_id', $order->getKey())
@@ -521,6 +541,7 @@ class OrderController extends Controller
                 ]);
 
             $receiptNumber = $this->nextPaymentReference($paymentRecordedAt);
+
             $paymentId = (int) DB::table('payments')->insertGetId([
                 'order_id' => $order->getKey(),
                 'payment_date' => $paymentRecordedAt->toDateString(),
@@ -540,6 +561,7 @@ class OrderController extends Controller
         });
 
         $emailSent = $this->sendPaymentReceiptEmail((int) $order->getKey(), $paymentId);
+
         $redirect = back()
             ->with('success', "Outstanding balance paid for order #{$order->getKey()}.")
             ->with('payment_receipt', [
@@ -567,6 +589,7 @@ class OrderController extends Controller
             ->where('receipt_date', $date)
             ->lockForUpdate()
             ->first();
+
         $nextNumber = (int) $sequence->last_number + 1;
 
         DB::table('payment_receipt_sequences')

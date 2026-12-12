@@ -5,7 +5,18 @@
                 <h1 class="text-2xl font-bold text-slate-900">Customers</h1>
                 <p class="mt-1 text-sm text-slate-500">Browse customer details and order history.</p>
             </div>
-            <span class="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#168cff] shadow-sm ring-1 ring-sky-100" data-customer-count>{{ number_format($customers->total()) }} total</span>
+
+            <div class="flex items-center gap-2">
+                <a href="{{ route('customers.import') }}"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#168cff] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-600">
+                    <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+                    Import Customers
+                </a>
+
+                <span class="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#168cff] shadow-sm ring-1 ring-sky-100" data-customer-count>
+                    {{ number_format($customers->total()) }} total
+                </span>
+            </div>
         </div>
         <form method="GET" action="{{ route('manager.customer-records') }}" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-end" data-customer-search-form>
             @if ($activity !== 'custom')

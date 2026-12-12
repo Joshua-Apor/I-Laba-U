@@ -16,6 +16,7 @@ use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
+use App\Http\Controllers\Imports\CustomerImportController;
 
 Route::get('/health', function () {
     DB::select('select 1');
@@ -88,6 +89,7 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
     Route::patch('/manager/employees/{employee}/access', [ManagerController::class, 'updateEmployeeAccess'])->name('manager.employees.access.update');
 
     Route::patch('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+    Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy');
     Route::get('/customers/{customer}/orders', [CustomerController::class, 'history'])->name('customers.orders');
 
     Route::prefix('employee')->group(function (): void {
@@ -99,6 +101,9 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
         Route::get('/records/{order}', [OrderController::class, 'show'])->name('records.show');
         Route::patch('/records/{order}/status', [OrderController::class, 'updateStatus'])->name('records.status.update');
         Route::patch('/records/{order}/payment', [OrderController::class, 'recordPayment'])->name('records.payment.record');
+        Route::get('/customers/import', [CustomerImportController::class, 'create'])->name('customers.import');
+        Route::post('/customers/import', [CustomerImportController::class, 'store'])->name('customers.import.store');
+	Route::get('/customers/import/template', [CustomerImportController::class, 'template'])->name('customers.import.template');
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     });
 });

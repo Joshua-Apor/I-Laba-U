@@ -1,0 +1,66 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: i-laba-u-app
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      APP_NAME: "I Laba U Laundry"
+      APP_ENV: production
+      APP_KEY: ${APP_KEY:?Set APP_KEY in your .env file}
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DOCKER_DB_DATABASE:-i_laba_u}
+      DB_USERNAME: ${DOCKER_DB_USERNAME:-i_laba_u}
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:-i_laba_u_local_password}
+
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      FILESYSTEM_DISK: local
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "php artisan package:discover --ansi &&
+             php artisan migrate --force &&
+             php artisan config:cache &&
+             php artisan route:cache &&
+             php artisan view:cache &&
+             apache2-foreground"
+
+  mysql:
+    image: mysql:8.0
+    container_name: i-laba-u-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DOCKER_DB_DATABASE:-i_laba_u}
+      MYSQL_USER: ${DOCKER_DB_USERNAME:-i_laba_u}
+      MYSQL_PASSWORD: ${DOCKER_DB_PASSWORD:-i_laba_u_local_password}
+      MYSQL_ROOT_PASSWORD: i_laba_u_root_local_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - 127.0.0.1
+        - -u
+        - root
+        - -pi_laba_u_root_local_password
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
