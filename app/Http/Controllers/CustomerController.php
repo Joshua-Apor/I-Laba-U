@@ -19,11 +19,13 @@ class CustomerController extends Controller
         $sort = $request->string('sort')->toString();
         $sort = in_array($sort, ['alphabetical', 'newest', 'oldest'], true) ? $sort : 'alphabetical';
         $filterInput = $request->query();
+
         $validator = validator($filterInput, [
             'activity' => ['nullable', 'in:all,today,week,custom'],
             'date_from' => ['nullable', 'date_format:Y-m-d'],
             'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
         ]);
+
         $dateFilters = $validator->passes() ? $validator->validated() : [];
         $activity = $dateFilters['activity'] ?? 'all';
         [$dateFrom, $dateTo] = $this->customerActivityRange($activity, $dateFilters);
@@ -91,6 +93,36 @@ class CustomerController extends Controller
         ]);
     }
 
+    public function destroy(Request $request, int $customer): RedirectResponse
+    {
+        abort_unless($request->user()?->role === 'manager', 403);
+
+        $validated = $request->validate([
+            'confirmation_name' => ['required', 'string', 'max:255'],
+        ]);
+
+        $customerRecord = DB::table('customers')
+            ->where('customer_id', $customer)
+            ->whereNull('deleted_at')
+            ->first(['customer_id', 'name']);
+
+        abort_if($customerRecord === null, 404);
+
+        if ($validated['confirmation_name'] !== $customerRecord->name) {
+            return back()->withErrors([
+                'confirmation_name' => 'The customer name does not match.',
+            ]);
+        }
+
+        DB::table('customers')
+            ->where('customer_id', $customer)
+            ->update([
+                'deleted_at' => now(),
+            ]);
+
+        return back()->with('success', 'Customer deleted successfully.');
+    }
+
     public function update(Request $request, int $customer): RedirectResponse
     {
         abort_unless(in_array($request->user()?->role, ['manager', 'employee'], true), 403);
@@ -108,13 +140,14 @@ class CustomerController extends Controller
         ]);
 
         $updated = DB::table('customers')->where('customer_id', $customer)->update($validated);
-        abort_if($updated === 0 && ! DB::table('customers')->where('customer_id', $customer)->exists(), 404);
+        abort_if($updated === 0 && ! DB::table('customers')->where('customer_id', $customer)->exists(), 404
+        );
 
         return back()->with('success', 'Customer information updated.');
     }
 
     /**
-     * @param  array{date_from?: string, date_to?: string}  $dateFilters
+     * @param array{date_from?: string, date_to?: string} $dateFilters
      * @return array{?string, ?string}
      */
     private function customerActivityRange(string $activity, array $dateFilters): array
@@ -124,7 +157,10 @@ class CustomerController extends Controller
         return match ($activity) {
             'today' => [$today->toDateString(), $today->toDateString()],
             'week' => [$today->startOfWeek()->toDateString(), $today->endOfWeek()->toDateString()],
-            'custom' => [$dateFilters['date_from'] ?? $today->toDateString(), $dateFilters['date_to'] ?? $today->toDateString()],
+            'custom' => [
+                $dateFilters['date_from'] ?? $today->toDateString(),
+                $dateFilters['date_to'] ?? $today->toDateString(),
+            ],
             default => [null, null],
         };
     }
