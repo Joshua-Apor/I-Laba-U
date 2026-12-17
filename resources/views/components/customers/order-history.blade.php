@@ -40,8 +40,8 @@
                     <span class="font-bold text-slate-900">₱{{ number_format((float) $order->total_amount, 2) }}</span>
                 </div>
                 <div class="mt-3 flex flex-wrap justify-end gap-2">
-                    <button type="button" data-modal-trigger data-modal-target="record-details-{{ $order->order_id }}" class="rounded-lg bg-[#168cff] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0878df]">View Details</button>
-                    <button type="button" data-modal-trigger data-modal-target="order-receipt-{{ $order->order_id }}" class="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-700 transition-colors hover:bg-sky-50">View Receipt</button>
+                    <button type="button" data-modal-trigger data-modal-target="record-details-{{ $order->order_id }}" class="rounded-lg bg-[#d92d7d] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#bd2169]">View Details</button>
+                    <button type="button" data-modal-trigger data-modal-target="order-receipt-{{ $order->order_id }}" class="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs font-bold text-pink-700 transition-colors hover:bg-pink-50">View Receipt</button>
                 </div>
                 <x-orders.record-details-modal :order="$order" :back-modal-id="$backModalId" />
             </li>
@@ -50,7 +50,7 @@
     </ol>
     <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-xs font-medium text-slate-700">Showing {{ $orders->firstItem() ?? 0 }} to {{ $orders->lastItem() ?? 0 }} of {{ $orders->total() }} orders</p>
-        <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#168cff] [&_[aria-current=page]>span]:bg-[#168cff] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-sky-50 [&_a:hover]:text-[#168cff] sm:justify-end">
+        <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#d92d7d] [&_[aria-current=page]>span]:bg-[#d92d7d] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-pink-50 [&_a:hover]:text-[#d92d7d] sm:justify-end">
             {{ $orders->links() }}
         </div>
     </div>

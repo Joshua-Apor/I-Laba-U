@@ -2,17 +2,17 @@
     <main class="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-sky-700">Order details</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-pink-700">Order details</p>
                 <h1 class="mt-1 text-2xl font-bold text-slate-900">Order #{{ $order->order_id }}</h1>
             </div>
-            <a href="{{ route('records.index') }}" class="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50">
+            <a href="{{ route('records.index') }}" class="inline-flex items-center gap-2 rounded-lg border border-pink-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-pink-50">
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                 Back to orders
             </a>
         </div>
 
         <section class="grid gap-4 sm:grid-cols-2">
-            <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-bold text-slate-900">Customer</h2>
                 <dl class="mt-4 space-y-3 text-sm">
                     <div>
@@ -30,7 +30,7 @@
                 </dl>
             </div>
 
-            <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-bold text-slate-900">Order</h2>
                 <dl class="mt-4 space-y-3 text-sm">
                     <div>
@@ -66,7 +66,7 @@
                 </dl>
             </div>
 
-            <div class="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:col-span-2">
+            <div class="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm sm:col-span-2">
                 <h2 class="text-sm font-bold text-slate-900">Payment summary</h2>
                 <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div>

@@ -8,15 +8,15 @@
             <p class="text-sm font-medium text-slate-500">Active orders in Processing or Ready for Pickup.</p>
         </div>
 
-        <form method="GET" action="{{ route('employee.orders.status') }}" class="flex flex-col gap-3 rounded-2xl border border-sky-200 bg-white p-4 shadow-sm sm:flex-row sm:items-end" data-order-filter-form>
+        <form method="GET" action="{{ route('employee.orders.status') }}" class="flex flex-col gap-3 rounded-2xl border border-pink-200 bg-white p-4 shadow-sm sm:flex-row sm:items-end" data-order-filter-form>
             <div class="grow">
                 <label for="order-status-search" class="mb-1 block text-xs font-semibold text-slate-700">Search active orders</label>
-                <input id="order-status-search" type="search" name="search" value="{{ $search }}" placeholder="Order ID, customer name, or phone" class="w-full rounded-lg border border-sky-200 bg-white px-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                <input id="order-status-search" type="search" name="search" value="{{ $search }}" placeholder="Order ID, customer name, or phone" class="w-full rounded-lg border border-pink-200 bg-white px-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="rounded-lg bg-[#168cff] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0878df]">Search</button>
+                <button type="submit" class="rounded-lg bg-[#d92d7d] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#bd2169]">Search</button>
                 @if ($search !== '')
-                    <a href="{{ route('employee.orders.status') }}" class="rounded-lg border border-sky-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50">Clear</a>
+                    <a href="{{ route('employee.orders.status') }}" class="rounded-lg border border-pink-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-pink-50">Clear</a>
                 @endif
             </div>
         </form>
@@ -44,11 +44,11 @@
                     <x-timeline-divider :date-key="$timelineKey" />
                     @foreach ($timelineOrders as $order)
                 <div class="relative">
-                    <div class="card-entry-animation relative grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 rounded-2xl border border-sky-200 bg-white px-4 py-4 text-sm shadow-sm transition-colors hover:border-sky-300 hover:bg-sky-50/40 sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
-                        <button type="button" data-modal-trigger data-modal-target="record-details-{{ $order->order_id }}" aria-label="View details for order {{ $order->order_id }}" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"></button>
+                    <div class="card-entry-animation relative grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 rounded-2xl border border-pink-200 bg-white px-4 py-4 text-sm shadow-sm transition-colors hover:border-pink-300 hover:bg-pink-50/40 sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
+                        <button type="button" data-modal-trigger data-modal-target="record-details-{{ $order->order_id }}" aria-label="View details for order {{ $order->order_id }}" class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"></button>
 
                         <span class="pointer-events-none relative z-0">
-                            <span class="inline-flex rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-sky-800">Order #{{ $order->order_id }}</span>
+                            <span class="inline-flex rounded-md border border-pink-200 bg-pink-50 px-1.5 py-0.5 font-mono text-xs font-bold text-pink-800">Order #{{ $order->order_id }}</span>
                             <span class="mt-1 block font-sans text-xs text-slate-500">
                                 {{ \Illuminate\Support\Carbon::parse($order->order_date)->format('M j, Y') }}
                                 <span class="block">{{ $order->order_time ? \Illuminate\Support\Carbon::parse($order->order_time)->format('g:i A') : 'Time unavailable' }}</span>
@@ -79,7 +79,7 @@
                     @endforeach
                 </section>
             @empty
-                <div class="rounded-2xl border border-sky-100 bg-white p-12 text-center text-sm text-slate-400">
+                <div class="rounded-2xl border border-pink-100 bg-white p-12 text-center text-sm text-slate-400">
                     {{ $search === '' ? 'No active orders need a status update.' : 'No active orders matched your search.' }}
                 </div>
             @endforelse
@@ -87,7 +87,7 @@
 
         <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-xs font-medium text-slate-700">Showing {{ $orders->firstItem() ?? 0 }} to {{ $orders->lastItem() ?? 0 }} of {{ $orders->total() }} orders</p>
-            <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#168cff] [&_[aria-current=page]>span]:bg-[#168cff] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-sky-50 [&_a:hover]:text-[#168cff] sm:justify-end">
+            <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#d92d7d] [&_[aria-current=page]>span]:bg-[#d92d7d] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-pink-50 [&_a:hover]:text-[#d92d7d] sm:justify-end">
                 {{ $orders->links() }}
             </div>
         </div>

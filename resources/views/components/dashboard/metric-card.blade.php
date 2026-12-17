@@ -24,7 +24,7 @@
 
 <div
     @class([
-        'flex min-w-0 w-full flex-col rounded-xl border border-sky-100 bg-white shadow-sm',
+        'flex min-w-0 w-full flex-col rounded-xl border border-pink-100 bg-white shadow-sm',
         'card-entry-animation' => $entryAnimation,
         'h-full p-1.5 sm:p-3' => $compact && $stretch,
         'h-16 p-1.5 sm:h-20 sm:p-3' => $compact && ! $stretch,
@@ -66,8 +66,8 @@
             @if ($trendPoints)
                 <div class="mt-auto border-t border-slate-100 pt-1.5 sm:pt-2">
                     <p class="mb-1 text-[9px] font-medium text-slate-500 sm:text-xs">Revenue - last 7 days</p>
-                    <svg class="h-8 w-full overflow-visible text-[#168cff] sm:h-14" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="Revenue trend over the last seven days">
-                        <polygon points="0,40 {{ $trendPoints }} 98,40" class="fill-sky-100" />
+                    <svg class="h-8 w-full overflow-visible text-[#d92d7d] sm:h-14" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="Revenue trend over the last seven days">
+                        <polygon points="0,40 {{ $trendPoints }} 98,40" class="fill-pink-100" />
                         <polyline points="{{ $trendPoints }}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                     </svg>
                 </div>
@@ -114,7 +114,7 @@
             </p>
 
             <span @class([
-                'grid shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]',
+                'grid shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]',
                 'size-7 text-xs sm:size-8' => ! $featured,
                 'size-9 text-sm sm:size-10' => $featured,
             ])>

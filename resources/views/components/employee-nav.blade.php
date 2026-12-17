@@ -41,8 +41,8 @@
                 <a href="{{ route('employee.dashboard') }}"
                     @class([
                         'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                        'bg-[#2f7dcc] text-white shadow-md shadow-blue-200' => request()->routeIs('employee.dashboard'),
-                        'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('employee.dashboard'),
+                        'bg-[#d92d7d] text-white shadow-md shadow-pink-200' => request()->routeIs('employee.dashboard'),
+                        'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('employee.dashboard'),
                     ])>
                     <i class="fa-solid fa-chart-line w-5 text-center text-base" aria-hidden="true"></i>
                     <span>Dashboard</span>
@@ -56,8 +56,8 @@
                 <a href="{{ route('customers.index') }}"
                     @class([
                         'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                        'bg-[#2f7dcc] text-white shadow-md shadow-blue-200' => request()->routeIs('customers.*'),
-                        'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('customers.*'),
+                        'bg-[#d92d7d] text-white shadow-md shadow-pink-200' => request()->routeIs('customers.*'),
+                        'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('customers.*'),
                     ])>
                     <i class="fa-solid fa-users w-5 text-center text-base" aria-hidden="true"></i>
                     <span>Customer Records</span>
@@ -71,8 +71,8 @@
                 <a href="{{ route('orders.create') }}"
                     @class([
                         'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                        'bg-[#2f7dcc] text-white shadow-md shadow-blue-200' => request()->routeIs('orders.create'),
-                        'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('orders.create'),
+                        'bg-[#d92d7d] text-white shadow-md shadow-pink-200' => request()->routeIs('orders.create'),
+                        'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('orders.create'),
                     ])>
                     <i class="fa-solid fa-plus w-5 text-center text-base" aria-hidden="true"></i>
                     <span>New Order</span>
@@ -86,8 +86,8 @@
                 <a href="{{ route('employee.orders.status') }}"
                     @class([
                         'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                        'bg-[#2f7dcc] text-white shadow-md shadow-blue-200' => request()->routeIs('employee.orders.status'),
-                        'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('employee.orders.status'),
+                        'bg-[#d92d7d] text-white shadow-md shadow-pink-200' => request()->routeIs('employee.orders.status'),
+                        'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('employee.orders.status'),
                     ])>
                     <i class="fa-solid fa-arrows-rotate w-5 text-center text-base" aria-hidden="true"></i>
                     <span>Update Order Status</span>
@@ -101,8 +101,8 @@
                 <a href="{{ route('records.index') }}"
                     @class([
                         'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                        'bg-[#2f7dcc] text-white shadow-md shadow-blue-200' => request()->routeIs('records.*'),
-                        'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('records.*'),
+                        'bg-[#d92d7d] text-white shadow-md shadow-pink-200' => request()->routeIs('records.*'),
+                        'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('records.*'),
                     ])>
                     <i class="fa-solid fa-box w-5 text-center text-base" aria-hidden="true"></i>
                     <span>Records</span>
@@ -122,7 +122,7 @@
                 class="mb-4 flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/70">
 
                 <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full
-                    border-2 border-white bg-[#2f7dcc] text-sm font-bold text-white shadow-sm">
+                    border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">
 
                     @if (auth()->user()->profile_picture_path)
                         <img
@@ -151,9 +151,9 @@
                 data-modal-trigger
                 data-modal-target="logout-confirmation"
                 class="flex w-full items-center justify-center gap-2 rounded-xl
-                    border border-[#2f7dcc] bg-[#2f7dcc] px-4 py-3
+                    border border-[#d92d7d] bg-[#d92d7d] px-4 py-3
                     text-sm font-bold text-white shadow-md
-                    transition duration-200 hover:bg-[#1d5fa7] hover:shadow-md">
+                    transition duration-200 hover:bg-[#bd2169] hover:shadow-md">
 
                 <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                 <span>Sign Out</span>
@@ -169,7 +169,7 @@
 
                 <span class="flex items-center gap-3">
                     <span class="grid size-10 place-items-center rounded-xl border border-pink-200
-                        bg-white text-[#2f7dcc] shadow-sm">
+                        bg-white text-[#d92d7d] shadow-sm">
                         <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
                     </span>
                     <span>Menu</span>
@@ -232,8 +232,8 @@
                     <a href="{{ route('employee.dashboard') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                            'bg-[#2f7dcc] text-white shadow-md' => request()->routeIs('employee.dashboard'),
-                            'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('employee.dashboard'),
+                            'bg-[#d92d7d] text-white shadow-md' => request()->routeIs('employee.dashboard'),
+                            'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('employee.dashboard'),
                         ])>
                         <i class="fa-solid fa-chart-line w-5 text-center" aria-hidden="true"></i>
                         Dashboard
@@ -243,8 +243,8 @@
                     <a href="{{ route('customers.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                            'bg-[#2f7dcc] text-white shadow-md' => request()->routeIs('customers.*'),
-                            'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('customers.*'),
+                            'bg-[#d92d7d] text-white shadow-md' => request()->routeIs('customers.*'),
+                            'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('customers.*'),
                         ])>
                         <i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>
                         Customer Records
@@ -254,8 +254,8 @@
                     <a href="{{ route('orders.create') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                            'bg-[#2f7dcc] text-white shadow-md' => request()->routeIs('orders.create'),
-                            'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('orders.create'),
+                            'bg-[#d92d7d] text-white shadow-md' => request()->routeIs('orders.create'),
+                            'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('orders.create'),
                         ])>
                         <i class="fa-solid fa-plus w-5 text-center" aria-hidden="true"></i>
                         New Order
@@ -265,8 +265,8 @@
                     <a href="{{ route('employee.orders.status') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                            'bg-[#2f7dcc] text-white shadow-md' => request()->routeIs('employee.orders.status'),
-                            'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('employee.orders.status'),
+                            'bg-[#d92d7d] text-white shadow-md' => request()->routeIs('employee.orders.status'),
+                            'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('employee.orders.status'),
                         ])>
                         <i class="fa-solid fa-arrows-rotate w-5 text-center" aria-hidden="true"></i>
                         <span>Update Order Status</span>
@@ -276,8 +276,8 @@
                     <a href="{{ route('records.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3.5 py-3 font-semibold transition-all duration-200',
-                            'bg-[#2f7dcc] text-white shadow-md' => request()->routeIs('records.*'),
-                            'text-[#5d2943] hover:bg-blue-100 hover:text-[#2f7dcc]' => !request()->routeIs('records.*'),
+                            'bg-[#d92d7d] text-white shadow-md' => request()->routeIs('records.*'),
+                            'text-[#5d2943] hover:bg-pink-100 hover:text-[#d92d7d]' => !request()->routeIs('records.*'),
                         ])>
                         <i class="fa-solid fa-box w-5 text-center" aria-hidden="true"></i>
                         Records
@@ -290,7 +290,7 @@
                             class="mb-4 flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/70">
 
                             <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full
-                                border-2 border-white bg-[#2f7dcc] text-sm font-bold text-white shadow-sm">
+                                border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">
 
                                 @if (auth()->user()->profile_picture_path)
                                     <img
@@ -319,9 +319,9 @@
                             data-modal-trigger
                             data-modal-target="logout-confirmation"
                             class="flex w-full items-center justify-center gap-2 rounded-xl
-                                border border-[#2f7dcc] bg-[#2f7dcc] px-4 py-3
+                                border border-[#d92d7d] bg-[#d92d7d] px-4 py-3
                                 text-sm font-bold text-white shadow-md
-                                transition duration-200 hover:bg-[#1d5fa7] hover:shadow-md">
+                                transition duration-200 hover:bg-[#bd2169] hover:shadow-md">
 
                             <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                             <span>Sign Out</span>

@@ -19,7 +19,7 @@
             aria-label="Digit {{ $digitIndex + 1 }} of {{ $length }}"
             value="{{ mb_substr($pinCode, $digitIndex, 1) }}"
             required
-            class="size-11 rounded-xl border border-slate-200 bg-white text-center font-mono text-xl font-bold text-slate-800 outline-none transition focus:border-[#168cff] focus:ring-2 focus:ring-sky-100 sm:size-12 sm:text-2xl"
+            class="size-11 rounded-xl border border-slate-200 bg-white text-center font-mono text-xl font-bold text-slate-800 outline-none transition focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100 sm:size-12 sm:text-2xl"
         >
     @endfor
 

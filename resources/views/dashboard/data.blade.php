@@ -34,18 +34,18 @@
             @forelse ($recentOrders as $order)
             <li class="relative">
                 <div
-                    class="relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-sky-200 bg-white px-4 py-4 text-sm transition-colors hover:bg-sky-50/40 card-entry-animation sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
+                    class="relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-pink-200 bg-white px-4 py-4 text-sm transition-colors hover:bg-pink-50/40 card-entry-animation sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
                     <button
                         type="button"
                         data-modal-trigger
                         data-modal-target="record-details-{{ $order->order_id }}"
                         aria-label="View details for order {{ $order->order_id }} for {{ $order->fullname }}"
-                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
+                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500">
                     </button>
 
                     {{-- Order Number --}}
                     <span class="pointer-events-none relative z-0">
-                        <span class="inline-flex rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-sky-800">
+                        <span class="inline-flex rounded-md border border-pink-200 bg-pink-50 px-1.5 py-0.5 font-mono text-xs font-bold text-pink-800">
                             Order #{{ $order->order_id }}
                         </span>
                         <span class="mt-1 block font-sans text-xs text-slate-500">
@@ -82,7 +82,7 @@
                 <x-orders.record-details-modal :order="$order" />
             </li>
             @empty
-            <li class="rounded-2xl border border-sky-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
+            <li class="rounded-2xl border border-pink-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
                 No orders today.
             </li>
             @endforelse
@@ -106,16 +106,16 @@
         <ul class="space-y-2">
             @forelse ($unclaimedOrders as $order)
             <li class="relative">
-                <div class="relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-sky-200 bg-white px-4 py-4 text-sm transition-colors hover:bg-sky-50/40 card-entry-animation sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
+                <div class="relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-pink-200 bg-white px-4 py-4 text-sm transition-colors hover:bg-pink-50/40 card-entry-animation sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
                     <button
                         type="button"
                         data-modal-trigger
                         data-modal-target="record-details-{{ $order->order_id }}"
                         aria-label="View details for order {{ $order->order_id }} for {{ $order->fullname }}"
-                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"></button>
+                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"></button>
 
                     <span class="pointer-events-none relative z-0">
-                        <span class="inline-flex rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-sky-800">
+                        <span class="inline-flex rounded-md border border-pink-200 bg-pink-50 px-1.5 py-0.5 font-mono text-xs font-bold text-pink-800">
                             Order #{{ $order->order_id }}
                         </span>
                         <span class="mt-1 block font-sans text-xs text-slate-500">
@@ -146,7 +146,7 @@
                 <x-orders.record-details-modal :order="$order" />
             </li>
             @empty
-            <li class="rounded-2xl border border-sky-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
+            <li class="rounded-2xl border border-pink-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
                 No unclaimed orders.
             </li>
             @endforelse

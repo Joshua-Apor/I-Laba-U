@@ -14,7 +14,7 @@
             </a>
         </div>
 
-        <section class="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:p-6">
+        <section class="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm sm:p-6">
             <h2 class="text-base font-bold text-slate-900">CSV File Requirements</h2>
 
             <p class="mt-2 text-sm leading-6 text-slate-600">
@@ -37,7 +37,7 @@
             </ul>
 
             <a href="{{ route('customers.import.template') }}"
-               class="mt-5 inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm font-semibold text-[#168cff] transition hover:bg-sky-100">
+               class="mt-5 inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2.5 text-sm font-semibold text-[#d92d7d] transition hover:bg-pink-100">
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
                 Download CSV Template
             </a>
@@ -113,7 +113,7 @@
                            name="file"
                            accept=".csv,.txt,text/csv"
                            required
-                           class="block w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-sky-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#168cff] hover:file:bg-sky-200">
+                           class="block w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-pink-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#d92d7d] hover:file:bg-pink-200">
 
                     <p class="mt-2 text-xs text-slate-500">
                         Accepted formats: CSV or TXT. Maximum size: 2 MB.
@@ -121,7 +121,7 @@
                 </div>
 
                 <button type="submit"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#168cff] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-sky-600">
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d92d7d] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-pink-600">
                     <i class="fa-solid fa-file-import" aria-hidden="true"></i>
                     Import Customers
                 </button>

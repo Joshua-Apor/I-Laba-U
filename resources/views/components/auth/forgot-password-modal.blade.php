@@ -14,7 +14,7 @@
 
 <x-modal id="forgot-password-modal" :title="$title" :data-modal-open-on-load="$autoOpen">
     @if (session('password_reset_notice'))
-        <p class="mb-4 rounded-lg bg-sky-50 p-3 text-sm leading-5 text-sky-800" role="status">
+        <p class="mb-4 rounded-lg bg-pink-50 p-3 text-sm leading-5 text-pink-800" role="status">
             {{ session('password_reset_notice') }}
         </p>
     @endif
@@ -34,7 +34,7 @@
             @csrf
             <p class="text-xs font-semibold text-slate-700">Six-digit code</p>
             <x-auth.pin-code-input id="password-reset-code" name="code" :length="6" />
-            <button type="submit" data-loading-button data-loading-message="Verifying code..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 text-sm font-bold text-white transition-colors hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" data-loading-button data-loading-message="Verifying code..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#d92d7d] px-4 text-sm font-bold text-white transition-colors hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-70">
                 <span data-loading-spinner class="hidden size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
                 <span data-loading-text>Verify code</span>
             </button>
@@ -44,8 +44,8 @@
             <form method="POST" action="{{ route('password.reset.code.send') }}">
                 @csrf
                 <input type="hidden" name="email" value="{{ $email }}">
-                <button type="submit" data-loading-button data-loading-message="Sending code..." class="text-xs font-semibold text-[#168cff] hover:text-[#0878df]">
-                    <span data-loading-spinner class="mr-1 hidden size-3 animate-spin rounded-full border-2 border-sky-200 border-t-[#168cff]" aria-hidden="true"></span>
+                <button type="submit" data-loading-button data-loading-message="Sending code..." class="text-xs font-semibold text-[#d92d7d] hover:text-[#bd2169]">
+                    <span data-loading-spinner class="mr-1 hidden size-3 animate-spin rounded-full border-2 border-pink-200 border-t-[#d92d7d]" aria-hidden="true"></span>
                     <span data-loading-text>Resend code</span>
                 </button>
             </form>
@@ -64,8 +64,8 @@
             <div>
                 <label for="new-reset-password" class="mb-1 block text-xs font-semibold text-slate-700">New password</label>
                 <span class="relative mt-1.5 block">
-                    <input id="new-reset-password" name="password" type="password" data-password-input required minlength="8" autocomplete="new-password" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100 pr-11">
-                    <button type="button" data-password-toggle aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-sm text-slate-500 transition hover:text-[#168cff]"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    <input id="new-reset-password" name="password" type="password" data-password-input required minlength="8" autocomplete="new-password" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100 pr-11">
+                    <button type="button" data-password-toggle aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-sm text-slate-500 transition hover:text-[#d92d7d]"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                 </span>
                 @error('password')
                     <p class="mt-1 text-xs text-red-600" role="alert">{{ $message }}</p>
@@ -74,11 +74,11 @@
             <div>
                 <label for="new-reset-password-confirmation" class="mb-1 block text-xs font-semibold text-slate-700">Confirm new password</label>
                 <span class="relative mt-1.5 block">
-                    <input id="new-reset-password-confirmation" name="password_confirmation" type="password" data-password-input required minlength="8" autocomplete="new-password" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100 pr-11">
-                    <button type="button" data-password-toggle aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-sm text-slate-500 transition hover:text-[#168cff]"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    <input id="new-reset-password-confirmation" name="password_confirmation" type="password" data-password-input required minlength="8" autocomplete="new-password" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100 pr-11">
+                    <button type="button" data-password-toggle aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-sm text-slate-500 transition hover:text-[#d92d7d]"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                 </span>
             </div>
-            <button type="submit" data-loading-button data-loading-message="Saving password..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 text-sm font-bold text-white transition-colors hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" data-loading-button data-loading-message="Saving password..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#d92d7d] px-4 text-sm font-bold text-white transition-colors hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-70">
                 <span data-loading-spinner class="hidden size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
                 <span data-loading-text>Reset password</span>
             </button>
@@ -90,9 +90,9 @@
             @csrf
             <div>
                 <label for="forgot-password-email" class="mb-1 block text-xs font-semibold text-slate-700">Email</label>
-                <input id="forgot-password-email" name="email" type="email" required maxlength="255" autocomplete="email" value="{{ $email }}" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                <input id="forgot-password-email" name="email" type="email" required maxlength="255" autocomplete="email" value="{{ $email }}" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100">
             </div>
-            <button type="submit" data-loading-button data-loading-message="Sending code..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 text-sm font-bold text-white transition-colors hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" data-loading-button data-loading-message="Sending code..." class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#d92d7d] px-4 text-sm font-bold text-white transition-colors hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-70">
                 <span data-loading-spinner class="hidden size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
                 <span data-loading-text>Send reset code</span>
             </button>

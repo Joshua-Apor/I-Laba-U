@@ -8,7 +8,7 @@
     <div class="space-y-5">
         <section>
             <h3 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <i class="fa-solid fa-user text-[#168cff]" aria-hidden="true"></i>
+                <i class="fa-solid fa-user text-[#d92d7d]" aria-hidden="true"></i>
                 Customer information
             </h3>
             <div class="grid grid-cols-2 gap-2 sm:gap-3">
@@ -20,12 +20,12 @@
             </div>
         </section>
 
-        <details class="group rounded-xl border border-sky-100 bg-white">
+        <details class="group rounded-xl border border-pink-100 bg-white">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold text-slate-800 marker:content-none">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-shirt text-[#168cff]" aria-hidden="true"></i>Order information</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-shirt text-[#d92d7d]" aria-hidden="true"></i>Order information</span>
                 <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true"></i>
             </summary>
-            <div class="grid grid-cols-2 gap-2 border-t border-sky-100 p-3 sm:gap-3 sm:p-4">
+            <div class="grid grid-cols-2 gap-2 border-t border-pink-100 p-3 sm:gap-3 sm:p-4">
                 <x-orders.info-item label="Status" icon="fa-circle-check">{{ $order->status }}</x-orders.info-item>
                 <x-orders.info-item :label="$order->order_type === 'Self Service' ? 'Self service loads' : 'Drop off weight'" icon="fa-weight-scale">{{ $order->order_type === 'Self Service' ? $order->self_service_loads.' loads' : number_format((float) $order->weight, 2).' kg' }}</x-orders.info-item>
                 <x-orders.info-item label="Order date" icon="fa-calendar-days">{{ $order->order_date }}</x-orders.info-item>
@@ -45,12 +45,12 @@
             </div>
         </details>
 
-        <details class="group rounded-xl border border-sky-100 bg-white">
+        <details class="group rounded-xl border border-pink-100 bg-white">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold text-slate-800 marker:content-none">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-[#168cff]" aria-hidden="true"></i>Payment information</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-[#d92d7d]" aria-hidden="true"></i>Payment information</span>
                 <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true"></i>
             </summary>
-            <div class="grid grid-cols-2 gap-2 border-t border-sky-100 p-3 sm:gap-3 sm:p-4">
+            <div class="grid grid-cols-2 gap-2 border-t border-pink-100 p-3 sm:gap-3 sm:p-4">
                 <x-orders.info-item label="Total amount" icon="fa-receipt">₱{{ number_format((float) $order->total_amount, 2) }}</x-orders.info-item>
                 @if ((float) $order->storage_fee > 0)
                     <x-orders.info-item label="Storage fee" icon="fa-box">PHP {{ number_format((float) $order->storage_fee, 2) }}</x-orders.info-item>
@@ -73,7 +73,7 @@
             </div>
         </details>
 
-        <section class="space-y-3 rounded-xl border border-sky-100 bg-sky-50/70 p-4">
+        <section class="space-y-3 rounded-xl border border-pink-100 bg-pink-50/70 p-4">
             <div>
                 <h3 class="text-sm font-bold text-slate-900">Payment receipts</h3>
                 <p class="mt-1 text-xs text-slate-600">Open the receipt for each payment recorded for this order.</p>
@@ -81,15 +81,15 @@
             @if ($recordPayments->count() > 1)
                 <div class="flex flex-wrap gap-2">
                     @foreach ($recordPayments as $payment)
-                        <button type="button" data-modal-trigger data-modal-loading-trigger data-modal-target="payment-receipt-{{ $order->order_id }}-{{ $payment->payment_id }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-700 transition-colors hover:bg-sky-100">
-                            <span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-sky-200 border-t-[#168cff]" aria-hidden="true"></span>
+                        <button type="button" data-modal-trigger data-modal-loading-trigger data-modal-target="payment-receipt-{{ $order->order_id }}-{{ $payment->payment_id }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs font-bold text-pink-700 transition-colors hover:bg-pink-100">
+                            <span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-pink-200 border-t-[#d92d7d]" aria-hidden="true"></span>
                             <span>{{ $loop->first ? 'View Partial' : 'View Full' }}</span>
                         </button>
                     @endforeach
                 </div>
             @else
-                <button type="button" data-modal-trigger data-modal-loading-trigger data-modal-target="order-receipt-{{ $order->order_id }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-700 transition-colors hover:bg-sky-100">
-                    <span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-sky-200 border-t-[#168cff]" aria-hidden="true"></span>
+                <button type="button" data-modal-trigger data-modal-loading-trigger data-modal-target="order-receipt-{{ $order->order_id }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs font-bold text-pink-700 transition-colors hover:bg-pink-100">
+                    <span data-loading-spinner class="hidden size-3 animate-spin rounded-full border-2 border-pink-200 border-t-[#d92d7d]" aria-hidden="true"></span>
                     <span>View Receipt</span>
                 </button>
             @endif

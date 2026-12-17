@@ -12,9 +12,9 @@
 @endphp
 
 <div class="my-4 flex items-center gap-3" {{ $attributes }}>
-    <span class="h-px grow bg-sky-200" aria-hidden="true"></span>
-    <h2 class="shrink-0 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
+    <span class="h-px grow bg-pink-200" aria-hidden="true"></span>
+    <h2 class="shrink-0 text-center text-xs font-bold uppercase tracking-wider text-pink-700">
         {{ $label }}
     </h2>
-    <span class="h-px grow bg-sky-200" aria-hidden="true"></span>
+    <span class="h-px grow bg-pink-200" aria-hidden="true"></span>
 </div>

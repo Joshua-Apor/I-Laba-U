@@ -26,14 +26,14 @@
                 @if ($errors->hasAny(['name', 'username', 'email'])) open @endif>
 
                 <summary
-                    class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg bg-[#168cff] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#0878df] [&::-webkit-details-marker]:hidden">
+                    class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg bg-[#d92d7d] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#bd2169] [&::-webkit-details-marker]:hidden">
                     <i class="fa-solid fa-plus" aria-hidden="true"></i>
                     <span>Add Employee</span>
                 </summary>
 
                 <form method="POST"
                     action="{{ route('manager.employees.store') }}"
-                    class="absolute right-0 top-full z-20 mt-3 w-[min(90vw,600px)] rounded-xl border border-sky-200 bg-white p-4 shadow-lg sm:p-5">
+                    class="absolute right-0 top-full z-20 mt-3 w-[min(90vw,600px)] rounded-xl border border-pink-200 bg-white p-4 shadow-lg sm:p-5">
 
                     @csrf
 
@@ -57,7 +57,7 @@
                             <input id="name" name="name" type="text"
                                 value="{{ old('name') }}" required maxlength="255"
                                 autocomplete="name"
-                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100">
 
                             @error('name')
                                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -74,7 +74,7 @@
                             <input id="username" name="username" type="text"
                                 value="{{ old('username') }}" required maxlength="255"
                                 autocomplete="username"
-                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100">
 
                             @error('username')
                                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -91,7 +91,7 @@
                             <input id="email" name="email" type="email"
                                 value="{{ old('email') }}" required maxlength="255"
                                 autocomplete="email"
-                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                                class="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100">
 
                             @error('email')
                                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -104,7 +104,7 @@
                         <button type="submit"
                             data-loading-button
                             data-loading-message="Creating account..."
-                            class="inline-flex h-10 w-48 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#168cff] px-3 text-xs font-bold text-white transition-colors hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70">
+                            class="inline-flex h-10 w-48 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#d92d7d] px-3 text-xs font-bold text-white transition-colors hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-70">
 
                             <span data-loading-spinner
                                 class="hidden size-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
@@ -151,10 +151,10 @@
                         aria-hidden="true"></i>
                     <input id="employee-search" name="search" type="search"
                         value="{{ $search }}" placeholder="Search by name, username, or email"
-                        class="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#168cff] focus:ring-2 focus:ring-sky-100">
+                        class="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#d92d7d] focus:ring-2 focus:ring-pink-100">
                 </div>
                 <button type="submit"
-                    class="shrink-0 rounded-lg bg-[#168cff] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0878df]">
+                    class="shrink-0 rounded-lg bg-[#d92d7d] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#bd2169]">
                     Search
                 </button>
                 @if ($search !== '')
@@ -176,7 +176,7 @@
 
                 {{-- Fixed Horizontal Employee Card --}}
                 <article
-                    class="card-entry-animation flex w-full min-w-0 flex-nowrap items-center gap-2 rounded-xl border border-sky-200 bg-white p-2.5 shadow-sm sm:gap-4 sm:p-4">
+                    class="card-entry-animation flex w-full min-w-0 flex-nowrap items-center gap-2 rounded-xl border border-pink-200 bg-white p-2.5 shadow-sm sm:gap-4 sm:p-4">
 
                     {{-- Employee Information --}}
                     <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
@@ -185,7 +185,7 @@
                         <span
                             class="relative grid size-8 shrink-0 place-items-center overflow-visible rounded-full text-[10px] font-bold text-white sm:size-10 sm:text-xs">
 
-                            <span class="grid size-full place-items-center overflow-hidden rounded-full bg-[#168cff]">
+                            <span class="grid size-full place-items-center overflow-hidden rounded-full bg-[#d92d7d]">
                                 @if ($employee->profile_picture_path)
                                     <img
                                         src="{{ asset('storage/' . $employee->profile_picture_path) }}"
@@ -352,7 +352,7 @@
 
             @empty
 
-                <p class="rounded-xl border border-sky-100 bg-white p-6 text-center text-sm text-slate-400">
+                <p class="rounded-xl border border-pink-100 bg-white p-6 text-center text-sm text-slate-400">
                     No employees found.
                 </p>
 

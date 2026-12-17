@@ -1,4 +1,4 @@
-﻿<x-layout title="I Laba U | Customer portal" :navigation="false" :full-width="true">
+<x-layout title="I Laba U | Customer portal" :navigation="false" :full-width="true">
     <div class="min-h-screen bg-[#fff9fc] text-[#54263f]">
         <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
             <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="I Laba U home"><img src="{{ asset('images/logo.png') }}" alt="" class="size-12 rounded-xl object-cover shadow-sm ring-1 ring-[#54263f]/10 sm:size-14"><span><span class="block text-lg font-extrabold tracking-tight sm:text-xl">I Laba U</span><span class="mt-0.5 block text-xs font-medium text-[#94677e] sm:text-sm">Customer portal</span></span></a>

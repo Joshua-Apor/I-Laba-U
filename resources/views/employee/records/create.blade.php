@@ -17,15 +17,15 @@
             @csrf
             <input type="hidden" name="customer_id" id="customer-id" value="{{ old('customer_id') }}">
 
-            <section data-order-phase="1" class="card-entry-animation mb-5 rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+            <section data-order-phase="1" class="card-entry-animation mb-5 rounded-2xl border border-pink-100 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Choose a laundry service</h2>
                 <p class="mt-1 text-sm text-slate-500">Choose the main order service first. Prices and quantities follow each service’s price unit.</p>
 
                 <div class="mt-5 grid gap-3 sm:grid-cols-2">
                     @foreach (['Drop Off', 'Self Service'] as $orderType)
                         @foreach ($services->where('is_primary_service', true)->where('available_for', $orderType) as $service)
-                            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-sky-200 p-4 font-semibold text-slate-800 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
-                                <input type="radio" name="order_type" value="{{ $orderType }}" data-order-type-choice @checked(old('order_type') === $orderType) required class="text-sky-600 focus:ring-sky-500">
+                            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-pink-200 p-4 font-semibold text-slate-800 has-[:checked]:border-pink-500 has-[:checked]:bg-pink-50">
+                                <input type="radio" name="order_type" value="{{ $orderType }}" data-order-type-choice @checked(old('order_type') === $orderType) required class="text-pink-600 focus:ring-pink-500">
                                 <span>{{ $service->service_name }}
                                     <span class="font-normal text-slate-500">(₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }})</span>
                                     <input type="hidden" name="services[]" value="{{ $service->service_id }}" data-order-base-service="{{ $orderType }}" disabled>
@@ -37,13 +37,13 @@
 
                 <div data-order-type-fields="Drop Off" class="mt-5 hidden">
                     <label class="block space-y-1 text-sm font-semibold text-slate-700">Laundry weight (kg)
-                        <input type="number" name="weight" min="0.1" step="0.1" value="{{ old('weight') }}" data-order-weight disabled class="w-full rounded-lg border border-sky-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input type="number" name="weight" min="0.1" step="0.1" value="{{ old('weight') }}" data-order-weight disabled class="w-full rounded-lg border border-pink-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </label>
                 </div>
 
                 <div data-order-type-fields="Self Service" class="mt-5 hidden">
                     <label class="block space-y-1 text-sm font-semibold text-slate-700">Number of loads
-                        <input type="number" name="self_service_loads" min="1" max="100" step="1" value="{{ old('self_service_loads') }}" data-order-loads disabled class="w-full rounded-lg border border-sky-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input type="number" name="self_service_loads" min="1" max="100" step="1" value="{{ old('self_service_loads') }}" data-order-loads disabled class="w-full rounded-lg border border-pink-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </label>
                 </div>
 
@@ -51,14 +51,14 @@
                     <legend class="text-sm font-semibold text-slate-700">Additional products/services</legend>
                     <div class="grid gap-3 sm:grid-cols-2">
                         @foreach ($services->where('is_primary_service', false) as $service)
-                            <div data-order-addon-option="{{ $service->available_for }}" class="hidden rounded-xl border border-sky-200 p-3">
+                            <div data-order-addon-option="{{ $service->available_for }}" class="hidden rounded-xl border border-pink-200 p-3">
                                 <label class="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
-                                    <input type="checkbox" name="services[]" value="{{ $service->service_id }}" @checked(in_array((string) $service->service_id, old('services', []), true)) data-order-addon disabled class="rounded text-sky-600 focus:ring-sky-500">
+                                    <input type="checkbox" name="services[]" value="{{ $service->service_id }}" @checked(in_array((string) $service->service_id, old('services', []), true)) data-order-addon disabled class="rounded text-pink-600 focus:ring-pink-500">
                                     {{ $service->service_name }} <span class="font-normal text-slate-500">(₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }})</span>
                                 </label>
                                 <label class="mt-2 hidden space-y-1 text-xs font-medium text-slate-600" data-order-addon-quantity-label>
                                     Quantity ({{ ltrim($service->price_unit, '/') }})
-                                    <input type="number" name="service_quantities[{{ $service->service_id }}]" value="{{ old('service_quantities.'.$service->service_id, 1) }}" min="1" max="999" step="1" data-order-addon-quantity disabled class="w-full rounded-lg border border-sky-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                                    <input type="number" name="service_quantities[{{ $service->service_id }}]" value="{{ old('service_quantities.'.$service->service_id, 1) }}" min="1" max="999" step="1" data-order-addon-quantity disabled class="w-full rounded-lg border border-pink-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                                 </label>
                             </div>
                         @endforeach
@@ -69,7 +69,7 @@
                 @error('self_service_loads')<p class="mt-3 text-sm text-red-600" role="alert">{{ $message }}</p>@enderror
 
                 <div class="mt-6 flex justify-end">
-                    <button type="button" data-order-next class="rounded-lg bg-[#168cff] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0878df]">Continue</button>
+                    <button type="button" data-order-next class="rounded-lg bg-[#d92d7d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#bd2169]">Continue</button>
                 </div>
             </section>
 
@@ -78,10 +78,10 @@
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
 
                 {{-- LEFT: CUSTOMER INFORMATION --}}
-                <div class="card-entry-animation rounded-2xl border border-sky-100 bg-white p-6 shadow-sm row-start-1 lg:col-start-1 lg:row-start-1">
+                <div class="card-entry-animation rounded-2xl border border-pink-100 bg-white p-6 shadow-sm row-start-1 lg:col-start-1 lg:row-start-1">
 
                     <div class="mb-5 flex items-center gap-3">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]">
                             <i class="fa-solid fa-user" aria-hidden="true"></i>
                         </span>
 
@@ -100,7 +100,7 @@
                         type="button"
                         data-modal-trigger
                         data-modal-target="customer-picker"
-                        class="mb-4 inline-flex w-full items-center justify-center rounded-lg bg-[#168CFF] px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0878df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                        class="mb-4 inline-flex w-full items-center justify-center rounded-lg bg-[#168CFF] px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#bd2169] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
                     >
                         Choose Existing Customer
                     </button>
@@ -124,12 +124,12 @@
                                     aria-controls="customer-suggestions"
                                     aria-expanded="false"
                                     required
-                                    class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300 read-only:cursor-not-allowed read-only:bg-slate-50 read-only:text-slate-500"
+                                    class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300 read-only:cursor-not-allowed read-only:bg-slate-50 read-only:text-slate-500"
                                 >
                                 <span
                                     id="customer-suggestions"
                                     role="listbox"
-                                    class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-60 overflow-y-auto rounded-lg border border-sky-200 bg-white p-1 shadow-lg"
+                                    class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-60 overflow-y-auto rounded-lg border border-pink-200 bg-white p-1 shadow-lg"
                                     data-customer-suggestions
                                 ></span>
                             </span>
@@ -141,9 +141,9 @@
                             Phone Number
                             <span class="text-rose-500">*</span>
 
-                            <span class="flex overflow-hidden rounded-lg border border-sky-200 focus-within:ring-2 focus-within:ring-sky-300">
+                            <span class="flex overflow-hidden rounded-lg border border-pink-200 focus-within:ring-2 focus-within:ring-pink-300">
 
-                                <span class="flex items-center justify-center border-r border-sky-200 bg-sky-50 px-3.5 text-[#168cff]">
+                                <span class="flex items-center justify-center border-r border-pink-200 bg-pink-50 px-3.5 text-[#d92d7d]">
                                     <i class="fa-solid fa-phone" aria-hidden="true"></i>
                                 </span>
 
@@ -177,7 +177,7 @@
                                 value="{{ old('email') }}"
                                 placeholder="customer@example.com"
                                 autocomplete="email"
-                                class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300 read-only:cursor-not-allowed read-only:bg-slate-50 read-only:text-slate-500"
+                                class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300 read-only:cursor-not-allowed read-only:bg-slate-50 read-only:text-slate-500"
                             >
                             @error('email')
                                 <span role="alert" class="block text-xs font-medium text-red-600">{{ $message }}</span>
@@ -190,10 +190,10 @@
 
 
                 {{-- MIDDLE: SELECTED SERVICES SUMMARY --}}
-                <div class="card-entry-animation rounded-2xl border border-sky-100 bg-white p-6 shadow-sm row-start-2 lg:col-start-2 lg:row-start-1">
+                <div class="card-entry-animation rounded-2xl border border-pink-100 bg-white p-6 shadow-sm row-start-2 lg:col-start-2 lg:row-start-1">
 
                     <div class="mb-5 flex items-center gap-3">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]">
                             <i class="fa-solid fa-shirt" aria-hidden="true"></i>
                         </span>
 
@@ -209,11 +209,11 @@
 
                     <input type="hidden" name="order_type" data-order-selected-type value="{{ old('order_type') }}">
                     <div data-selected-services-list class="max-h-80 space-y-3 overflow-y-auto">
-                        <p data-selected-services-empty class="rounded-lg bg-sky-50 p-3 text-sm text-slate-600">No services selected yet.</p>
+                        <p data-selected-services-empty class="rounded-lg bg-pink-50 p-3 text-sm text-slate-600">No services selected yet.</p>
                     </div>
                     @error('weight')<p class="mt-2 text-xs text-red-600" role="alert">{{ $message }}</p>@enderror
                     @error('self_service_loads')<p class="mt-2 text-xs text-red-600" role="alert">{{ $message }}</p>@enderror
-                    <button type="button" data-open-order-service-modal class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#168cff] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0878df]">
+                    <button type="button" data-open-order-service-modal class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#d92d7d] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#bd2169]">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         Select service
                     </button>
@@ -223,7 +223,7 @@
 
                         @forelse ($services as $service)
 
-                            <label class="flex cursor-pointer items-center justify-between rounded-lg border border-sky-200 p-3 text-sm text-slate-700 transition-colors hover:bg-sky-50">
+                            <label class="flex cursor-pointer items-center justify-between rounded-lg border border-pink-200 p-3 text-sm text-slate-700 transition-colors hover:bg-pink-50">
 
                                 <span class="font-medium">
                                     {{ $service->service_name }}
@@ -234,7 +234,7 @@
                                     type="checkbox"
                                     name="services[]"
                                     value="{{ $service->service_id }}"
-                                    class="rounded text-[#168cff] focus:ring-[#168cff]"
+                                    class="rounded text-[#d92d7d] focus:ring-[#d92d7d]"
                                 >
 
                             </label>
@@ -252,10 +252,10 @@
                 <div class="contents">
 
                     {{-- TOP RIGHT: WEIGHT --}}
-                    <div class="card-entry-animation rounded-2xl border border-sky-100 bg-white p-6 shadow-sm row-start-4 lg:col-start-1 lg:row-start-2">
+                    <div class="card-entry-animation rounded-2xl border border-pink-100 bg-white p-6 shadow-sm row-start-4 lg:col-start-1 lg:row-start-2">
 
                         <div class="mb-5 flex items-center gap-3">
-                            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]">
                                 <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
                             </span>
 
@@ -281,7 +281,7 @@
                                 name="legacy_weight"
                                 placeholder="e.g. 4.5"
                                 disabled
-                                class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                                class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                             >
                         </label>
 
@@ -294,7 +294,7 @@
                                 min="0"
                                 name="laundry_amount"
                                 placeholder="e.g. 150.00"
-                                class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                                class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                             >
                         </label>
 
@@ -302,10 +302,10 @@
 
 
                     {{-- BOTTOM RIGHT: PAYMENT --}}
-                    <div class="card-entry-animation rounded-2xl border border-sky-100 bg-white p-6 shadow-sm row-start-5 lg:col-span-2 lg:col-start-2 lg:row-start-2">
+                    <div class="card-entry-animation rounded-2xl border border-pink-100 bg-white p-6 shadow-sm row-start-5 lg:col-span-2 lg:col-start-2 lg:row-start-2">
 
                         <div class="mb-5 flex items-center gap-3">
-                            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]">
                                 <i class="fa-solid fa-wallet" aria-hidden="true"></i>
                             </span>
 
@@ -334,7 +334,7 @@
 
                                     @foreach (['Cash', 'GCash'] as $method)
 
-                                        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-sky-200 bg-white py-2.5 text-xs font-semibold text-slate-700 transition-colors has-[:checked]:border-[#168cff] has-[:checked]:bg-[#168cff] has-[:checked]:text-white">
+                                        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-pink-200 bg-white py-2.5 text-xs font-semibold text-slate-700 transition-colors has-[:checked]:border-[#d92d7d] has-[:checked]:bg-[#d92d7d] has-[:checked]:text-white">
 
                                             <input
                                                 type="radio"
@@ -373,7 +373,7 @@
                                     value="{{ old('amount_paid') }}"
                                     required
                                     placeholder="Enter payment amount"
-                                    class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                                    class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                                 >
 
                                 @error('amount_paid')
@@ -389,10 +389,10 @@
                 </div>
 
             {{-- SPECIAL REQUEST --}}
-            <div class="card-entry-animation rounded-2xl border border-sky-100 bg-white p-6 shadow-sm row-start-3 lg:col-start-3 lg:row-start-1">
+            <div class="card-entry-animation rounded-2xl border border-pink-100 bg-white p-6 shadow-sm row-start-3 lg:col-start-3 lg:row-start-1">
 
                 <div class="mb-4 flex items-center gap-3">
-                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-[#168cff]">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-pink-50 text-[#d92d7d]">
                         <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
                     </span>
 
@@ -413,7 +413,7 @@
                         name="special_request"
                         aria-label="Special request"
                         placeholder="e.g. Separate whites, use specific detergent..."
-                        class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                        class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                     >
 
                     <label class="block space-y-1 text-xs font-semibold text-slate-700">
@@ -427,7 +427,7 @@
                             value="{{ old('special_request_price') !== null ? number_format((float) old('special_request_price'), 2, '.', ',') : '' }}"
                             placeholder="e.g. 1,000.00"
                             aria-label="Additional price, maximum 9,999"
-                            class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                            class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                         >
                         <input type="hidden" name="special_request_price" value="{{ old('special_request_price') }}">
                     </label>
@@ -445,7 +445,7 @@
                 type="submit"
                 data-loading-button
                 data-loading-message="Creating order..."
-                class="mt-5 flex w-full items-center justify-center rounded-xl bg-[#168cff] py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0878df] disabled:cursor-not-allowed disabled:opacity-70"
+                class="mt-5 flex w-full items-center justify-center rounded-xl bg-[#d92d7d] py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-70"
             >
                 <span data-loading-text>
                     Create Order
@@ -455,7 +455,7 @@
 
         </form>
 
-        <dialog data-order-service-dialog class="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-xl border border-sky-200 bg-[#e8f5fb] p-5 text-[#5d2943] shadow-xl backdrop:bg-slate-900/40 sm:p-6">
+        <dialog data-order-service-dialog class="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-xl border border-pink-200 bg-[#fff9fc] p-5 text-[#5d2943] shadow-xl backdrop:bg-slate-900/40 sm:p-6">
             <div class="space-y-5">
                 <div>
                     <h2 class="text-center text-lg font-bold text-[#5d2943]">Select services</h2>
@@ -466,8 +466,8 @@
                     <legend class="mb-2 text-sm font-semibold text-slate-700">Laundry service</legend>
                     <div class="grid gap-2 sm:grid-cols-2">
                         @foreach ($services->where('is_primary_service', true) as $service)
-                            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-sky-200 p-3 text-sm font-semibold text-slate-700 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
-                                <input type="radio" name="dialog_order_type" value="{{ $service->available_for }}" data-dialog-order-type data-service-id="{{ $service->service_id }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" @if ($service->available_for === 'Drop Off') data-service-fixed-price="175" data-service-fixed-limit="5" @endif class="text-sky-600 focus:ring-sky-500">
+                            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-pink-200 p-3 text-sm font-semibold text-slate-700 has-[:checked]:border-pink-500 has-[:checked]:bg-pink-50">
+                                <input type="radio" name="dialog_order_type" value="{{ $service->available_for }}" data-dialog-order-type data-service-id="{{ $service->service_id }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" @if ($service->available_for === 'Drop Off') data-service-fixed-price="175" data-service-fixed-limit="5" @endif class="text-pink-600 focus:ring-pink-500">
                                 <span>{{ $service->service_name }} <span class="font-normal text-slate-500">(@if ($service->available_for === 'Drop Off') ₱{{ number_format((float) $service->base_price, 2) }}/kilo, ₱175 up to 5 kg @else ₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }} @endif)</span></span>
                             </label>
                         @endforeach
@@ -478,8 +478,8 @@
                     <legend class="mb-2 text-sm font-semibold text-slate-700">Additional services</legend>
                     <div class="grid gap-2 sm:grid-cols-2">
                         @foreach ($services->where('is_primary_service', false) as $service)
-                            <label data-order-modal-addon="{{ $service->available_for }}" class="flex cursor-pointer items-center gap-2 rounded-lg border border-sky-200 p-3 text-sm text-slate-700 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
-                                <input type="checkbox" value="{{ $service->service_id }}" data-order-modal-addon-input data-service-name="{{ $service->service_name }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" class="rounded text-sky-600 focus:ring-sky-500">
+                            <label data-order-modal-addon="{{ $service->available_for }}" class="flex cursor-pointer items-center gap-2 rounded-lg border border-pink-200 p-3 text-sm text-slate-700 has-[:checked]:border-pink-500 has-[:checked]:bg-pink-50">
+                                <input type="checkbox" value="{{ $service->service_id }}" data-order-modal-addon-input data-service-name="{{ $service->service_name }}" data-service-price="{{ $service->base_price }}" data-service-unit="{{ $service->price_unit }}" class="rounded text-pink-600 focus:ring-pink-500">
                                 <span>{{ $service->service_name }} <span class="text-slate-500">(₱{{ number_format((float) $service->base_price, 2) }} {{ $service->price_unit }})</span></span>
                             </label>
                         @endforeach
@@ -489,7 +489,7 @@
                 <p data-order-modal-error class="hidden text-sm text-red-600" role="alert"></p>
                 <div class="flex justify-end gap-2">
                     <button type="button" data-order-modal-cancel class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                    <button type="button" data-order-modal-done class="rounded-lg bg-[#168cff] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0878df]">Done</button>
+                    <button type="button" data-order-modal-done class="rounded-lg bg-[#d92d7d] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#bd2169]">Done</button>
                 </div>
             </div>
         </dialog>
@@ -503,7 +503,7 @@
                     placeholder="Search by customer name or phone number..."
                     autocomplete="off"
                     data-customer-search
-                    class="w-full rounded-lg border border-sky-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300"
+                    class="w-full rounded-lg border border-pink-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300"
                 >
 
                 <div class="max-h-80 space-y-2 overflow-y-auto" data-customer-list>
@@ -515,7 +515,7 @@
                             data-name="{{ $customer->name }}"
                             data-phone="{{ $customer->contact_number }}"
                             data-email="{{ $customer->email }}"
-                            class="flex w-full items-start justify-between gap-3 rounded-lg border border-sky-100 bg-white p-3 text-left transition-colors hover:border-sky-300 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                            class="flex w-full items-start justify-between gap-3 rounded-lg border border-pink-100 bg-white p-3 text-left transition-colors hover:border-pink-300 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
                         >
                             <span class="min-w-0">
                                 <span class="block truncate text-sm font-semibold text-slate-800">{{ $customer->name }}</span>

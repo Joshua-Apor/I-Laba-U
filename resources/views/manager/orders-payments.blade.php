@@ -23,12 +23,12 @@
         ]));
         @endphp
 
-        <nav class="flex gap-2 border-b border-sky-100" aria-label="Order views">
-            <a href="{{ route('manager.orders-payments', ['view' => 'active']) }}" @class(['border-b-2 px-3 py-2 text-sm font-semibold', 'border-[#168cff] text-[#168cff]' => $view === 'active', 'border-transparent text-slate-500 hover:text-slate-800' => $view !== 'active'])>Active orders</a>
-            <a href="{{ route('manager.orders-payments', ['view' => 'history']) }}" @class(['border-b-2 px-3 py-2 text-sm font-semibold', 'border-[#168cff] text-[#168cff]' => $view === 'history', 'border-transparent text-slate-500 hover:text-slate-800' => $view !== 'history'])>Order history</a>
+        <nav class="flex gap-2 border-b border-pink-100" aria-label="Order views">
+            <a href="{{ route('manager.orders-payments', ['view' => 'active']) }}" @class(['border-b-2 px-3 py-2 text-sm font-semibold', 'border-[#d92d7d] text-[#d92d7d]' => $view === 'active', 'border-transparent text-slate-500 hover:text-slate-800' => $view !== 'active'])>Active orders</a>
+            <a href="{{ route('manager.orders-payments', ['view' => 'history']) }}" @class(['border-b-2 px-3 py-2 text-sm font-semibold', 'border-[#d92d7d] text-[#d92d7d]' => $view === 'history', 'border-transparent text-slate-500 hover:text-slate-800' => $view !== 'history'])>Order history</a>
         </nav>
 
-        <form method="GET" action="{{ route('manager.orders-payments') }}" class="card-entry-animation space-y-4 rounded-2xl border border-sky-200 bg-white p-3 shadow-sm sm:p-4" data-order-filter-form>
+        <form method="GET" action="{{ route('manager.orders-payments') }}" class="card-entry-animation space-y-4 rounded-2xl border border-pink-200 bg-white p-3 shadow-sm sm:p-4" data-order-filter-form>
             <input type="hidden" name="view" value="{{ $view }}">
             {{-- Search Bar & Filter Toggle Row --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -40,25 +40,25 @@
                         name="search"
                         value="{{ $search }}"
                         placeholder="Order ID, customer, phone, or payment reference"
-                        class="w-full rounded-lg border border-sky-200 bg-white px-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        class="w-full rounded-lg border border-pink-200 bg-white px-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-300">
                 </div>
             </div>
 
             {{-- Collapsible Advanced Filters --}}
             <details class="group">
-                <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-sky-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-sky-50 [&::-webkit-details-marker]:hidden">
-                    <i class="fa-solid fa-filter text-sky-600" aria-hidden="true"></i>
+                <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-pink-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-pink-50 [&::-webkit-details-marker]:hidden">
+                    <i class="fa-solid fa-filter text-pink-600" aria-hidden="true"></i>
                     <span>Advanced Filters</span>
                     @if($hasActiveFilters)
-                    <span class="flex size-2 rounded-full bg-sky-500"></span>
+                    <span class="flex size-2 rounded-full bg-pink-500"></span>
                     @endif
                     <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true"></i>
                 </summary>
 
-                <div class="mt-4 grid grid-cols-2 gap-3 border-t border-sky-100 pt-2 lg:grid-cols-4">
+                <div class="mt-4 grid grid-cols-2 gap-3 border-t border-pink-100 pt-2 lg:grid-cols-4">
                     <div>
                         <label for="order-date-preset" class="mb-1 block text-xs font-semibold text-slate-700">Date range</label>
-                        <select id="order-date-preset" name="date_preset" data-order-date-preset class="w-full rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <select id="order-date-preset" name="date_preset" data-order-date-preset class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="today" @selected($datePreset === 'today')>Today</option>
                             <option value="week" @selected($datePreset === 'week')>This week</option>
                             <option value="all" @selected($datePreset === 'all')>All time</option>
@@ -67,12 +67,12 @@
                     </div>
                     <div>
                         <label for="min-total" class="mb-1 block text-xs font-semibold text-slate-700">Minimum total</label>
-                        <input id="min-total" type="number" name="min_total" value="{{ $filters['min_total'] ?? '' }}" min="0" step="0.01" placeholder="0.00" class="w-full rounded-lg border border-sky-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input id="min-total" type="number" name="min_total" value="{{ $filters['min_total'] ?? '' }}" min="0" step="0.01" placeholder="0.00" class="w-full rounded-lg border border-pink-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
 
                     <div>
                         <label for="max-total" class="mb-1 block text-xs font-semibold text-slate-700">Maximum total</label>
-                        <input id="max-total" type="number" name="max_total" value="{{ $filters['max_total'] ?? '' }}" min="0" step="0.01" placeholder="No maximum" class="w-full rounded-lg border border-sky-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input id="max-total" type="number" name="max_total" value="{{ $filters['max_total'] ?? '' }}" min="0" step="0.01" placeholder="No maximum" class="w-full rounded-lg border border-pink-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                         @error('max_total')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                         @enderror
@@ -80,7 +80,7 @@
 
                     <div>
                         <label for="order-status" class="mb-1 block text-xs font-semibold text-slate-700">Order status</label>
-                        <select id="order-status" name="status" class="w-full rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <select id="order-status" name="status" class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="">All statuses</option>
                             @foreach ($view === 'history' ? \App\Models\Order::HISTORY_STATUSES : array_slice(\App\Models\Order::STATUSES, 0, 2) as $statusOption)
                             <option value="{{ $statusOption }}" @selected(($filters['status'] ?? '' )===$statusOption)>{{ $statusOption }}</option>
@@ -90,7 +90,7 @@
 
                     <div>
                         <label for="payment-status" class="mb-1 block text-xs font-semibold text-slate-700">Payment status</label>
-                        <select id="payment-status" name="payment_status" class="w-full rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <select id="payment-status" name="payment_status" class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="">All payment statuses</option>
                             @foreach (['Paid', 'Partial'] as $paymentStatusOption)
                             <option value="{{ $paymentStatusOption }}" @selected(($filters['payment_status'] ?? '' )===$paymentStatusOption)>{{ $paymentStatusOption }}</option>
@@ -100,7 +100,7 @@
 
                     <div>
                         <label for="payment-method" class="mb-1 block text-xs font-semibold text-slate-700">Payment method</label>
-                        <select id="payment-method" name="payment_method" class="w-full rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <select id="payment-method" name="payment_method" class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="">All methods</option>
                             @foreach (['Cash', 'GCash'] as $paymentMethodOption)
                             <option value="{{ $paymentMethodOption }}" @selected(($filters['payment_method'] ?? '' )===$paymentMethodOption)>{{ $paymentMethodOption }}</option>
@@ -110,12 +110,12 @@
 
                     <div>
                         <label for="date-from" class="mb-1 block text-xs font-semibold text-slate-700">Order date from</label>
-                        <input id="date-from" type="date" name="date_from" value="{{ $filters['date_from'] ?? '' }}" class="w-full rounded-lg border border-sky-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input id="date-from" type="date" name="date_from" value="{{ $filters['date_from'] ?? '' }}" class="w-full rounded-lg border border-pink-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
 
                     <div>
                         <label for="date-to" class="mb-1 block text-xs font-semibold text-slate-700">Order date to</label>
-                        <input id="date-to" type="date" name="date_to" value="{{ $filters['date_to'] ?? '' }}" class="w-full rounded-lg border border-sky-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <input id="date-to" type="date" name="date_to" value="{{ $filters['date_to'] ?? '' }}" class="w-full rounded-lg border border-pink-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300">
                         @error('date_to')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                         @enderror
@@ -131,9 +131,9 @@
             </div>
             @endif
 
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sky-100">
-                <button type="submit" class="rounded-lg bg-[#168cff] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0878df]">Apply filters</button>
-                <a href="{{ route('manager.orders-payments') }}" class="rounded-lg border border-sky-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50">Clear filters</a>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-pink-100">
+                <button type="submit" class="rounded-lg bg-[#d92d7d] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#bd2169]">Apply filters</button>
+                <a href="{{ route('manager.orders-payments') }}" class="rounded-lg border border-pink-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-pink-50">Clear filters</a>
             </div>
         </form>
 
@@ -166,19 +166,19 @@
                 @foreach ($timelineOrders as $order)
             <div class="relative">
                 <div
-                    class="card-entry-animation relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-sky-200 bg-white px-4 py-4 text-sm shadow-sm transition-colors hover:border-sky-300 hover:bg-sky-50/40 sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
+                    class="card-entry-animation relative grid min-h-20 grid-cols-2 items-center gap-x-4 gap-y-3 rounded-2xl border border-pink-200 bg-white px-4 py-4 text-sm shadow-sm transition-colors hover:border-pink-300 hover:bg-pink-50/40 sm:grid-cols-[1.1fr_1.4fr_1fr_1.2fr_1fr] sm:gap-4 sm:px-5">
                     {{-- Full row clickable area --}}
                     <button
                         type="button"
                         data-modal-trigger
                         data-modal-target="record-details-{{ $order->order_id }}"
                         aria-label="View details for order {{ $order->order_id }}"
-                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
+                        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500">
                     </button>
 
                     {{-- Order Number --}}
                     <span class="pointer-events-none relative z-0">
-                        <span class="inline-flex rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-sky-800">
+                        <span class="inline-flex rounded-md border border-pink-200 bg-pink-50 px-1.5 py-0.5 font-mono text-xs font-bold text-pink-800">
                             Order #{{ $order->order_id }}
                         </span>
 
@@ -231,7 +231,7 @@
                 @endforeach
             </section>
             @empty
-            <div class="rounded-2xl border border-sky-100 bg-white p-12 text-center text-sm text-slate-400">
+            <div class="rounded-2xl border border-pink-100 bg-white p-12 text-center text-sm text-slate-400">
                 No orders found.
             </div>
             @endforelse
@@ -239,7 +239,7 @@
 
         <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-xs font-medium text-slate-700">Showing {{ $orders->firstItem() ?? 0 }} to {{ $orders->lastItem() ?? 0 }} of {{ $orders->total() }} orders</p>
-            <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#168cff] [&_[aria-current=page]>span]:bg-[#168cff] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-sky-50 [&_a:hover]:text-[#168cff] sm:justify-end">
+            <div class="flex justify-center [&_[aria-current=page]>span]:rounded-lg [&_[aria-current=page]>span]:border-[#d92d7d] [&_[aria-current=page]>span]:bg-[#d92d7d] [&_[aria-current=page]>span]:text-white [&_a]:rounded-lg [&_a:hover]:bg-pink-50 [&_a:hover]:text-[#d92d7d] sm:justify-end">
                 {{ $orders->links() }}
             </div>
         </div>

@@ -14,7 +14,7 @@
 >
     {{-- Modal Header --}}
     <div class="relative border-b border-[#ead4dd] bg-[#f8eef2] px-5 py-5 sm:px-6">
-        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#e6007e] via-[#d946a6] to-[#2f7dcc]"></div>
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#e6007e] via-[#d946a6] to-[#d92d7d]"></div>
 
         <div class="flex min-h-10 items-center justify-center px-9">
             <h2
@@ -30,7 +30,7 @@
                 type="button"
                 data-modal-close
                 aria-label="Close {{ strtolower($title) }}"
-                class="absolute right-4 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl border border-[#ead4dd] bg-white text-[#7b4860] transition duration-200 hover:border-[#e6007e] hover:bg-[#e6007e] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7dcc] sm:right-5"
+                class="absolute right-4 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl border border-[#ead4dd] bg-white text-[#7b4860] transition duration-200 hover:border-[#e6007e] hover:bg-[#e6007e] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d92d7d] sm:right-5"
             >
                 <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
             </button>

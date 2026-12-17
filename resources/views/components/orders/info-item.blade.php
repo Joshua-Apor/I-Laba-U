@@ -3,8 +3,8 @@
     'icon',
 ])
 
-<div class="flex min-w-0 items-start gap-2 rounded-xl border border-sky-100 bg-sky-50/70 p-2 sm:gap-3 sm:p-3">
-    <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-xs text-[#168cff] shadow-sm sm:size-9 sm:text-base">
+<div class="flex min-w-0 items-start gap-2 rounded-xl border border-pink-100 bg-pink-50/70 p-2 sm:gap-3 sm:p-3">
+    <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-white text-xs text-[#d92d7d] shadow-sm sm:size-9 sm:text-base">
         <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
     </span>
     <div class="min-w-0 flex-1">
