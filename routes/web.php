@@ -34,6 +34,7 @@ Route::get('/customer/login', [CustomerAuthController::class, 'create'])->name('
 Route::post('/customer/login', [CustomerAuthController::class, 'store'])->middleware('throttle:5,1')->name('customer.login.store');
 Route::middleware('auth:customer')->group(function (): void {
     Route::get('/customer/portal', [CustomerAuthController::class, 'portal'])->name('customer.portal');
+    Route::get('/customer/orders', [CustomerAuthController::class, 'orders'])->name('customer.orders');
     Route::post('/customer/logout', [CustomerAuthController::class, 'destroy'])->name('customer.logout');
 });
 Route::get('/customer/signup', [CustomerSignupController::class, 'create'])->name('customer.signup');

@@ -45,6 +45,11 @@ class CustomerAuthController extends Controller
         return view('customer.portal', ['customer' => $request->user('customer')]);
     }
 
+    public function orders(Request $request): View
+    {
+        return view('customer.orders', ['customer' => $request->user('customer')]);
+    }
+
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('customer')->logout();
