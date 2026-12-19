@@ -1,6 +1,4 @@
 @php
-    // UI-only placeholder data. Replace with the customer's real orders from the backend later.
-    $orders = collect(require resource_path('views/customer/sample-orders.php'));
     $filters = ['All' => $orders->count()];
     foreach (['Processing', 'Ready for Pickup', 'Completed', 'Cancelled'] as $status) {
         $filters[$status] = $orders->where('status', $status)->count();
@@ -21,6 +19,10 @@
             </button>
         @endforeach
     </div>
+
+    @if ($orders->isEmpty())
+        <p class="mt-6 rounded-2xl border border-dashed border-[#e8cbd9] bg-white p-8 text-center text-sm text-[#805c70]">You have no orders yet. Drop off your laundry and it will show up here.</p>
+    @endif
 
     <ol class="mt-6 space-y-4" data-order-list>
         @foreach ($orders as $order)
@@ -57,7 +59,7 @@
                                 <thead class="text-left text-xs text-[#94677e]"><tr><th class="pb-2 font-semibold">Item</th><th class="pb-2 text-center font-semibold">Qty</th><th class="pb-2 text-right font-semibold">Amount</th></tr></thead>
                                 <tbody class="divide-y divide-[#f6e9ef]">
                                     @foreach ($order['items'] as $item)
-                                        <tr><td class="py-2 pr-2">{{ $item['name'] }}</td><td class="py-2 text-center">{{ $item['quantity'] }}</td><td class="py-2 text-right">₱{{ number_format($item['service_fee'] * $item['quantity'], 2) }}</td></tr>
+                                        <tr><td class="py-2 pr-2">{{ $item['name'] }}</td><td class="py-2 text-center">{{ $item['quantity'] }}</td><td class="py-2 text-right">₱{{ number_format($item['service_fee'], 2) }}</td></tr>
                                     @endforeach
                                 </tbody>
                             </table>

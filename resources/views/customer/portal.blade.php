@@ -1,6 +1,4 @@
 @php
-    // UI-only placeholder data. Replace with the customer's real orders from the backend later.
-    $orders = collect(require resource_path('views/customer/sample-orders.php'));
     $firstName = \Illuminate\Support\Str::of($customer->name)->trim()->before(' ');
     $active = $orders->whereIn('status', ['Processing', 'Ready for Pickup'])->values();
     $stats = [
@@ -66,6 +64,9 @@
             <h2 id="recent-orders" class="text-xl font-extrabold tracking-tight">Recent orders</h2>
             <a href="{{ route('customer.orders') }}" class="text-sm font-bold text-[#d92d7d] hover:text-[#bd2169]">See all <span aria-hidden="true">&rarr;</span></a>
         </div>
+        @if ($orders->isEmpty())
+            <p class="mt-4 rounded-2xl border border-dashed border-[#e8cbd9] bg-white p-8 text-center text-sm text-[#805c70]">You have no orders yet.</p>
+        @endif
         <ul class="mt-4 divide-y divide-[#f6e9ef] overflow-hidden rounded-2xl border border-[#f1e2e9] bg-white shadow-sm">
             @foreach ($orders->take(4) as $order)
                 <li>

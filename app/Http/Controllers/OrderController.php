@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Mail\OrderReadyForPickup;
 use App\Mail\PaymentReceipt;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Services\OrderStorageFeeService;
 use App\Services\TextBeeSmsService;
@@ -12,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -330,7 +332,8 @@ class OrderController extends Controller
                 $customerId = DB::table('customers')->insertGetId([
                     'name' => $validated['full_name'],
                     'contact_number' => $validated['phone_number'],
-                    'email' => $validated['email'] ?? null,
+                    'email' => filled($validated['email'] ?? null) ? mb_strtolower(trim($validated['email'])) : null,
+                    'password' => Hash::make(Customer::defaultPasswordFor($validated['full_name'])),
                 ]);
             }
 

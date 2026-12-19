@@ -3,6 +3,7 @@
 
 use App\Models\Customer;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 
@@ -188,8 +189,10 @@ it('allows customer records without an email address', function () {
         'name' => 'Juan Dela Cruz',
         'contact_number' => '09123456789',
         'email' => null,
-        'password' => null,
     ]);
+
+    $imported = Customer::query()->where('contact_number', '09123456789')->firstOrFail();
+    expect(Hash::check('JuanDelaCruz123', $imported->password))->toBeTrue();
 });
 
 it('rejects CSV files with incorrect column headers', function () {
