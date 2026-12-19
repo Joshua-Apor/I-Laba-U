@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\CustomerSignupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
@@ -35,6 +36,9 @@ Route::post('/customer/login', [CustomerAuthController::class, 'store'])->middle
 Route::middleware('auth:customer')->group(function (): void {
     Route::get('/customer/portal', [CustomerAuthController::class, 'portal'])->name('customer.portal');
     Route::get('/customer/orders', [CustomerAuthController::class, 'orders'])->name('customer.orders');
+    Route::get('/customer/profile', [CustomerProfileController::class, 'edit'])->name('customer.profile');
+    Route::patch('/customer/profile', [CustomerProfileController::class, 'update'])->name('customer.profile.update');
+    Route::put('/customer/profile/password', [CustomerProfileController::class, 'updatePassword'])->middleware('throttle:10,1')->name('customer.profile.password');
     Route::post('/customer/logout', [CustomerAuthController::class, 'destroy'])->name('customer.logout');
 });
 Route::get('/customer/signup', [CustomerSignupController::class, 'create'])->name('customer.signup');

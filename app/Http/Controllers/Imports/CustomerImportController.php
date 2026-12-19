@@ -146,7 +146,7 @@ class CustomerImportController extends Controller
                         'name' => $name,
                         'contact_number' => $contactNumber,
                         'email' => $email !== '' ? $email : null,
-                        'password' => null,
+                        'password' => Customer::defaultPasswordFor($name),
                     ]);
                 });
 

@@ -32,6 +32,15 @@ class Customer extends Authenticatable
         ];
     }
 
+    /**
+     * Default sign-in password for customers added by staff:
+     * the name with all whitespace removed, followed by "123" (e.g. "Maria Santos" => "MariaSantos123").
+     */
+    public static function defaultPasswordFor(string $name): string
+    {
+        return preg_replace('/\s+/u', '', $name).'123';
+    }
+
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'customer_id', 'customer_id');
