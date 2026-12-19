@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Hash;
 
 class Customer extends Authenticatable
 {
@@ -30,6 +31,21 @@ class Customer extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Default password given to customers created by staff: the name without
+     * spaces followed by 123 (e.g. "Maria Santos" => "MariaSantos123").
+     */
+    public static function defaultPasswordFor(string $name): string
+    {
+        return preg_replace('/\s+/u', '', $name).'123';
+    }
+
+    public function hasDefaultPassword(): bool
+    {
+        return $this->password !== null
+            && Hash::check(self::defaultPasswordFor((string) $this->name), $this->password);
     }
 
     public function orders(): HasMany

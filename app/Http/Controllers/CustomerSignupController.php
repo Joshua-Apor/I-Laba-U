@@ -34,7 +34,7 @@ class CustomerSignupController extends Controller
             ->whereRaw('LOWER(email) = ?', [$validated['email']])
             ->first();
 
-        if ($customer !== null && $customer->password !== null) {
+        if ($customer !== null && $customer->password !== null && ! $customer->hasDefaultPassword()) {
             return back()
                 ->withErrors(['email' => 'An account with this email already exists.'])
                 ->withInput($request->only('name', 'contact_number', 'email'));
