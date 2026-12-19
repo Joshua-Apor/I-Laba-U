@@ -11,7 +11,7 @@ uses(RefreshDatabase::class);
 
 it('builds the default password from the name without spaces plus 123', function () {
     expect(Customer::defaultPasswordFor('Maria Santos'))->toBe('MariaSantos123')
-        ->and(Customer::defaultPasswordFor('  Juan  de la Cruz '))->toBe('Juandelacruz123');
+        ->and(Customer::defaultPasswordFor('  Juan  de la Cruz '))->toBe('JuandelaCruz123');
 });
 
 it('gives customers created from a new order the default password and lets them sign in', function () {
