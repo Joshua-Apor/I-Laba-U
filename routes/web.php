@@ -46,6 +46,7 @@ Route::middleware('auth:customer')->group(function (): void {
     Route::get('/customer/orders/{order}', [CustomerAuthController::class, 'showOrder'])->whereNumber('order')->name('customer.orders.show');
     Route::get('/customer/profile', [CustomerProfileController::class, 'edit'])->name('customer.profile');
     Route::patch('/customer/profile', [CustomerProfileController::class, 'update'])->name('customer.profile.update');
+    Route::patch('/customer/profile/picture', [CustomerProfileController::class, 'updatePicture'])->name('customer.profile.picture.update');
     Route::put('/customer/profile/password', [CustomerProfileController::class, 'updatePassword'])->middleware('throttle:10,1')->name('customer.profile.password');
     Route::post('/customer/logout', [CustomerAuthController::class, 'destroy'])->name('customer.logout');
 });

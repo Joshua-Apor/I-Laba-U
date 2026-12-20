@@ -30,7 +30,7 @@ class OrderController extends Controller
 
         $customers = DB::table('customers')
             ->whereNull('deleted_at')
-            ->select(['customer_id', 'name', 'contact_number', 'email'])
+            ->select(['customer_id', 'name', 'contact_number', 'email', 'profile_picture_path'])
             ->orderBy('name')
             ->get();
 

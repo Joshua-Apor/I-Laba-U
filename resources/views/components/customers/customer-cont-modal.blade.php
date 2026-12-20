@@ -1,5 +1,6 @@
 @props([
 'customerId',
+'profilePicturePath' => null,
 'name' => '',
 'phone' => '',
 'email' => null,
@@ -21,7 +22,13 @@
     aria-label="View details for {{ $name }}"
     class="card-entry-animation group relative flex min-h-20 w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 text-left shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[#d92d7d]/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d92d7d] disabled:cursor-wait sm:min-h-24 sm:px-4">
     <span class="flex min-w-0 items-center gap-3">
-        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-pink-50 text-sm font-bold text-[#d92d7d] ring-1 ring-pink-100" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim($name), 0, 2)) }}</span>
+        <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-pink-50 text-sm font-bold text-[#d92d7d] ring-1 ring-pink-100" aria-hidden="true">
+            @if ($profilePicturePath)
+                <img src="{{ asset('storage/'.$profilePicturePath) }}" alt="" class="size-full object-cover">
+            @else
+                {{ mb_strtoupper(mb_substr(trim($name), 0, 2)) }}
+            @endif
+        </span>
         <span class="min-w-0">
             <span class="block truncate text-base font-bold leading-tight text-slate-900">{{ $name }}</span>
         </span>
@@ -45,8 +52,15 @@
     <dl class="grid grid-cols-2 gap-3">
         <div class="col-span-2 rounded-lg bg-slate-50 p-3">
             <dt class="text-xs font-medium text-slate-500">Customer name</dt>
-            <dd class="mt-1 text-base font-bold leading-tight text-slate-900">
-                {{ $name }}
+            <dd class="mt-1 flex items-center gap-3 text-base font-bold leading-tight text-slate-900">
+                <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-pink-50 text-sm font-bold text-[#d92d7d] ring-1 ring-pink-100">
+                    @if ($profilePicturePath)
+                        <img src="{{ asset('storage/'.$profilePicturePath) }}" alt="" class="size-full object-cover">
+                    @else
+                        {{ mb_strtoupper(mb_substr(trim($name), 0, 2)) }}
+                    @endif
+                </span>
+                <span>{{ $name }}</span>
             </dd>
         </div>
         <div class="col-span-2 rounded-lg bg-slate-50 p-3">

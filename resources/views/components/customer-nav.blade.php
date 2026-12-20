@@ -54,7 +54,13 @@
         {{-- DESKTOP PROFILE AND SIGN OUT --}}
         <div class="hidden border-t border-pink-200 pt-4 lg:block">
             <a href="{{ route('customer.profile') }}" class="mb-4 flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/70">
-                <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">{{ $initials }}</span>
+                <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">
+                    @if ($customer->profile_picture_path)
+                        <img src="{{ asset('storage/'.$customer->profile_picture_path) }}" alt="" class="size-full object-cover">
+                    @else
+                        {{ $initials }}
+                    @endif
+                </span>
                 <span class="min-w-0 flex-1">
                     <span class="block truncate text-sm font-bold text-[#5d2943]">{{ $customer->name }}</span>
                     <span class="mt-0.5 block text-xs text-[#9a6a80]">Customer Account</span>
@@ -113,7 +119,13 @@
 
                     <div class="mt-auto border-t border-pink-200 pt-4">
                         <a href="{{ route('customer.profile') }}" class="mb-4 flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/70">
-                            <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">{{ $initials }}</span>
+                            <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-[#d92d7d] text-sm font-bold text-white shadow-sm">
+                                @if ($customer->profile_picture_path)
+                                    <img src="{{ asset('storage/'.$customer->profile_picture_path) }}" alt="" class="size-full object-cover">
+                                @else
+                                    {{ $initials }}
+                                @endif
+                            </span>
                             <span class="min-w-0 flex-1">
                                 <span class="block truncate text-sm font-bold text-[#5d2943]">{{ $customer->name }}</span>
                                 <span class="mt-0.5 block text-xs text-[#9a6a80]">Customer Account</span>

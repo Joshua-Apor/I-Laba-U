@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('contact_number');
             $table->string('email')->nullable();
             $table->string('password')->nullable();
+            $table->string('profile_picture_path')->nullable();
             $table->softDeletes();
         });
     }

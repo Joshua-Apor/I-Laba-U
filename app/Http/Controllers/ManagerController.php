@@ -55,6 +55,7 @@ class ManagerController extends Controller
                 'customers.name as fullname',
                 'customers.contact_number as phoneNumber',
                 'customers.email as email',
+                'customers.profile_picture_path as profilePicturePath',
             ])
             ->selectRaw('COUNT(laundry_orders.order_id) as orders_count, SUM(laundry_orders.total_amount) as total_spent, MIN(laundry_orders.order_date) as first_order_date, MAX(laundry_orders.order_date) as latest_order_date')
             ->when($search !== '', function ($query) use ($search): void {
@@ -68,7 +69,7 @@ class ManagerController extends Controller
                     ->whereColumn('activity_orders.customer_id', 'customers.customer_id')
                     ->whereBetween('activity_orders.order_date', [$dateFrom, $dateTo]);
             }))
-            ->groupBy('customers.customer_id', 'customers.name', 'customers.contact_number', 'customers.email')
+            ->groupBy('customers.customer_id', 'customers.name', 'customers.contact_number', 'customers.email', 'customers.profile_picture_path')
             ->orderBy($sortColumn, $sortDirection)
             ->orderBy('customers.name')
             ->paginate(15)

@@ -523,9 +523,18 @@
                             data-email="{{ $customer->email }}"
                             class="flex w-full items-start justify-between gap-3 rounded-lg border border-pink-100 bg-white p-3 text-left transition-colors hover:border-pink-300 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
                         >
-                            <span class="min-w-0">
-                                <span class="block truncate text-sm font-semibold text-slate-800">{{ $customer->name }}</span>
-                                <span class="mt-1 block text-xs text-slate-500">{{ $customer->contact_number }}</span>
+                            <span class="flex min-w-0 items-center gap-3">
+                                <span class="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-pink-50 text-xs font-bold text-[#d92d7d]">
+                                    @if ($customer->profile_picture_path)
+                                        <img src="{{ asset('storage/'.$customer->profile_picture_path) }}" alt="" class="size-full object-cover">
+                                    @else
+                                        {{ mb_strtoupper(mb_substr(preg_replace('/\s+/u', '', $customer->name), 0, 2)) }}
+                                    @endif
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block truncate text-sm font-semibold text-slate-800">{{ $customer->name }}</span>
+                                    <span class="mt-1 block text-xs text-slate-500">{{ $customer->contact_number }}</span>
+                                </span>
                             </span>
                             <i class="fa-solid fa-chevron-right mt-1 text-xs text-slate-400" aria-hidden="true"></i>
                         </button>

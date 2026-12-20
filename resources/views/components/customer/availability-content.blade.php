@@ -1,4 +1,4 @@
-@props(['availability', 'date', 'dropOffTime', 'pickupTime', 'weight', 'lastDropOffTime', 'canCheckDate'])
+@props(['availability', 'date', 'dropOffTime', 'pickupTime', 'lastDropOffTime', 'canCheckDate'])
 
 @php
     $statusContent = match ($availability['status'] ?? null) {
@@ -37,7 +37,7 @@
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h2 id="availability-form-title" class="text-lg font-extrabold">Plan your visit</h2>
-                <p class="mt-1 text-sm text-[#805c70]">Each washer load takes about one hour. Drop-offs are limited to 10 kg.</p>
+                <p class="mt-1 text-sm text-[#805c70]">Each washer handles one load up to 10 kg in about one hour.</p>
             </div>
             <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#805c70]">
                 <span class="rounded-full bg-[#fff0f7] px-3 py-1.5">Open 7:00 AM–7:00 PM</span>
@@ -49,16 +49,11 @@
             <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-5 text-amber-800" role="status">Today’s last drop-off time was 6:00 PM. Choose a future date to check an estimate, or come back tomorrow for the live workload.</p>
         @endif
 
-        <form method="GET" action="{{ route('customer.availability') }}" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <form method="GET" action="{{ route('customer.availability') }}" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
                 <label for="availability-date" class="mb-1 block text-xs font-semibold text-slate-700">Visit date</label>
                 <input id="availability-date" type="date" name="date" min="{{ now()->toDateString() }}" required value="{{ $date }}" class="w-full rounded-xl border border-[#ead5df] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#d92d7d] focus:ring-4 focus:ring-[#d92d7d]/10">
                 @error('date')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
-            </div>
-            <div>
-                <label for="availability-weight" class="mb-1 block text-xs font-semibold text-slate-700">Drop-off weight (maximum 10 kg)</label>
-                <input id="availability-weight" type="number" name="weight" min="0.1" max="10" step="0.1" required value="{{ $weight }}" placeholder="For example, 6.5" class="w-full rounded-xl border border-[#ead5df] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#d92d7d] focus:ring-4 focus:ring-[#d92d7d]/10">
-                @error('weight')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
             </div>
             <div>
                 <label for="availability-dropoff" class="mb-1 block text-xs font-semibold text-slate-700">Planned drop-off</label>
@@ -70,7 +65,7 @@
                 <input id="availability-pickup" type="time" name="pickup_time" min="07:00" max="19:00" required value="{{ $pickupTime }}" class="w-full rounded-xl border border-[#ead5df] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#d92d7d] focus:ring-4 focus:ring-pink-100">
                 @error('pickup_time')<p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>@enderror
             </div>
-            <button type="submit" @disabled(! $canCheckDate) class="flex items-center justify-center gap-2 rounded-xl bg-[#d92d7d] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-60 lg:col-span-4">
+            <button type="submit" @disabled(! $canCheckDate) class="flex items-center justify-center gap-2 rounded-xl bg-[#d92d7d] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#bd2169] disabled:cursor-not-allowed disabled:opacity-60 lg:col-span-3">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 Check availability
             </button>
@@ -87,9 +82,9 @@
                 </div>
                 <p class="mt-2 text-sm leading-5">{{ $statusContent['message'] }}</p>
                 <p class="mt-1 text-xs">Visit date: {{ \Illuminate\Support\Carbon::parse($date)->format('M j, Y') }}</p>
-                <p class="mt-4 border-t border-current/10 pt-3 text-sm">Estimated ready time: <strong>{{ $availability['end']->format('g:i A') }}</strong></p>
+                <p class="mt-4 border-t border-current/10 pt-3 text-sm">Estimated ready time: <strong>{{ $availability['end']->format('M j, g:i A') }}</strong></p>
                 @if ($availability['start']->gt(\Illuminate\Support\Carbon::parse($date)->setTimeFromTimeString($dropOffTime)))
-                    <p class="mt-1 text-xs">Estimated washer start: {{ $availability['start']->format('g:i A') }}</p>
+                    <p class="mt-1 text-xs">Estimated washer start: {{ $availability['start']->format('M j, g:i A') }}</p>
                 @endif
                 <p class="mt-3 text-[11px] leading-4 opacity-80">Checked {{ now()->format('g:i A') }}. This estimate is not a booking and may change as walk-ins arrive.</p>
             </div>

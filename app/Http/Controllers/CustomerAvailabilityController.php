@@ -27,16 +27,12 @@ class CustomerAvailabilityController extends Controller
             : '07:00';
         $dropOffTime = $request->query('dropoff_time', $defaultDropOffTime);
         $pickupTime = $request->query('pickup_time', Carbon::parse($visitDate.' '.$defaultDropOffTime)->addHour()->format('H:i'));
-        $weight = $request->query('weight');
 
-        if ($request->hasAny(['date', 'dropoff_time', 'pickup_time', 'weight'])) {
+        if ($request->hasAny(['date', 'dropoff_time', 'pickup_time'])) {
             $validated = $request->validate([
                 'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
                 'dropoff_time' => ['required', 'date_format:H:i'],
                 'pickup_time' => ['required', 'date_format:H:i'],
-                'weight' => ['required', 'numeric', 'min:0.1', 'max:10'],
-            ], [
-                'weight.max' => 'Drop-off laundry is limited to 10 kg.',
             ]);
 
             $visitDate = $validated['date'];
@@ -66,7 +62,7 @@ class CustomerAvailabilityController extends Controller
                 ]);
             }
 
-            $estimate = $estimates->estimateDropOffAt($dropOffAt, (float) $validated['weight']);
+            $estimate = $estimates->estimateDropOffAt($dropOffAt);
             $canMeetPickupTime = $estimate['end']->lte($pickupAt);
 
             $availability = [
@@ -80,7 +76,6 @@ class CustomerAvailabilityController extends Controller
             ];
             $dropOffTime = $validated['dropoff_time'];
             $pickupTime = $validated['pickup_time'];
-            $weight = $validated['weight'];
         }
 
         return view('customer.availability', [
@@ -89,7 +84,6 @@ class CustomerAvailabilityController extends Controller
             'date' => $visitDate,
             'dropOffTime' => $dropOffTime,
             'pickupTime' => $pickupTime,
-            'weight' => $weight,
             'lastDropOffTime' => $lastDropOffAt->format('H:i'),
             'canCheckDate' => $visitDate !== $today || $now->format('H:i') <= $lastDropOffAt->format('H:i'),
         ]);

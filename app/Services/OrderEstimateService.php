@@ -47,7 +47,7 @@ class OrderEstimateService
      *
      * @return array{start: Carbon, end: Carbon, minutes: int, available_machines: int}
      */
-    public function estimateDropOffAt(Carbon $dropOffAt, float $weight): array
+    public function estimateDropOffAt(Carbon $dropOffAt): array
     {
         ['machines' => $machines] = $this->machineSchedule();
         $availableMachines = count(array_filter($machines, fn (Carbon $availableAt): bool => $availableAt->lessThanOrEqualTo($dropOffAt)));
@@ -55,19 +55,22 @@ class OrderEstimateService
 
         foreach ($machines as $availableAt) {
             $machineStart = $availableAt->gt($dropOffAt) ? $availableAt->copy() : $dropOffAt->copy();
+            $machineStart = $this->fitLoadIntoOperatingHours(
+                $machineStart,
+                now()->copy()->startOfDay()->setTime(19, 0),
+            );
 
             if ($start === null || $machineStart->lt($start)) {
                 $start = $machineStart;
             }
         }
 
-        $minutes = $this->minutesForWeight($weight) ?? self::MINUTES_PER_BATCH;
-        $end = $start->copy()->addMinutes($minutes);
+        $end = $start->copy()->addMinutes(self::MINUTES_PER_BATCH);
 
         return [
             'start' => $start,
             'end' => $end,
-            'minutes' => $minutes,
+            'minutes' => self::MINUTES_PER_BATCH,
             'available_machines' => $availableMachines,
         ];
     }

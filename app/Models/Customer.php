@@ -16,7 +16,7 @@ class Customer extends Authenticatable
 
     public $timestamps = false;
 
-    protected $fillable = ['name', 'contact_number', 'email', 'password'];
+    protected $fillable = ['name', 'contact_number', 'email', 'password', 'profile_picture_path'];
 
     protected $hidden = ['password'];
 

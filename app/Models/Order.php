@@ -95,6 +95,7 @@ class Order extends Model
                 'customers.name as fullname',
                 'customers.contact_number as phoneNumber',
                 'customers.email as customerEmail',
+                'customers.profile_picture_path as customerProfilePicturePath',
 
             ])
             ->selectSub(

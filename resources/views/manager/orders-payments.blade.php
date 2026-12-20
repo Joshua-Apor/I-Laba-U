@@ -191,7 +191,14 @@
                     {{-- Customer Name --}}
                     <span
                         class="pointer-events-none relative z-0 col-span-2 row-start-2 min-w-0 sm:row-auto sm:col-span-1">
-                        <span class="block truncate font-medium text-slate-900">
+                        <span class="flex min-w-0 items-center gap-2 font-medium text-slate-900">
+                            <span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-pink-50 text-[10px] font-bold text-[#d92d7d]">
+                                @if ($order->customerProfilePicturePath)
+                                    <img src="{{ asset('storage/'.$order->customerProfilePicturePath) }}" alt="" class="size-full object-cover">
+                                @else
+                                    {{ mb_strtoupper(mb_substr(preg_replace('/\s+/u', '', (string) $order->fullname), 0, 2)) }}
+                                @endif
+                            </span>
                             {{ $order->fullname }}
                         </span>
                     </span>

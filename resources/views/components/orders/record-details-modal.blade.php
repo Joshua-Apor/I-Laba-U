@@ -12,7 +12,19 @@
                 Customer information
             </h3>
             <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                <x-orders.info-item label="Customer name" icon="fa-user-tag">{{ $order->fullname }}</x-orders.info-item>
+                <div class="flex min-w-0 items-start gap-2 rounded-xl border border-pink-100 bg-pink-50/70 p-2 sm:gap-3 sm:p-3">
+                    <span class="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-xs font-bold text-[#d92d7d] shadow-sm">
+                        @if ($order->customerProfilePicturePath)
+                            <img src="{{ asset('storage/'.$order->customerProfilePicturePath) }}" alt="" class="size-full object-cover">
+                        @else
+                            {{ mb_strtoupper(mb_substr(preg_replace('/\s+/u', '', (string) $order->fullname), 0, 2)) }}
+                        @endif
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[11px] font-medium leading-tight text-slate-500 sm:text-xs">Customer name</p>
+                        <p class="mt-1 break-words text-xs font-semibold leading-tight text-slate-900 sm:text-sm">{{ $order->fullname ?: 'Customer unavailable' }}</p>
+                    </div>
+                </div>
                 <x-orders.info-item label="Phone number" icon="fa-phone">{{ $order->phoneNumber }}</x-orders.info-item>
                 <div class="col-span-2">
                     <x-orders.info-item label="Email" icon="fa-envelope">{{ $order->customerEmail }}</x-orders.info-item>

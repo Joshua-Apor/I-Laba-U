@@ -5,7 +5,6 @@
             :date="$date"
             :drop-off-time="$dropOffTime"
             :pickup-time="$pickupTime"
-            :weight="$weight"
             :last-drop-off-time="$lastDropOffTime"
             :can-check-date="$canCheckDate" />
     </x-customer.shell>
@@ -32,7 +31,6 @@
                     :date="$date"
                     :drop-off-time="$dropOffTime"
                     :pickup-time="$pickupTime"
-                    :weight="$weight"
                     :last-drop-off-time="$lastDropOffTime"
                     :can-check-date="$canCheckDate" />
             </main>
