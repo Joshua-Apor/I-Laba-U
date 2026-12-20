@@ -62,9 +62,9 @@ class CustomerSignupController extends Controller
             ]);
         }
 
-        return redirect()->route('customer.login')->with(
+        return redirect()->route('home')->with(
             'success',
-            'Your customer account was created. Sign in to continue.',
+            'Your customer account was created successfully.',
         );
     }
 }

@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\CustomerAuthController;
+use App\Http\Controllers\CustomerAvailabilityController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerPasswordResetController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\CustomerSignupController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Imports\CustomerImportController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OrderController;
@@ -17,7 +20,6 @@ use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
-use App\Http\Controllers\Imports\CustomerImportController;
 
 Route::get('/health', function () {
     DB::select('select 1');
@@ -33,11 +35,18 @@ Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
 Route::get('/customer/login', [CustomerAuthController::class, 'create'])->name('customer.login');
 Route::post('/customer/login', [CustomerAuthController::class, 'store'])->middleware('throttle:5,1')->name('customer.login.store');
+Route::get('/customer/availability', [CustomerAvailabilityController::class, 'index'])->middleware('throttle:60,1')->name('customer.availability');
+Route::post('/customer/forgot-password/code', [CustomerPasswordResetController::class, 'sendCode'])->middleware('throttle:5,1')->name('customer.password.reset.code.send');
+Route::post('/customer/forgot-password/verify', [CustomerPasswordResetController::class, 'verifyCode'])->middleware('throttle:10,1')->name('customer.password.reset.code.verify');
+Route::post('/customer/forgot-password/reset', [CustomerPasswordResetController::class, 'resetPassword'])->middleware('throttle:5,1')->name('customer.password.reset.update');
+Route::post('/customer/forgot-password/cancel', [CustomerPasswordResetController::class, 'cancel'])->name('customer.password.reset.cancel');
 Route::middleware('auth:customer')->group(function (): void {
     Route::get('/customer/portal', [CustomerAuthController::class, 'portal'])->name('customer.portal');
     Route::get('/customer/orders', [CustomerAuthController::class, 'orders'])->name('customer.orders');
+    Route::get('/customer/orders/{order}', [CustomerAuthController::class, 'showOrder'])->whereNumber('order')->name('customer.orders.show');
     Route::get('/customer/profile', [CustomerProfileController::class, 'edit'])->name('customer.profile');
     Route::patch('/customer/profile', [CustomerProfileController::class, 'update'])->name('customer.profile.update');
+    Route::patch('/customer/profile/picture', [CustomerProfileController::class, 'updatePicture'])->name('customer.profile.picture.update');
     Route::put('/customer/profile/password', [CustomerProfileController::class, 'updatePassword'])->middleware('throttle:10,1')->name('customer.profile.password');
     Route::post('/customer/logout', [CustomerAuthController::class, 'destroy'])->name('customer.logout');
 });
@@ -108,7 +117,7 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function (): vo
         Route::patch('/records/{order}/payment', [OrderController::class, 'recordPayment'])->name('records.payment.record');
         Route::get('/customers/import', [CustomerImportController::class, 'create'])->name('customers.import');
         Route::post('/customers/import', [CustomerImportController::class, 'store'])->name('customers.import.store');
-	Route::get('/customers/import/template', [CustomerImportController::class, 'template'])->name('customers.import.template');
+        Route::get('/customers/import/template', [CustomerImportController::class, 'template'])->name('customers.import.template');
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     });
 });

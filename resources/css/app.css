@@ -11,6 +11,22 @@
     body {
         font-family: 'Instrument Sans', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
     }
+
+    a[href],
+    button:not(:disabled),
+    input[type='button']:not(:disabled),
+    input[type='file']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    input[type='reset']:not(:disabled),
+    input[type='submit']:not(:disabled),
+    input[type='checkbox']:not(:disabled),
+    select:not(:disabled),
+    summary,
+    label[for],
+    [role='button']:not([aria-disabled='true']),
+    [role='link']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
 }
 
 .card-entry-animation {
@@ -74,6 +90,22 @@
 }
 
 .space-y-3[data-customer-list] > button.card-entry-animation:nth-of-type(8) {
+    animation-delay: 385ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(5) {
+    animation-delay: 220ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(6) {
+    animation-delay: 275ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(7) {
+    animation-delay: 330ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(n + 8) {
     animation-delay: 385ms;
 }
 

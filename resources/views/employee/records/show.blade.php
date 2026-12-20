@@ -17,7 +17,16 @@
                 <dl class="mt-4 space-y-3 text-sm">
                     <div>
                         <dt class="text-xs font-medium text-slate-500">Name</dt>
-                        <dd class="mt-1 font-semibold text-slate-800">{{ $order->fullname ?: 'Customer unavailable' }}</dd>
+                        <dd class="mt-1 flex items-center gap-2 font-semibold text-slate-800">
+                            <span class="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-pink-50 text-xs font-bold text-[#d92d7d]">
+                                @if ($order->customerProfilePicturePath)
+                                    <img src="{{ asset('storage/'.$order->customerProfilePicturePath) }}" alt="" class="size-full object-cover">
+                                @else
+                                    {{ mb_strtoupper(mb_substr(preg_replace('/\s+/u', '', (string) $order->fullname), 0, 2)) }}
+                                @endif
+                            </span>
+                            <span>{{ $order->fullname ?: 'Customer unavailable' }}</span>
+                        </dd>
                     </div>
                     <div>
                         <dt class="text-xs font-medium text-slate-500">Phone number</dt>

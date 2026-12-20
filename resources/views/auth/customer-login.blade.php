@@ -10,13 +10,13 @@
             </div>
         </header>
         <main class="relative z-10 mx-auto grid min-h-[calc(100vh-9rem)] max-w-7xl items-center gap-10 px-5 pb-12 pt-6 sm:px-8 md:grid-cols-[1fr_.9fr] md:gap-12 md:py-12 lg:gap-20 lg:px-12">
-            <section class="max-w-xl py-4 md:py-10">
+            <section class="card-entry-animation max-w-xl py-4 md:py-10">
                 <p class="inline-flex items-center gap-2 rounded-full border border-[#f0d7e3] bg-white/80 px-3.5 py-2 text-xs font-bold uppercase tracking-[.14em] text-[#a34772] shadow-sm"><span class="size-2 rounded-full bg-[#df3e8a]"></span> Customer portal</p>
                 <h1 class="mt-6 max-w-xl text-[2.65rem] font-extrabold leading-[1.03] tracking-[-.055em] text-[#54263f] sm:text-5xl lg:text-[4rem]">Your laundry,<br class="hidden sm:block"> all in one place.</h1>
                 <p class="mt-5 max-w-lg text-base leading-7 text-[#805c70] sm:text-lg sm:leading-8">Sign in to stay close to your laundry orders and keep track of what’s ready for pickup.</p>
                 <div class="mt-8 grid max-w-lg gap-3 sm:grid-cols-2">
-                    <div class="flex items-center gap-3 rounded-2xl border border-[#f1e2e9] bg-white/75 p-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0f7] text-[#d92d7d]"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span><span class="text-sm font-bold">Follow your orders</span></div>
-                    <div class="flex items-center gap-3 rounded-2xl border border-[#f1e2e9] bg-white/75 p-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0f7] text-[#d92d7d]"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><span class="text-sm font-bold">Pickup updates</span></div>
+                    <div class="card-entry-animation flex items-center gap-3 rounded-2xl border border-[#f1e2e9] bg-white/75 p-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0f7] text-[#d92d7d]"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span><span class="text-sm font-bold">Follow your orders</span></div>
+                    <div class="card-entry-animation flex items-center gap-3 rounded-2xl border border-[#f1e2e9] bg-white/75 p-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff0f7] text-[#d92d7d]"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><span class="text-sm font-bold">Pickup updates</span></div>
                 </div>
                 <p class="mt-8 text-xs font-medium text-[#9b7185]">Purok Narra, Tagum City <span class="mx-1.5">·</span> &copy; {{ now()->year }} I Laba U</p>
             </section>
@@ -31,6 +31,7 @@
                         <label class="block text-sm font-semibold" for="customer-password">Password
                             <span class="relative mt-1.5 block"><input id="customer-password" type="password" name="password" required autocomplete="current-password" data-password-input class="block w-full rounded-xl border border-[#ead5df] bg-white px-3.5 py-3 pr-11 text-sm font-normal outline-none transition focus:border-[#d92d7d] focus:ring-4 focus:ring-[#d92d7d]/10"><button type="button" data-password-toggle aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-sm text-[#94677e] transition hover:text-[#d32679]"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></span>
                         </label>
+                        <button type="button" data-modal-trigger data-modal-target="forgot-password-modal" class="block w-full text-right text-xs font-semibold text-[#c12b72] transition hover:text-[#98205a]">Forgot password?</button>
                         @error('identifier')<p class="text-xs font-medium text-rose-600" role="alert">{{ $message }}</p>@enderror
                         <button type="submit" data-loading-button data-loading-message="Signing in..." class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#d92d7d] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#d92d7d]/20 transition hover:-translate-y-0.5 hover:bg-[#bd2169] focus:outline-none focus:ring-4 focus:ring-[#d92d7d]/15 disabled:cursor-not-allowed disabled:opacity-80"><span data-loading-spinner class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span><span data-loading-text>Sign in</span></button>
                     </form>
@@ -39,4 +40,5 @@
             </section>
         </main>
     </div>
+    <x-auth.forgot-password-modal customer />
 </x-layout>

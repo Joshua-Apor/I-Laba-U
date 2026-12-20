@@ -1,9 +1,16 @@
+@props(['customer' => false])
+
 @php
-    $resetState = session('password_reset', []);
-    $stage = $resetState['stage'] ?? session('password_reset_stage', 'email');
+    $resetSessionKey = $customer ? 'customer_password_reset' : 'password_reset';
+    $stageSessionKey = $customer ? 'customer_password_reset_stage' : 'password_reset_stage';
+    $noticeSessionKey = $customer ? 'customer_password_reset_notice' : 'password_reset_notice';
+    $routePrefix = $customer ? 'customer.password.reset' : 'password.reset';
+    $resetState = session($resetSessionKey, []);
+    $stage = $resetState['stage'] ?? session($stageSessionKey, 'email');
     $email = $resetState['email'] ?? old('email', '');
-    $autoOpen = session()->has('password_reset')
-        || session()->has('password_reset_stage')
+    $autoOpen = session()->has($resetSessionKey)
+        || session()->has($stageSessionKey)
+        || session()->has($noticeSessionKey)
         || $errors->hasAny(['email', 'code', 'password']);
     $title = match ($stage) {
         'code' => 'Enter verification code',
@@ -13,9 +20,9 @@
 @endphp
 
 <x-modal id="forgot-password-modal" :title="$title" :data-modal-open-on-load="$autoOpen">
-    @if (session('password_reset_notice'))
+    @if (session($noticeSessionKey))
         <p class="mb-4 rounded-lg bg-pink-50 p-3 text-sm leading-5 text-pink-800" role="status">
-            {{ session('password_reset_notice') }}
+            {{ session($noticeSessionKey) }}
         </p>
     @endif
 
@@ -30,7 +37,7 @@
             <p class="mt-3 text-sm text-red-600" role="alert">{{ $message }}</p>
         @enderror
 
-        <form method="POST" action="{{ route('password.reset.code.verify') }}" class="mt-5 space-y-4">
+        <form method="POST" action="{{ route($routePrefix.'.code.verify') }}" class="mt-5 space-y-4">
             @csrf
             <p class="text-xs font-semibold text-slate-700">Six-digit code</p>
             <x-auth.pin-code-input id="password-reset-code" name="code" :length="6" />
@@ -41,7 +48,7 @@
         </form>
 
         <div class="mt-3 flex justify-between gap-3">
-            <form method="POST" action="{{ route('password.reset.code.send') }}">
+            <form method="POST" action="{{ route($routePrefix.'.code.send') }}">
                 @csrf
                 <input type="hidden" name="email" value="{{ $email }}">
                 <button type="submit" data-loading-button data-loading-message="Sending code..." class="text-xs font-semibold text-[#d92d7d] hover:text-[#bd2169]">
@@ -49,7 +56,7 @@
                     <span data-loading-text>Resend code</span>
                 </button>
             </form>
-            <form method="POST" action="{{ route('password.reset.cancel') }}">
+            <form method="POST" action="{{ route($routePrefix.'.cancel') }}">
                 @csrf
                 <button type="submit" data-loading-button data-loading-message="Returning..." class="text-xs font-semibold text-slate-500 hover:text-slate-700">
                     <span data-loading-text>Use another email</span>
@@ -59,7 +66,7 @@
     @elseif ($stage === 'password')
         <p class="text-sm leading-6 text-slate-600">Your code is verified. Enter and confirm a new password with at least 8 characters.</p>
 
-        <form method="POST" action="{{ route('password.reset.update') }}" class="mt-5 space-y-4">
+        <form method="POST" action="{{ route($routePrefix.'.update') }}" class="mt-5 space-y-4">
             @csrf
             <div>
                 <label for="new-reset-password" class="mb-1 block text-xs font-semibold text-slate-700">New password</label>
@@ -86,7 +93,7 @@
     @else
         <p class="text-sm leading-6 text-slate-600">Enter the email address connected to your account. If it matches an account, we will send a six-digit reset code.</p>
 
-        <form method="POST" action="{{ route('password.reset.code.send') }}" class="mt-5 space-y-4">
+        <form method="POST" action="{{ route($routePrefix.'.code.send') }}" class="mt-5 space-y-4">
             @csrf
             <div>
                 <label for="forgot-password-email" class="mb-1 block text-xs font-semibold text-slate-700">Email</label>

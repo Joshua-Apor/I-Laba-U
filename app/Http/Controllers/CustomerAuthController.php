@@ -69,6 +69,20 @@ class CustomerAuthController extends Controller
         ]);
     }
 
+    public function showOrder(Request $request, int $order): View
+    {
+        $customer = $request->user('customer');
+        $orderDetails = $this->ordersFor((int) $customer->customer_id)
+            ->firstWhere('order_id', $order);
+
+        abort_if($orderDetails === null, 404);
+
+        return view('customer.order-details', [
+            'customer' => $customer,
+            'order' => $orderDetails,
+        ]);
+    }
+
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('customer')->logout();
@@ -128,6 +142,7 @@ class CustomerAuthController extends Controller
                 'order_date' => $order->order_date,
                 'order_time' => $order->order_time ?? '00:00:00',
                 'order_type' => $order->order_type,
+                'self_service_loads' => $order->self_service_loads !== null ? (int) $order->self_service_loads : null,
                 'laundry_weight' => $order->weight !== null ? (float) $order->weight : null,
                 'status' => $order->status,
                 'pickup_date' => $order->pickup_date,

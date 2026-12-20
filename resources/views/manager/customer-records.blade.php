@@ -44,6 +44,7 @@
             <div class="grid gap-3" data-customer-list>
                 @forelse ($customers as $customer)
                     <x-customers.customer-cont-modal
+                        :profile-picture-path="$customer->profilePicturePath"
                         :customer-id="$customer->customer_id"
                         :name="$customer->fullname"
                         :phone="$customer->phoneNumber"

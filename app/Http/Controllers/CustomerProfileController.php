@@ -6,6 +6,7 @@ use App\Models\Customer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -56,6 +57,38 @@ class CustomerProfileController extends Controller
         ])->save();
 
         return redirect()->route('customer.profile')->with('success', 'Profile updated successfully.');
+    }
+
+    public function updatePicture(Request $request): RedirectResponse
+    {
+        $customer = $request->user('customer');
+
+        $request->validate([
+            'profile_picture' => ['nullable', 'required_without:remove_profile_picture', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_profile_picture' => ['sometimes', 'boolean'],
+        ], [
+            'profile_picture.image' => 'Please choose a valid image file.',
+            'profile_picture.mimes' => 'The profile picture must be a JPG, PNG, or WebP image.',
+            'profile_picture.extensions' => 'The profile picture file extension must be JPG, PNG, or WebP.',
+            'profile_picture.max' => 'The profile picture must not be larger than 2 MB.',
+        ]);
+
+        $previousProfilePicturePath = $customer->profile_picture_path;
+        $removeProfilePicture = $request->boolean('remove_profile_picture');
+
+        $customer->profile_picture_path = $removeProfilePicture
+            ? null
+            : $request->file('profile_picture')->storePublicly('profile-pictures', 'public');
+        $customer->save();
+
+        if ($previousProfilePicturePath && ($removeProfilePicture || $request->hasFile('profile_picture'))) {
+            Storage::disk('public')->delete($previousProfilePicturePath);
+        }
+
+        return redirect()->route('customer.profile')->with(
+            'success',
+            $removeProfilePicture ? 'Profile picture removed.' : 'Profile updated successfully.',
+        );
     }
 
     public function updatePassword(Request $request): RedirectResponse

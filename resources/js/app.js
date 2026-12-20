@@ -1050,7 +1050,9 @@ if (modalOrderForm) {
 
         const quantityLabel = document.createElement('label');
         quantityLabel.className = 'flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600';
-        quantityLabel.textContent = `Quantity (${unit.replace(/^\//, '')})`;
+        quantityLabel.textContent = quantityName === 'weight'
+            ? `Quantity (${unit.replace(/^\//, '')}, max 10)`
+            : `Quantity (${unit.replace(/^\//, '')})`;
 
         const quantityInput = document.createElement('input');
         quantityInput.type = 'text';
@@ -1118,6 +1120,7 @@ if (modalOrderForm) {
             quantityName: typeInput.value === 'Drop Off' ? 'weight' : 'self_service_loads',
             step: typeInput.value === 'Drop Off' ? '0.1' : '1',
             minimum: typeInput.value === 'Drop Off' ? '0.1' : '1',
+            maximum: typeInput.value === 'Drop Off' ? 10 : 100,
             fixedPrice: selectedType.dataset.serviceFixedPrice ? Number(selectedType.dataset.serviceFixedPrice) : null,
             fixedLimit: selectedType.dataset.serviceFixedLimit ? Number(selectedType.dataset.serviceFixedLimit) : null,
         });

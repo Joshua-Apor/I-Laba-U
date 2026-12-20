@@ -38,7 +38,7 @@ class StoreOrderRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255'],
             'customer_id' => ['nullable', 'integer', 'exists:customers,customer_id'],
             'order_type' => ['required', 'string', Rule::in(['Drop Off', 'Self Service'])],
-            'weight' => ['nullable', 'required_if:order_type,Drop Off', 'numeric', 'min:0.1', 'max:999'],
+            'weight' => ['nullable', 'required_if:order_type,Drop Off', 'numeric', 'min:0.1', 'max:10'],
             'self_service_loads' => ['nullable', 'required_if:order_type,Self Service', 'integer', 'min:1', 'max:100'],
             'services' => ['required', 'array', 'min:1'],
             'services.*' => [
@@ -125,6 +125,7 @@ class StoreOrderRequest extends FormRequest
     {
         return [
             'phone_number.regex' => 'Phone number must use the format 09XX-XXX-XXXX.',
+            'weight.max' => 'Drop-off orders are limited to 10 kg.',
         ];
     }
 }
