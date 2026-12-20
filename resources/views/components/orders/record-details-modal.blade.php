@@ -28,6 +28,9 @@
             <div class="grid grid-cols-2 gap-2 border-t border-pink-100 p-3 sm:gap-3 sm:p-4">
                 <x-orders.info-item label="Status" icon="fa-circle-check">{{ $order->status }}</x-orders.info-item>
                 <x-orders.info-item :label="$order->order_type === 'Self Service' ? 'Self service loads' : 'Drop off weight'" icon="fa-weight-scale">{{ $order->order_type === 'Self Service' ? $order->self_service_loads.' loads' : number_format((float) $order->weight, 2).' kg' }}</x-orders.info-item>
+                @if ($order->status === 'Processing' && ($order->estimatedEnd ?? null))
+                    <x-orders.info-item label="Estimated ready" icon="fa-hourglass-half">{{ $order->estimatedEnd->format('M j, g:i A') }} ({{ \App\Services\OrderEstimateService::formatMinutes((int) $order->estimated_minutes) }} wash)</x-orders.info-item>
+                @endif
                 <x-orders.info-item label="Order date" icon="fa-calendar-days">{{ $order->order_date }}</x-orders.info-item>
                 <x-orders.info-item label="Order time" icon="fa-clock">{{ $order->order_time ? \Illuminate\Support\Carbon::parse($order->order_time)->format('g:i A') : 'Time unavailable' }}</x-orders.info-item>
                 <x-orders.info-item label="Pickup date" icon="fa-calendar-check">{{ $order->pickup_date }}</x-orders.info-item>

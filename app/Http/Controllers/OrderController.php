@@ -7,6 +7,7 @@ use App\Mail\OrderReadyForPickup;
 use App\Mail\PaymentReceipt;
 use App\Models\Customer;
 use App\Models\Order;
+use App\Services\OrderEstimateService;
 use App\Services\OrderStorageFeeService;
 use App\Services\TextBeeSmsService;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,7 @@ use Throwable;
 
 class OrderController extends Controller
 {
-    public function create(): View
+    public function create(OrderEstimateService $estimates): View
     {
         abort_unless(auth()->user()?->role === 'employee', 403);
 
@@ -38,10 +39,16 @@ class OrderController extends Controller
             ->orderBy('item_name')
             ->get(['item_id as service_id', 'item_name as service_name', 'item_type', 'is_primary_service', 'base_price', 'price_unit', 'available_for']);
 
-        return view('employee.records.create', ['customers' => $customers, 'services' => $services]);
+        return view('employee.records.create', [
+            'customers' => $customers,
+            'services' => $services,
+            'queueEndsAt' => $estimates->queueEndsAt(),
+            'minutesPerBatch' => OrderEstimateService::MINUTES_PER_BATCH,
+            'kilosPerBatch' => OrderEstimateService::KILOS_PER_BATCH,
+        ]);
     }
 
-    public function statusQueue(Request $request): View
+    public function statusQueue(Request $request, OrderEstimateService $estimates): View
     {
         abort_unless($request->user()?->role === 'employee', 403);
 
@@ -62,6 +69,8 @@ class OrderController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $estimates->attach($orders->getCollection());
+
         return view('employee.orders.status', [
             'orders' => $orders,
             'search' => $search,
@@ -69,7 +78,7 @@ class OrderController extends Controller
         ]);
     }
 
-    public function index(Request $request): View
+    public function index(Request $request, OrderEstimateService $estimates): View
     {
         $filterInput = $request->query();
 
@@ -172,6 +181,8 @@ class OrderController extends Controller
             ->get(['payment_id', 'order_id', 'payment_date', 'amount', 'payment_method', 'payment_status', 'reference_number'])
             ->groupBy('order_id');
 
+        $estimates->attach($orders->getCollection());
+
         $orders->getCollection()->each(function (Order $order) use ($paymentsByOrder): void {
             $order->setAttribute('recordPayments', $paymentsByOrder->get($order->order_id, collect())->values());
         });
@@ -260,7 +271,7 @@ class OrderController extends Controller
         return view('employee.records.show', ['order' => $order]);
     }
 
-    public function store(StoreOrderRequest $request): RedirectResponse
+    public function store(StoreOrderRequest $request, OrderEstimateService $estimates): RedirectResponse
     {
         $validated = $request->validated();
 
@@ -304,7 +315,7 @@ class OrderController extends Controller
         $paymentRecordedAt = now();
         $employeeName = $request->user()->name;
 
-        $receipt = DB::transaction(function () use ($validated, $weight, $selfServiceLoads, $serviceUnits, $serviceFees, $total, $amountPaid, $orderCreatedAt, $paymentRecordedAt, $employeeName, $selectedServices, $specialRequest, $specialRequestPrice): array {
+        $receipt = DB::transaction(function () use ($estimates, $validated, $weight, $selfServiceLoads, $serviceUnits, $serviceFees, $total, $amountPaid, $orderCreatedAt, $paymentRecordedAt, $employeeName, $selectedServices, $specialRequest, $specialRequestPrice): array {
             if (isset($validated['customer_id'])) {
                 $customer = DB::table('customers')
                     ->where('customer_id', $validated['customer_id'])
@@ -344,6 +355,7 @@ class OrderController extends Controller
                 'order_date' => $orderCreatedAt->toDateString(),
                 'order_time' => $orderCreatedAt->format('H:i:s'),
                 'laundry_weight' => $weight,
+                'estimated_minutes' => $validated['order_type'] === 'Drop Off' ? $estimates->minutesForWeight($weight) : null,
                 'order_type' => $validated['order_type'],
                 'self_service_loads' => $selfServiceLoads,
                 'total_amount' => $total,

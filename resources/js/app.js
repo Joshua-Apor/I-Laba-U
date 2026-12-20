@@ -978,7 +978,46 @@ if (modalOrderForm) {
 
         totalDisplay.textContent = formatMoney(orderTotal);
         amountPaidInput.max = orderTotal.toFixed(2);
+        updateOrderEstimate();
     };
+
+    const estimateBox = modalOrderForm.querySelector('[data-order-estimate]');
+
+    const formatDuration = (minutes) => {
+        const hours = Math.floor(minutes / 60);
+        const rest = minutes % 60;
+
+        return [hours ? `${hours} hr` : '', rest || !hours ? `${rest} min` : ''].filter(Boolean).join(' ');
+    };
+
+    function updateOrderEstimate() {
+        if (!estimateBox) {
+            return;
+        }
+
+        const weight = Number(serviceList.querySelector('input[name="weight"]')?.value || 0);
+
+        if (typeInput.value !== 'Drop Off' || !(weight > 0)) {
+            estimateBox.classList.add('hidden');
+
+            return;
+        }
+
+        const minutes = Math.ceil(weight / Number(estimateBox.dataset.kilosPerBatch)) * Number(estimateBox.dataset.minutesPerBatch);
+        const now = new Date();
+        const queueEnd = estimateBox.dataset.queueEnd ? new Date(estimateBox.dataset.queueEnd) : null;
+        const waiting = queueEnd && queueEnd > now;
+        const start = waiting ? queueEnd : now;
+        const ready = new Date(start.getTime() + minutes * 60000);
+        const time = (date) => date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+
+        estimateBox.querySelector('[data-order-estimate-duration]').textContent = formatDuration(minutes);
+        estimateBox.querySelector('[data-order-estimate-ready]').textContent = time(ready);
+        estimateBox.querySelector('[data-order-estimate-note]').textContent = waiting
+            ? `Starts after the current queue finishes at ${time(start)}.`
+            : 'No orders ahead. Starts as soon as the order is saved.';
+        estimateBox.classList.remove('hidden');
+    }
 
     const createSelectedServiceRow = ({ id, name, price, unit, quantity, quantityName, step = '1', minimum = '1', maximum = 999, fixedPrice = null, fixedLimit = null }) => {
         const row = document.createElement('div');
@@ -1644,3 +1683,31 @@ if (profilePictureInput) {
 initializePage();
 document.addEventListener('htmx:afterSwap', initializePage);
 
+
+const estimateLabels = document.querySelectorAll('[data-estimate-end]');
+
+if (estimateLabels.length) {
+    const refreshEstimates = () => {
+        const now = Date.now();
+
+        estimateLabels.forEach((label) => {
+            const target = label.querySelector('[data-estimate-countdown]');
+            const end = new Date(label.dataset.estimateEnd).getTime();
+            const start = new Date(label.dataset.estimateStart).getTime();
+            const minutesLeft = Math.ceil((end - now) / 60000);
+            const format = (minutes) => {
+                const hours = Math.floor(minutes / 60);
+                const rest = minutes % 60;
+
+                return [hours ? `${hours} hr` : '', rest || !hours ? `${rest} min` : ''].filter(Boolean).join(' ');
+            };
+
+            target.textContent = now < start
+                ? `Queued · starts in ${format(Math.ceil((start - now) / 60000))}`
+                : minutesLeft > 0 ? `${format(minutesLeft)} left` : 'Should be done, check the machine';
+        });
+    };
+
+    refreshEstimates();
+    window.setInterval(refreshEstimates, 30000);
+}
