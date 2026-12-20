@@ -270,6 +270,12 @@
 
                         <p class="text-2xl font-bold text-slate-900" data-order-total>₱0.00</p>
 
+                        <div class="mt-4 hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900" data-order-estimate data-queue-end="{{ $queueEndsAt?->toIso8601String() }}" data-minutes-per-batch="{{ $minutesPerBatch }}" data-kilos-per-batch="{{ $kilosPerBatch }}">
+                            <p class="font-semibold"><i class="fa-regular fa-clock" aria-hidden="true"></i> Estimated time: <span data-order-estimate-duration></span></p>
+                            <p class="mt-1">Ready around <span class="font-semibold" data-order-estimate-ready></span></p>
+                            <p class="mt-1 text-amber-800/80" data-order-estimate-note></p>
+                        </div>
+
                         <label hidden class="block space-y-1 text-xs font-semibold text-slate-700">
                             Weight (kg)
                             <span class="text-rose-500">*</span>

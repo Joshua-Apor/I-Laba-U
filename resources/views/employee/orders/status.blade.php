@@ -66,6 +66,7 @@
                             @else
                                 {{ $order->weight }} kg
                             @endif
+                            <x-orders.estimate :order="$order" />
                         </span>
 
                         <span class="pointer-events-none relative z-0 text-right font-semibold text-slate-900 sm:text-left">&#8369;{{ number_format((float) $order->total_amount, 2) }}</span>
