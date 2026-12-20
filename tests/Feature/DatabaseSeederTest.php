@@ -1,8 +1,10 @@
 
 <?php
 
+use App\Models\Customer;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 
 uses(RefreshDatabase::class);
 
@@ -22,9 +24,12 @@ it('seeds services, demo manager, employee, customers and orders in development'
         'role' => 'employee',
     ]);
 
-    $this->assertDatabaseCount('customers', 5);
-    $this->assertDatabaseCount('laundry_orders', 10);
+    $this->assertDatabaseCount('customers', 17);
+    $this->assertDatabaseCount('laundry_orders', 30);
     $this->assertDatabaseCount('product_and_service', 6);
+
+    $customer = Customer::query()->where('email', 'customer01@example.com')->firstOrFail();
+    expect(Hash::check('12345678', $customer->password))->toBeTrue();
 });
 
 it('skips demo data in production even when explicitly enabled', function () {
