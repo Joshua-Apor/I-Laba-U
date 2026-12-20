@@ -22,7 +22,7 @@
 
             <a href="{{ route('customer.portal') }}"
                 class="flex min-w-0 shrink-0 items-center gap-3 rounded-2xl px-2 py-3 transition hover:bg-white/60">
-                <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
+                <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
                 <span class="min-w-0 leading-tight">
                     <span class="block text-base font-extrabold tracking-tight">I Laba U</span>
                     <span class="mt-1 block text-xs font-medium text-[#7b4860]">Customer Portal</span>
@@ -77,7 +77,7 @@
                 </span>
                 <span class="ml-auto flex items-center gap-2">
                     <span class="text-sm font-extrabold">I Laba U</span>
-                    <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" class="size-10 rounded-xl object-cover shadow-sm">
+                    <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" width="40" height="40" class="size-10 rounded-xl object-cover shadow-sm">
                 </span>
             </summary>
 
@@ -87,7 +87,7 @@
                 <nav class="absolute inset-y-0 left-0 z-10 flex w-72 max-w-[85vw] -translate-x-full flex-col gap-2 overflow-y-auto border-r border-pink-200 bg-pink-100 p-4 pt-6 text-[15px] text-[#5d2943] shadow-2xl transition-transform duration-200 group-open:translate-x-0" aria-label="Customer navigation">
                     <div class="mb-4 flex items-center gap-3 border-b border-pink-200 pb-5">
                         <a href="{{ route('customer.portal') }}" class="flex min-w-0 items-center gap-3">
-                            <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
+                            <img src="{{ asset('images/logo.png') }}" alt="Laba U logo" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
                             <span class="min-w-0">
                                 <span class="block text-base font-extrabold">I Laba U</span>
                                 <span class="mt-1 block text-xs text-[#7b4860]">Customer Portal</span>

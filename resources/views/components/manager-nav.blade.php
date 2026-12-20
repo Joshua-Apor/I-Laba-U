@@ -16,6 +16,8 @@
 
                 <img src="{{ asset('images/logo.png') }}"
                     alt="Laba U logo"
+                    width="48"
+                    height="48"
                     class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
 
                 <span class="min-w-0 leading-tight">
@@ -190,6 +192,8 @@
                     <span class="text-sm font-extrabold">I Laba U</span>
                     <img src="{{ asset('images/logo.png') }}"
                         alt="Laba U logo"
+                        width="40"
+                        height="40"
                         class="size-10 rounded-xl object-cover shadow-sm">
                 </span>
             </summary>
@@ -219,6 +223,8 @@
 
                             <img src="{{ asset('images/logo.png') }}"
                                 alt="Laba U logo"
+                                width="48"
+                                height="48"
                                 class="size-12 shrink-0 rounded-xl object-cover shadow-sm">
 
                             <span class="min-w-0">

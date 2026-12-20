@@ -86,6 +86,13 @@ return [
 
     'seed_demo_data' => (bool) env('SEED_DEMO_DATA', env('APP_ENV', 'production') !== 'production'),
 
+    'initial_manager' => [
+        'name' => env('INITIAL_MANAGER_NAME'),
+        'username' => env('INITIAL_MANAGER_USERNAME'),
+        'email' => env('INITIAL_MANAGER_EMAIL'),
+        'password' => env('INITIAL_MANAGER_PASSWORD'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Encryption Key
