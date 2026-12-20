@@ -3,7 +3,7 @@
         <div class="pointer-events-none absolute -left-40 top-1/3 size-[26rem] rounded-full bg-[#f5cfe2]/60 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-32 -top-32 size-[30rem] rounded-full bg-[#f5cfe2]/40 blur-3xl" aria-hidden="true"></div>
         <header class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
-            <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="I Laba U home"><img src="{{ asset('images/logo.png') }}" alt="" class="size-12 rounded-xl object-cover shadow-sm ring-1 ring-[#54263f]/10 sm:size-14"><span><span class="block text-lg font-extrabold tracking-tight sm:text-xl">I Laba U</span><span class="mt-0.5 block text-xs font-medium text-[#94677e] sm:text-sm">Laundry made easy</span></span></a>
+            <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="I Laba U home"><img src="{{ asset('images/logo.png') }}" alt="" width="48" height="48" class="size-12 rounded-xl object-cover shadow-sm ring-1 ring-[#54263f]/10 sm:size-14"><span><span class="block text-lg font-extrabold tracking-tight sm:text-xl">I Laba U</span><span class="mt-0.5 block text-xs font-medium text-[#94677e] sm:text-sm">Laundry made easy</span></span></a>
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <a href="{{ route('login') }}" class="rounded-full bg-[#d92d7d] px-2.5 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#bd2169] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d92d7d] sm:px-4 sm:py-2.5 sm:text-xs">Staff sign in</a>
                 <a href="{{ route('home') }}" class="rounded-full border border-[#e8cbd9] bg-white/80 px-2.5 py-2 text-[10px] font-bold text-[#642d4b] shadow-sm transition hover:border-[#d32679] hover:text-[#d32679] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d32679] sm:px-4 sm:py-2.5 sm:text-xs">Back to home <span aria-hidden="true">&rarr;</span></a>
@@ -23,7 +23,7 @@
             <section class="card-entry-animation mx-auto w-full max-w-[460px]">
                 <div class="rounded-[2rem] border border-[#f1e2e9] bg-white/95 p-6 shadow-[0_28px_80px_-30px_rgba(93,38,66,.28)] backdrop-blur sm:p-8 lg:p-9">
                     <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[.16em] text-[#c14c7f]">Customer access</p><h2 class="mt-2 text-2xl font-extrabold tracking-[-.03em] sm:text-3xl">Welcome back</h2><p class="mt-1 text-sm text-[#94677e]">Sign in to view your laundry updates.</p></div>
-                    <form method="POST" action="{{ route('customer.login.store') }}" class="space-y-4" autocomplete="off">
+                    <form method="POST" action="{{ route('customer.login.store') }}" hx-boost="false" class="space-y-4" autocomplete="off">
                         @csrf
                         <label class="block text-sm font-semibold" for="customer-email">Email or mobile number
                             <input id="customer-email" name="identifier" type="text" required autofocus value="{{ old('identifier') }}" autocomplete="username" placeholder="you@example.com or 09XX-XXX-XXXX" class="mt-1.5 block w-full rounded-xl border border-[#ead5df] bg-white px-3.5 py-3 text-sm font-normal outline-none transition placeholder:text-[#b79baa] focus:border-[#d92d7d] focus:ring-4 focus:ring-[#d92d7d]/10">

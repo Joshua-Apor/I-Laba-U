@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,7 +21,13 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(ServiceSeeder::class);
 
-        if (app()->environment('production') || ! config('app.seed_demo_data')) {
+        if (app()->environment('production')) {
+            $this->seedInitialManager();
+
+            return;
+        }
+
+        if (! config('app.seed_demo_data')) {
             return;
         }
 
@@ -129,5 +136,44 @@ class DatabaseSeeder extends Seeder
 
             Order::factory()->create($orderAttributes);
         }
+    }
+
+    private function seedInitialManager(): void
+    {
+        if (User::query()->exists()) {
+            return;
+        }
+
+        /** @var array{name: mixed, username: mixed, email: mixed, password: mixed} $initialManager */
+        $initialManager = config('app.initial_manager');
+        $hasAnyInitialManagerValue = collect($initialManager)
+            ->contains(fn (mixed $value): bool => is_string($value) && trim($value) !== '');
+
+        if (! $hasAnyInitialManagerValue) {
+            return;
+        }
+
+        foreach (['name', 'username', 'email', 'password'] as $key) {
+            if (! is_string($initialManager[$key] ?? null) || trim($initialManager[$key]) === '') {
+                throw new RuntimeException("INITIAL_MANAGER_{$key} must be set to create the first production manager.");
+            }
+        }
+
+        if (filter_var($initialManager['email'], FILTER_VALIDATE_EMAIL) === false) {
+            throw new RuntimeException('INITIAL_MANAGER_EMAIL must be a valid email address.');
+        }
+
+        if (strlen($initialManager['password']) < 12) {
+            throw new RuntimeException('INITIAL_MANAGER_PASSWORD must be at least 12 characters long.');
+        }
+
+        User::query()->create([
+            'name' => trim($initialManager['name']),
+            'username' => trim($initialManager['username']),
+            'email' => trim($initialManager['email']),
+            'password' => $initialManager['password'],
+            'role' => 'manager',
+            'must_change_password' => true,
+        ]);
     }
 }

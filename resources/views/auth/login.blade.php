@@ -5,7 +5,7 @@
 
         <header class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
             <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="I Laba U home">
-                <img src="{{ asset('images/logo.png') }}" alt="" class="size-12 rounded-xl object-cover shadow-sm ring-1 ring-[#54263f]/10 sm:size-14">
+                <img src="{{ asset('images/logo.png') }}" alt="" width="48" height="48" class="size-12 rounded-xl object-cover shadow-sm ring-1 ring-[#54263f]/10 sm:size-14">
                 <span><span class="block text-lg font-extrabold tracking-tight sm:text-xl">I Laba U</span><span class="mt-0.5 block text-xs font-medium text-[#94677e] sm:text-sm">Laundry made easy</span></span>
             </a>
             <div class="flex items-center gap-1.5 sm:gap-2">
@@ -37,7 +37,7 @@
                         <p class="mt-1 text-sm text-[#94677e]">Sign in to access your staff portal.</p>
                     </div>
 
-                    <form id="loginForm" method="POST" action="{{ route('login.store') }}" class="space-y-4" autocomplete="off">
+                    <form id="loginForm" method="POST" action="{{ route('login.store') }}" hx-boost="false" class="space-y-4" autocomplete="off">
                         @csrf
                         <fieldset>
                             <legend class="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#94677e]">Sign in as</legend>

@@ -11,7 +11,7 @@
 <x-modal :id="$id" title="Payment receipt" :data-modal-open-on-load="$id === 'payment-receipt-modal'">
     <article class="space-y-5" data-payment-receipt data-print-receipt>
         <header class="border-b border-dashed border-pink-200 pb-4 text-center">
-            <img src="{{ asset('images/logo.png') }}" alt="" class="mx-auto mb-2 size-12 object-contain">
+            <img src="{{ asset('images/logo.png') }}" alt="" width="48" height="48" class="mx-auto mb-2 size-12 object-contain">
             <p class="text-lg font-extrabold text-slate-900">I Laba U</p>
             <p class="mt-1 text-xs text-slate-500">{{ $paymentLabel }}</p>
             <p class="mt-3 font-mono text-sm font-bold text-pink-700">{{ $receiptNumber }}</p>
