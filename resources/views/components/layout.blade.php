@@ -1,4 +1,4 @@
-@props([
+﻿@props([
     'navigation' => true,
     'fullWidth' => false,
 ])
@@ -35,7 +35,7 @@
 </head>
 
 
-<body hx-boost="true" class="min-h-screen bg-[#fff9fc] font-sans text-[#54263f] antialiased">
+<body hx-boost="true" class="min-h-screen bg-[#e8f5fb] font-sans text-slate-900 antialiased">
 
     @if (session('success') && ! session('receipt_email_warning') && ! session('ready_for_pickup_email_warning') && ! session('ready_for_pickup_sms_warning'))
 
@@ -146,4 +146,3 @@
 </body>
 
 </html>
-
