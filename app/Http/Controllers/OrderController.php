@@ -355,7 +355,9 @@ class OrderController extends Controller
                 'order_date' => $orderCreatedAt->toDateString(),
                 'order_time' => $orderCreatedAt->format('H:i:s'),
                 'laundry_weight' => $weight,
-                'estimated_minutes' => $validated['order_type'] === 'Drop Off' ? $estimates->minutesForWeight($weight) : null,
+                'estimated_minutes' => $validated['order_type'] === 'Drop Off'
+                    ? $estimates->minutesForWeight($weight)
+                    : $estimates->minutesForLoads($selfServiceLoads),
                 'order_type' => $validated['order_type'],
                 'self_service_loads' => $selfServiceLoads,
                 'total_amount' => $total,
@@ -456,6 +458,8 @@ class OrderController extends Controller
         if ($nextStatus === 'Ready for Pickup') {
             $statusValues['ready_for_pickup_at'] = now();
             $statusValues['storage_fee'] = 0;
+        } elseif ($nextStatus === 'Completed') {
+            $statusValues['pickup_date'] = now()->toDateString();
         }
 
         $updated = $statusUpdate->update($statusValues);
@@ -545,15 +549,22 @@ class OrderController extends Controller
                 ]);
             }
 
+            $orderStatus = $lockedOrder->order_status === 'Ready for Pickup'
+                ? 'Completed'
+                : $lockedOrder->order_status;
+            $orderUpdates = [
+                'amount_paid' => $lockedOrder->total_amount,
+                'balance' => 0,
+                'order_status' => $orderStatus,
+            ];
+
+            if ($orderStatus === 'Completed') {
+                $orderUpdates['pickup_date'] = $paymentRecordedAt->toDateString();
+            }
+
             DB::table('laundry_orders')
                 ->where('order_id', $order->getKey())
-                ->update([
-                    'amount_paid' => $lockedOrder->total_amount,
-                    'balance' => 0,
-                    'order_status' => $lockedOrder->order_status === 'Ready for Pickup'
-                        ? 'Completed'
-                        : $lockedOrder->order_status,
-                ]);
+                ->update($orderUpdates);
 
             $receiptNumber = $this->nextPaymentReference($paymentRecordedAt);
 

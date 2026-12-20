@@ -36,8 +36,8 @@
                 </div>
 
                 <div data-order-type-fields="Drop Off" class="mt-5 hidden">
-                    <label class="block space-y-1 text-sm font-semibold text-slate-700">Laundry weight (kg)
-                        <input type="number" name="weight" min="0.1" step="0.1" value="{{ old('weight') }}" data-order-weight disabled class="w-full rounded-lg border border-pink-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    <label class="block space-y-1 text-sm font-semibold text-slate-700">Laundry weight (kg, max 10)
+                        <input type="number" name="weight" min="0.1" max="10" step="0.1" value="{{ old('weight') }}" data-order-weight disabled class="w-full rounded-lg border border-pink-200 px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </label>
                 </div>
 

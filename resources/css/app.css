@@ -77,6 +77,22 @@
     animation-delay: 385ms;
 }
 
+[data-customer-order-list] > li.card-entry-animation:nth-child(5) {
+    animation-delay: 220ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(6) {
+    animation-delay: 275ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(7) {
+    animation-delay: 330ms;
+}
+
+[data-customer-order-list] > li.card-entry-animation:nth-child(n + 8) {
+    animation-delay: 385ms;
+}
+
 .space-y-2[data-record-card-list] > div:nth-child(2) .card-entry-animation {
     animation-delay: 55ms;
 }

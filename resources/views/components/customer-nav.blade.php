@@ -3,7 +3,8 @@
 @php
     $items = [
         ['label' => 'Home', 'route' => 'customer.portal', 'icon' => 'fa-house', 'pattern' => 'customer.portal'],
-        ['label' => 'Order History', 'route' => 'customer.orders', 'icon' => 'fa-clock-rotate-left', 'pattern' => 'customer.orders'],
+        ['label' => 'Order History', 'route' => 'customer.orders', 'icon' => 'fa-clock-rotate-left', 'pattern' => 'customer.orders*'],
+        ['label' => 'Check Availability', 'route' => 'customer.availability', 'icon' => 'fa-clock', 'pattern' => 'customer.availability'],
     ];
     $initials = strtoupper(mb_substr(preg_replace('/\s+/u', '', $customer->name), 0, 2));
 @endphp

@@ -6,7 +6,7 @@
     </div>
 
     <div class="mt-6 space-y-5">
-        <section class="flex items-center gap-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
+        <section class="card-entry-animation flex items-center gap-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
             <span class="grid size-16 shrink-0 place-items-center rounded-full bg-pink-100 text-xl font-bold text-[#bd2169] ring-4 ring-pink-50">{{ strtoupper(mb_substr(preg_replace('/\s+/u', '', $customer->name), 0, 2)) }}</span>
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -17,7 +17,7 @@
             </div>
         </section>
 
-        <form method="POST" action="{{ route('customer.profile.update') }}" class="space-y-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
+        <form method="POST" action="{{ route('customer.profile.update') }}" class="card-entry-animation space-y-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
             @csrf
             @method('PATCH')
             <div class="flex items-start gap-3">
@@ -51,7 +51,7 @@
             </div>
         </form>
 
-        <form method="POST" action="{{ route('customer.profile.password') }}" class="space-y-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
+        <form method="POST" action="{{ route('customer.profile.password') }}" class="card-entry-animation space-y-4 rounded-2xl border border-[#f1e2e9] bg-white p-5 shadow-sm sm:p-6">
             @csrf
             @method('PUT')
             <div class="flex items-start gap-3">

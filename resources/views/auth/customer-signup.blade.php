@@ -7,7 +7,7 @@
             <a href="{{ route('customer.login') }}" class="rounded-full border border-[#e8cbd9] bg-white/80 px-3 py-2 text-xs font-bold text-[#642d4b] shadow-sm transition hover:border-[#d32679] hover:text-[#d32679] sm:px-4">Back to sign in <span aria-hidden="true">&rarr;</span></a>
         </header>
         <main class="relative z-10 mx-auto grid min-h-[calc(100vh-9rem)] max-w-7xl items-center gap-10 px-5 pb-12 pt-6 sm:px-8 md:grid-cols-[1fr_.9fr] md:gap-12 md:py-12 lg:gap-20 lg:px-12">
-            <section class="max-w-xl py-4 md:py-10">
+            <section class="card-entry-animation max-w-xl py-4 md:py-10">
                 <p class="inline-flex items-center gap-2 rounded-full border border-[#f0d7e3] bg-white/80 px-3.5 py-2 text-xs font-bold uppercase tracking-[.14em] text-[#a34772] shadow-sm"><span class="size-2 rounded-full bg-[#df3e8a]"></span> Customer portal</p>
                 <h1 class="mt-6 max-w-xl text-[2.65rem] font-extrabold leading-[1.03] tracking-[-.055em] text-[#54263f] sm:text-5xl lg:text-[4rem]">A little more<br class="hidden sm:block"> time for you.</h1>
                 <p class="mt-5 max-w-lg text-base leading-7 text-[#805c70] sm:text-lg sm:leading-8">Create an account to keep your laundry details together. If you already visit the shop, enter the same name and mobile number on your customer record.</p>
