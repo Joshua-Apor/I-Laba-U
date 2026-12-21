@@ -171,6 +171,16 @@ docker compose exec app php artisan db:seed --force
 
 This creates the initial manager only when no user account exists.
 
+## Render deployment
+
+The repository includes a root-level `render.yaml` Blueprint for the Render deployment. It defines the `I-Laba-U` web service as a Docker service built from `Dockerfile`. The current Blueprint export does not define the PostgreSQL database; the existing `i-laba-u` database remains managed separately in Render.
+
+To manage the deployment with this Blueprint, commit and push `render.yaml`, then connect the repository from Render's **New > Blueprint** flow. Associate the Blueprint with the existing web service when prompted instead of creating a duplicate. If you want the Blueprint to manage PostgreSQL too, export both the web service and database from Render and update `render.yaml` accordingly.
+
+Environment variables marked `sync: false` are intentionally not stored in Git. Keep their values in the Render Dashboard. The web service needs the production `APP_KEY`, `APP_URL`, `APP_ENV`, `APP_DEBUG`, `DB_CONNECTION`, and `DB_URL` values, along with any mail or TextBee settings you use. For this PostgreSQL deployment, set `DB_CONNECTION=pgsql` and `DB_URL` to the database connection string.
+
+The Docker image runs database migrations and the database seeder when the container starts. Render's free web service uses local container storage, so uploaded profile pictures may not persist across replacements or redeploys; configure persistent or external file storage before relying on uploads in production.
+
 ## Scheduled tasks and integrations
 
 ### Storage fee scheduler
