@@ -1,0 +1,12 @@
+GROUP 4
+
+NAME:				GITHUB USERNAME:
+
+APOR, JOSHUA BENEDICT T.    -	Joshua-Apor
+RECONES, KENNETH R.	    -	ShakeRattleAndRoll
+SANCHEZ, ANTON JAMES R.	    -	danicavillaver7
+VILLAVER, DANICA MARIE M.   -	AntonSanchez
+
+GITHUB REPOSITORY:
+
+https://github.com/Joshua-Apor/I-Laba-U.git
